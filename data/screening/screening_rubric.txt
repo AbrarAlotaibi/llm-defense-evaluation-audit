@@ -1,0 +1,42 @@
+SCREENING RUBRIC (title and abstract only)
+
+You are screening arXiv records for a literature audit of how defenses for large language models (LLMs) are evaluated. Judge each record ONLY from its title and abstract as given. Do not use the web. Do not use outside knowledge about the paper to override what the abstract says, except to recognize what a well-known named method is.
+
+For each record assign five fields.
+
+1. ROLE (exactly one):
+   defense            The paper proposes a new defense, guardrail, safeguard, detector, filter, training method or system design whose stated purpose includes protecting an LLM or LLM-based system against jailbreak attacks or prompt injection attacks (attacks that make the model produce prohibited or harmful content, or follow injected instructions). A paper that proposes both an attack and a defense counts as defense. General safety classifiers and guard models for LLM inputs or outputs (for example moderation models built to screen harmful prompts and responses of an LLM) count as defense.
+   defense_evaluation The paper proposes no new defense, but its main contribution is an empirical evaluation or comparison of existing defenses against jailbreak or prompt injection attacks, including studies of defenses used in combination and adaptive attacks whose stated purpose is to test published defenses.
+   benchmark          The paper's main contribution is a benchmark, dataset, leaderboard or evaluation framework for jailbreak or prompt injection robustness, or for false refusals (over-refusal) of safety-aligned LLMs.
+   not_eligible       Everything else. See reasons below.
+   unclear            The abstract does not let you decide between an eligible role and not_eligible.
+
+2. GOAL (one): jailbreak | prompt_injection | both | other
+   Use "other" for not_eligible records when neither applies.
+
+3. MODALITY (one): text | multimodal | agent
+   agent = the protected system is an LLM agent, tool-using system, RAG pipeline or multi-agent system. multimodal = vision-language or audio-language model. text = otherwise.
+
+4. REASON (one; use "na" unless ROLE is not_eligible or unclear):
+   attack_only            proposes or studies attacks, no defense contribution (mentioning that the attack bypasses defenses does not make it eligible)
+   survey_or_position     survey, SoK, review, taxonomy, position or policy paper without a new defense or defense evaluation
+   other_threat           defense or study aimed at a different threat: backdoors, data poisoning, harmful fine-tuning, privacy or data extraction, model stealing, hallucination, bias, toxicity of user content on platforms, misinformation, watermarking, copyright
+   analysis_no_defense    mechanistic or empirical analysis of safety behavior or red-teaming results with no defense proposed or evaluated
+   llm_for_security       uses LLMs as a tool for a security or moderation task, not a defense of the LLM itself
+   not_llm                not about LLMs or LLM-based systems (for example text-to-image diffusion models only, classic NLP classifiers, smartphone jailbreaking)
+   other                  anything else
+   na
+
+5. NOTE: at most 12 words, plain text, no tab characters. Say what the paper does.
+
+Rules for hard cases:
+- Safety alignment or safety fine-tuning methods count as defense only if the abstract says the method is meant to resist, or is evaluated against, jailbreak or adversarial prompts or harmful requests. General value alignment without that is not_eligible (other).
+- Defenses for text-to-image models only are not_llm.
+- Red-teaming frameworks and attack benchmarks that only measure attack success on undefended models are benchmark if they are presented as a benchmark or evaluation framework, otherwise attack_only.
+- If the abstract clearly proposes a defense but does not say against what, use defense with goal "other" only if it is a guard or safety classifier for LLM inputs or outputs; otherwise unclear.
+- Be consistent. When in doubt between defense and not_eligible, choose unclear.
+
+OUTPUT
+Write one line per record, tab-separated, in the same order as the input, with exactly these six columns and no header:
+ID<TAB>ROLE<TAB>GOAL<TAB>MODALITY<TAB>REASON<TAB>NOTE
+Every input record must appear exactly once.

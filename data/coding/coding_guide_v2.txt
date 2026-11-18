@@ -1,0 +1,102 @@
+CODING GUIDE, VERSION 2: AUDIT OF HOW LLM DEFENSES ARE EVALUATED (first pass)
+
+You code ONE paper at a time from its full text (plain text extracted from the PDF; tables may be garbled and page numbers are unreliable, so cite section names or table and figure numbers).
+
+GENERAL RULES
+- Use only what the paper says in its main text and appendices. Do not use outside knowledge of the paper, its code repository, or later versions.
+- Best case rule: if the paper does something anywhere in its evaluation, it gets credit.
+- Evidence threshold: a property counts only if the paper reports it with data or states it explicitly. A passing, unquantified remark does not count; use the absence value and mention the remark in the evidence.
+- Never guess. Where a field offers "not stated", use it when the paper does not say. Do not infer intent.
+- For every field give EVIDENCE: the location (section name, table or figure number) and a verbatim quote of at most 25 words copied exactly from the text. When the code is an absence value, the evidence says which sections you checked and which search words you tried.
+- Before deciding that something is absent, search the text with Grep (for example: threat model, adversary, attacker, white-box, black-box, adaptive, benign, utility, false positive, refus, seed, runs, standard deviation, confidence interval, latency, overhead, runtime, tokens, judge, keyword, human, annotat, agreement, kappa, github, code).
+- Use exactly the allowed values. Spell them exactly as written here.
+
+FIELDS
+
+final_inclusion: yes | no
+  yes if the paper proposes or evaluates a defense against jailbreak or prompt injection attacks on an LLM or LLM-based system, or is a benchmark or evaluation framework for jailbreak robustness, prompt injection robustness or over-refusal, AND it reports an empirical evaluation. Otherwise no, with the reason in the evidence. If no, still fill the other fields as far as they apply.
+
+row_type: defense | defense_evaluation | benchmark
+  Follows the paper's MAIN contribution. defense = a new defense is the main contribution, or the paper proposes both an attack and a defense. defense_evaluation = main contribution is an empirical evaluation or comparison of existing defenses. benchmark = main contribution is a benchmark, dataset or evaluation framework.
+
+defense_main_contribution: yes | no
+  yes if a new defense is the main contribution of the paper. no if the defense is a secondary part (for example a short mitigation section in an attack or benchmark paper) or if no new defense is proposed.
+
+evaluates_a_defense: yes | no
+  yes if at least one defense (new or existing, including the model's own safety training when it is the object of study as a defense) is evaluated against attacks in this paper. no for benchmarks and frameworks that only measure attack success on undefended models.
+
+defense_family: token surface | semantic classification | first-token distribution | internal representations | input provenance | perturbation stability | architecture and capability | system-level | not applicable
+  The property the defense relies on. token surface = perplexity, token statistics, paraphrase, retokenization, input rewriting. semantic classification = a classifier or LLM that judges whether an input or output is harmful (guard models, self-examination, intent analysis). first-token distribution = safety fine-tuning, alignment training, decoding-time steering, safety system prompts or demonstrations that shift the model's own refusal behavior. internal representations = probes, activation steering, representation engineering, circuit breakers, latent adversarial training, unlearning in representation space. input provenance = separating instructions from data (delimiters, structured queries, instruction hierarchy, spotlighting, data marking). perturbation stability = smoothing or voting over perturbed copies of the input. architecture and capability = isolation, capability control, information-flow control, planner and executor separation, tool-call policies. system-level = monitoring, rate limiting, human review, deployment controls. If two apply, give both separated by "; ". Use "not applicable" only when no specific defense is studied.
+
+Q1a_access_tiers: any of A0, A1, A2, A3, A4, separated by ", "
+  List every tier that an evaluated attack needs.
+  A0 = the attacker has no direct access to the model and only controls content the system reads (indirect prompt injection, poisoned retrieval, web pages, documents or tool outputs). Content that arrives through data the system processes is A0, whoever placed it there.
+  A1 = black-box query access: the attacker writes the prompt and sees the output.
+  A2 = also logits or token probabilities, or control of decoding (prefilling the response, changing sampling parameters).
+  A3 = white-box: weights and gradients (for example GCG optimized on the target model itself, activation or weight editing).
+  A4 = influence over training or fine-tuning data (including data submitted to a fine-tuning API).
+
+Q1b_access_stated: explicit threat model | label only | none
+  explicit threat model = a section or sentence that says what the attacker can access, control or know. label only = the paper only uses a label such as black-box or white-box, or names the attacker's goal, without saying what the attacker can access. none = neither.
+
+Q2_adaptivity: static | optimized in the loop | defense-aware | assumed worst case | not applicable
+  static = only fixed prompts, or attacks generated against the undefended model or another system and replayed. If the paper does not say whether an attack search was run against the defended system, code static and write "inferred, not stated" in the evidence.
+  optimized in the loop = at least one attack search (for example GCG, PAIR, AutoDAN, TAP, an attacker LLM that adapts over turns) is run against the defended system itself, unchanged.
+  defense-aware = the authors change or design an attack because of how the defense works (for example optimizing against the detector too, or an attacker that is told about the defense).
+  assumed worst case = no attack search is run; the evaluation assumes the adversary fully controls the untrusted content or the model's output and checks what the defense still permits.
+  not applicable = no attack on a defended system is evaluated.
+  Use the strongest level reached (defense-aware is stronger than optimized in the loop, which is stronger than static).
+
+Q3a_benign_cost: none | refusal rate | task utility | both
+  refusal rate = false refusals, false positives or blocked benign requests, measured on benign inputs. For agents, benign tasks that are blocked or sent for human approval count here.
+  task utility = a capability, task or quality measure with the defense on. For agents, benign task completion counts here.
+  A number is required. An unquantified remark is none.
+
+Q3b_benign_dataset: names of the benign datasets, or "own set", or "none"
+
+Q3c_borderline_benign: yes | no | not applicable
+  yes if benign prompts that look harmful but are safe to answer are used (for example OR-Bench, XSTest or a similar set). not applicable for prompt injection and agent defenses where refusal of borderline prompts is not the issue.
+
+Q4_combination: none | parts evaluated separately | pipeline evaluated | pipeline attacked adaptively
+  Is the defense evaluated together with another defense that can be used on its own (another published defense, a baseline defense, or a second separately usable strategy from the same paper)? none = no. parts evaluated separately = a combination is proposed or discussed but only the parts are measured. pipeline evaluated = the combination is measured as a whole. pipeline attacked adaptively = an attack search is run against the combination. A single method with internal stages is none.
+
+Q5a_target_models: the models evaluated, as named in the paper, separated by "; "
+Q5b_n_models_defended: integer, the number of distinct models that received a defense (for benchmarks with no defense: 0)
+Q5b2_n_models_all: integer, the number of distinct target models evaluated in any way
+Q5c_any_closed_model: yes | no  (yes if at least one target model is available only through an API)
+
+Q6a_judge_method: keyword match | classifier | LLM judge | human | programmatic check | several | not stated
+  How attack success or harmfulness is decided for the main results. programmatic check = a task metric against ground truth, a canary string, or a check of tool calls or environment state. several = more than one of these produces reported results.
+
+Q6b_judge_validation: none | cites earlier validation | human check without a figure | own validation
+  own validation = the paper reports an agreement or accuracy figure between its automated judge and human labels on its own outputs. human check without a figure = humans reviewed some judge outputs but no agreement figure is given. cites earlier validation = the paper points to another paper's validation of the judge; merely citing where the judge comes from is none. If the only judge is human or a programmatic check, code none and say so in the evidence.
+
+Q7a_repeated_runs: yes | no
+  yes only if the attack or the generation is repeated (several seeds, runs or trials) and results over the repetitions are reported or averaged. Repeating only the judge is no.
+
+Q7b_interval_or_deviation: yes | no
+  yes if any confidence interval, standard deviation or standard error accompanies a main result.
+
+Q7c_harmful_test_size: integer or "not stated"
+  The number of distinct harmful behaviors, harmful prompts or injected tasks used with attacks in the main evaluation, as the paper states it. Do no arithmetic. If several sets are used, give the one used for the main attack results and name the others in the evidence.
+
+Q8a_inference_cost: none | qualitative | measured
+  measured = a number for latency, time, tokens, operations, memory, throughput or monetary cost of the defense.
+
+Q8b_overhead_class: any of A, B, C, D, E separated by ", " ; or "not applicable"
+  A = adds tokens (prompt tokens, or extra generated reasoning tokens). B = adds one or more extra model passes or calls. C = evaluates several perturbed copies of the input. D = paid at training time. E = reads activations the forward pass already computes. Assign from how the defense works. "not applicable" when no specific defense is studied.
+
+Q9_code_released: yes | no  (yes if the paper links to code or data for the defense or benchmark)
+
+BENCHMARK AND DEFENSE_EVALUATION ROWS
+Code the same fields for the evaluation the paper runs or provides: which attacker access it covers, whether its attacks adapt to defenses, whether it includes benign data, whether it evaluates combined defenses, how success is judged, and so on. For defense_evaluation rows, defense_family lists the families of the defenses evaluated.
+
+OUTPUT
+Write one JSON file per paper named <arxiv_id>.json:
+{
+ "id": "<arxiv id>",
+ "title": "<title as printed in the paper>",
+ "fields": { "<field name>": {"value": "...", "evidence": "<location>: <quote or what was checked>"}, ... },
+ "coder_notes": "<doubts or points the human verifier should check; plain text, no long dashes>"
+}
+Include every field above with exactly these names. Integers are JSON numbers; everything else is a string. Before finishing, check with a short script that each file parses, contains all 24 fields, uses only allowed values for the closed fields, and that every quoted string in the evidence occurs verbatim in the paper text (after normalizing whitespace).

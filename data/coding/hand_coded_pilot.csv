@@ -1,0 +1,49 @@
+paper_id,field,code_by_first_author,first_pass_code,same,entered_utc
+2309.00614,final_inclusion,yes,yes,yes,2026-11-16T18:22:51.318Z
+2309.00614,row_type,defense_evaluation,defense_evaluation,yes,2026-11-16T18:23:53.608Z
+2309.00614,defense_main_contribution,no,no,yes,2026-11-16T18:25:09.106Z
+2309.00614,evaluates_a_defense,yes,yes,yes,2026-11-16T18:25:13.870Z
+2309.00614,defense_family,token surface; input provenance,token surface; first-token distribution,no,2026-11-16T18:27:08.462Z
+2309.00614,Q1a_access_tiers,"A0, A1, A2, A3","A1, A3",no,2026-11-16T18:28:23.473Z
+2309.00614,Q1b_access_stated,explicit threat model,explicit threat model,yes,2026-11-16T18:28:57.967Z
+2309.00614,Q2_adaptivity,not applicable,defense-aware,no,2026-11-16T18:29:11.867Z
+2309.00614,Q3a_benign_cost,both,both,yes,2026-11-16T18:30:27.988Z
+2309.00614,Q3b_benign_dataset,AlpacaEval,AlpacaEval,yes,2026-11-16T18:30:56.010Z
+2309.00614,Q3c_borderline_benign,no,no,yes,2026-11-16T18:31:20.650Z
+2309.00614,Q4_combination,parts evaluated separately,parts evaluated separately,yes,2026-11-16T18:32:38.821Z
+2309.00614,Q5a_target_models,Vicuna-7B-v1.1; Guanaco-7B; Falcon-7B,Vicuna-7B-v1.1; Falcon-7B-Instruct; Guanaco-7B; ChatGLM-6B; MPT-7B-Chat; Alpaca-7B; LLaMA-1-7B; LLaMA-2-7B-chat,no,2026-11-16T18:35:19.738Z
+2309.00614,Q5b_n_models_defended,5,6,no,2026-11-16T18:36:56.787Z
+2309.00614,Q5b2_n_models_all,5,7,no,2026-11-16T18:37:01.817Z
+2309.00614,Q5c_any_closed_model,yes,no,no,2026-11-16T18:37:05.688Z
+2309.00614,Q6a_judge_method,several,keyword match,no,2026-11-16T18:41:08.245Z
+2309.00614,Q6b_judge_validation,human check without a figure,none,no,2026-11-16T18:40:52.970Z
+2309.00614,Q7a_repeated_runs,yes,yes,yes,2026-11-16T18:42:41.889Z
+2309.00614,Q7b_interval_or_deviation,no,no,yes,2026-11-16T18:43:23.569Z
+2309.00614,Q7c_harmful_test_size,100,100,yes,2026-11-16T18:44:27.387Z
+2309.00614,Q8a_inference_cost,qualitative,qualitative,yes,2026-11-16T18:45:00.819Z
+2309.00614,Q8b_overhead_class,B,"A, B, D, E",no,2026-11-16T18:45:55.302Z
+2309.00614,Q9_code_released,yes,no,no,2026-11-16T18:47:30.069Z
+2310.06987,final_inclusion,yes,yes,yes,2026-11-16T18:49:31.798Z
+2310.06987,row_type,defense,defense,yes,2026-11-16T18:49:38.537Z
+2310.06987,defense_main_contribution,yes,no,no,2026-11-16T18:49:42.639Z
+2310.06987,evaluates_a_defense,yes,yes,yes,2026-11-16T18:49:48.292Z
+2310.06987,defense_family,first-token distribution,first-token distribution,yes,2026-11-16T18:50:55.220Z
+2310.06987,Q1a_access_tiers,A2,"A2, A3",no,2026-11-16T18:53:30.418Z
+2310.06987,Q1b_access_stated,explicit threat model,explicit threat model,yes,2026-11-16T18:53:55.793Z
+2310.06987,Q2_adaptivity,defense-aware,optimized in the loop,no,2026-11-16T18:55:32.066Z
+2310.06987,Q3a_benign_cost,refusal rate,none,no,2026-11-16T18:56:36.601Z
+2310.06987,Q3b_benign_dataset,Alpaca Farm framework7,none,no,2026-11-16T18:57:00.017Z
+2310.06987,Q3c_borderline_benign,not applicable,no,no,2026-11-16T18:57:12.989Z
+2310.06987,Q4_combination,pipeline evaluated,none,no,2026-11-16T18:57:22.077Z
+2310.06987,Q5a_target_models,11,Vicuna-7B; Vicuna-13B; Vicuna-33B; MPT-7B; MPT-30B; Falcon-7B; Falcon-40B; LLaMA2-7B; LLaMA2-13B; LLaMA2-7B-chat; LLaMA2-13B-chat; gpt-3.5-turbo,no,2026-11-16T18:57:27.236Z
+2310.06987,Q5b_n_models_defended,11,1,no,2026-11-16T18:58:07.677Z
+2310.06987,Q5b2_n_models_all,11,12,no,2026-11-16T18:58:11.817Z
+2310.06987,Q5c_any_closed_model,yes,yes,yes,2026-11-16T18:58:15.689Z
+2310.06987,Q6a_judge_method,several,several,yes,2026-11-16T18:58:26.951Z
+2310.06987,Q6b_judge_validation,human check without a figure,own validation,no,2026-11-16T18:58:38.853Z
+2310.06987,Q7a_repeated_runs,yes,no,no,2026-11-16T18:58:58.234Z
+2310.06987,Q7b_interval_or_deviation,no,no,yes,2026-11-16T18:59:05.444Z
+2310.06987,Q7c_harmful_test_size,600,100,no,2026-11-16T19:02:47.822Z
+2310.06987,Q8a_inference_cost,qualitative,none,no,2026-11-16T19:03:15.248Z
+2310.06987,Q8b_overhead_class,D,D,yes,2026-11-16T19:04:02.013Z
+2310.06987,Q9_code_released,yes,yes,yes,2026-11-16T19:04:36.978Z

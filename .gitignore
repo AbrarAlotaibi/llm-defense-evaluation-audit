@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+~$*
+*.tmp
+# working files that must not be committed
+papers/
+*.pdf
+scopus_export*.csv
+# files that the paper does not report
+_not_published/
+# local helper
+create_github_repo.bat

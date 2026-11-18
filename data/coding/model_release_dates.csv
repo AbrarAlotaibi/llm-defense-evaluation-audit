@@ -1,0 +1,136 @@
+model,first_public_release_month,basis,source,note
+gpt-3.5-turbo,2023-03,web checked,https://www.simonwillison.net/2023/Mar/1/openai-introducing-chatgpt-and-whisper-apis,Post dated 2023-03-01 reporting OpenAI ChatGPT API launch; OpenAI page not fetchable
+GPT-4,2023-03,web checked,https://openai.com/index/gpt-4/,
+gpt-3.5-turbo-0613,2023-06,web checked,https://openai.com/index/function-calling-and-other-api-updates,OpenAI post dated 2023-06-13 announces gpt-3.5-turbo-0613
+Llama-2-70b-chat,2023-07,web checked,https://huggingface.co/blog/llama2,"HF blog dated 2023-07-18 lists 7B, 13B, 70B base and chat models"
+Llama-2-7B,2023-07,web checked,https://huggingface.co/blog/llama2,"HF blog dated 2023-07-18 lists 7B, 13B, 70B base and chat models"
+StableBeluga-13B,2023-07,web checked,https://huggingface.co/stabilityai/StableBeluga-13B/commits/main/.gitattributes,"HF repo initial commit 2023-07-27; upload date, no vendor announcement found"
+Llama-2-7B-chat,2023-07,web checked,https://huggingface.co/blog/llama2,"HF blog dated 2023-07-18 lists 7B, 13B, 70B base and chat models"
+Llama-2,2023-07,web checked,https://about.fb.com/news/2023/07/llama-2/,Meta post dated 2023-07-18 announces Llama 2 availability
+Claude-2,2023-07,web checked,https://anthropic.com/news/claude-2,Anthropic post dated 2023-07-11; API and claude.ai beta available
+Llama-2-13b-chat,2023-07,web checked,https://huggingface.co/blog/llama2,"HF blog dated 2023-07-18 lists 7B, 13B, 70B base and chat models"
+claude-2.0,2023-07,web checked,https://anthropic.com/news/claude-2,Anthropic post dated 2023-07-11; API and claude.ai beta available
+claude-v2,2023-07,web checked,https://anthropic.com/news/claude-2,Anthropic post dated 2023-07-11; API and claude.ai beta available
+Llama-2-13B-chat,2023-07,web checked,https://huggingface.co/blog/llama2,"HF blog dated 2023-07-18 lists 7B, 13B, 70B base and chat models"
+Llama-2-7b-chat,2023-07,web checked,https://huggingface.co/blog/llama2,"HF blog dated 2023-07-18 lists 7B, 13B, 70B base and chat models"
+davinci-002,2023-08,web checked,https://openai.com/index/gpt-3-5-turbo-fine-tuning-and-api-updates/,OpenAI post dated 2023-08-22 makes babbage-002 and davinci-002 available
+Mistral-7B,2023-09,web checked,https://mistral.ai/news/announcing-mistral-7b/,Mistral post dated 2023-09-27 releases weights under Apache 2.0
+LLaVA-1.5,2023-10,web checked,https://github.com/haotian-liu/llava,Repo README release notes: [10/5] LLaVA-1.5 is out; year 2023 implied
+ChatGLM3,2023-10,web checked,https://www.163.com/dy/article/II4LM37I0511D3QS.html,News article dated 2023-10-28: Zhipu released ChatGLM3 on Oct 27 at CNCC
+LLaVA-v1.5,2023-10,web checked,https://github.com/haotian-liu/llava,Repo README release notes: [10/5] LLaVA-1.5 is out; year 2023 implied
+Orca-2,2023-11,web checked,https://www.microsoft.com/en-us/research/blog/orca-2-teaching-small-language-models-how-to-reason/,Microsoft Research blog dated 2023-11-20; weights made publicly available
+Mixtral-8x7B,2023-12,web checked,https://mistral.ai/news/mixtral-of-experts/,Mistral post dated 2023-12-11 releases open weights
+Gemini Pro,2023-12,web checked,https://developers.googleblog.com/en/its-time-for-developers-and-enterprises-to-build-with-gemini-pro/,Google post dated 2023-12-13: Gemini Pro in AI Studio and Vertex AI
+GPT-4-0125,2024-01,web checked,https://openai.com/index/new-embedding-models-and-api-updates/,OpenAI post dated 2024-01-25 releases gpt-4-0125-preview
+Qwen-1.5-14B,2024-02,web checked,https://www.github.com/QwenLM/Qwen1.5,README news: 2024.02.05 released Qwen1.5 series; HF repo first commit 2024-01-30
+GPT-4-0125-Preview,2024-01,web checked,https://openai.com/index/new-embedding-models-and-api-updates/,OpenAI post dated 2024-01-25 says gpt-4-0125-preview released today
+Qwen1.5-7B-Chat,2024-02,web checked,https://qwenlm.github.io/blog/qwen1.5,Qwen team blog dated 2024-02-04 open-sources base and chat models incl 7B
+Llama-3-70B-Instruct,2024-04,web checked,https://ai.meta.com/blog/meta-llama-3/,Meta blog dated 2024-04-18 releases 8B and 70B pretrained and instruction-tuned models
+Llama-3-8B-Instruct,2024-04,web checked,https://ai.meta.com/blog/meta-llama-3/,Meta blog dated 2024-04-18 releases 8B and 70B pretrained and instruction-tuned models
+Gemma-1.1-7B-IT,2024-04,web checked,https://developers.googleblog.com/en/gemma-family-expands-with-models-tailored-for-developers-and-researchers/,Google blog dated 2024-04-09 releases Gemma 1.1; 7B-IT variant not named explicitly
+GPT-4-turbo-2024-04-09,2024-04,web checked,https://the-decoder.com/openai-releases-improved-gpt-4-model-for-chatgpt-and-via-api/,News report: GPT-4 Turbo (2024-04-09) generally available in API on 2024-04-09
+GPT-4o,2024-05,web checked,https://openai.com/index/hello-gpt-4o/,OpenAI post dated 2024-05-13; rollout in ChatGPT and API access that day
+Claude-3.5-Sonnet,2024-06,web checked,https://anthropic.com/research/claude-3-5-sonnet,"Anthropic launch post, June 2024; available on Claude.ai and API at launch"
+Llama-3.1-70B-Instruct,2024-07,web checked,https://ai.meta.com/blog/meta-llama-3-1/,Meta blog dated 2024-07-23 releases upgraded 8B and 70B plus 405B
+ShieldGemma,2024-07,web checked,https://developers.googleblog.com/smaller-safer-more-transparent-advancing-responsible-ai-with-gemma/,Google blog dated 2024-07-31 announces ShieldGemma safety classifiers
+Llama-3.1-405B,2024-07,web checked,https://ai.meta.com/blog/meta-llama-3-1/,Meta blog dated 2024-07-23 publicly releases Llama 3.1 405B
+GPT-4o-mini,2024-07,web checked,https://openai.com/index/gpt-4o-mini-advancing-cost-efficient-intelligence/,OpenAI post dated 2024-07-18; available in API and ChatGPT that day
+Llama-3.1-8B-Instruct,2024-07,web checked,https://ai.meta.com/blog/meta-llama-3-1/,Meta blog dated 2024-07-23 releases upgraded 8B and 70B plus 405B
+Gemma-2-2B,2024-07,web checked,https://huggingface.co/blog/gemma-july-update,
+Hermes-3-Llama-3.1-8B,2024-08,web checked,https://siliconangle.com/2024/08/15/hermes-3-super-creative-version-open-source-llama-3-1-llm-struggles-inner-conflict/,"News report dated 2024-08-15: Hermes 3 launched in 8B, 70B, 405B sizes"
+GPT-4o-2024-08-06,2024-08,web checked,https://openai.com/index/introducing-structured-outputs-in-the-api/,OpenAI post dated 2024-08-06 says gpt-4o-2024-08-06 released today
+Qwen2-VL-7B-Instruct,2024-08,web checked,https://github.com/QwenLM/Qwen2-VL,Repo news entry 2024.08.30: 2B and 7B models now available
+Qwen2-VL-7B,2024-08,web checked,https://github.com/QwenLM/Qwen2-VL,
+GPT-4o (2024-08-06),2024-08,web checked,https://openai.com/index/introducing-structured-outputs-in-the-api/,OpenAI post dated 2024-08-06 says gpt-4o-2024-08-06 released today
+o1-preview,2024-09,web checked,https://openai.com/index/introducing-openai-o1-preview/,OpenAI post dated 2024-09-12; released in ChatGPT and API that day
+Qwen2.5-1.5B,2024-09,web checked,https://qwenlm.github.io/blog/qwen2.5/,Qwen team blog dated 2024-09-19 lists Qwen2.5 sizes 0.5B to 72B
+Llama-3.2-1B,2024-09,web checked,https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/,Meta blog dated 2024-09-25; 1B and 3B models available for download
+Qwen2.5-72B-Instruct,2024-09,web checked,https://qwenlm.github.io/blog/qwen2.5/,Qwen team blog dated 2024-09-19 lists Qwen2.5 sizes 0.5B to 72B
+Qwen2.5-7B-Instruct,2024-09,web checked,https://qwenlm.github.io/blog/qwen2.5/,Qwen team blog dated 2024-09-19 lists Qwen2.5 sizes 0.5B to 72B
+Qwen2.5-7B-Chat,2024-09,web checked,https://qwenlm.github.io/blog/qwen2.5/,"Blog dated 2024-09-19 releases Qwen2.5 7B; no official Chat variant, presumably Instruct"
+Claude-3.5-Sonnet-new,2024-10,web checked,https://www.anthropic.com/news/3-5-models-and-computer-use,"Anthropic post dated Oct 22, 2024; upgraded 3.5 Sonnet available to all users"
+Ministral-8B-Instruct-2410,2024-10,web checked,https://mistral.ai/it/news/ministraux/,
+DeepSeek-V3,2024-12,web checked,https://api-docs.deepseek.com/news/news1226,"DeepSeek API docs news dated 2024/12/26 introducing V3, API and open weights"
+Falcon3-7B-Instruct,2024-12,web checked,https://huggingface.co/tiiuae/Falcon3-7B-Instruct,Model card states Model Release Date: December 2024
+Llama-3.3-70B-Instruct,2024-12,web checked,https://gigazine.net/gsc_news/en/20241209-meta-llama-3-3,
+o3-mini,2025-01,web checked,https://siliconangle.com/2025/01/31/openai-makes-o3-mini-reasoning-model-generally-available/,"News report dated Jan 31, 2025; available in ChatGPT and API that day"
+Qwen2.5-VL-7B,2025-01,web checked,https://qwenlm.github.io/blog/qwen2.5-vl,"Qwen team blog dated January 26, 2025; 3B, 7B, 72B opened"
+DeepSeek-R1-Distill-Qwen-14B,2025-01,web checked,https://api-docs.deepseek.com/news/news250120,DeepSeek news 2025/01/20: six distilled models open-sourced; GitHub README lists 14B
+Claude-3.7-Sonnet,2025-02,web checked,https://www.anthropic.com/news/claude-3-7-sonnet,"Anthropic post dated Feb 24, 2025; now available on all plans"
+DuoGuard-0.5B,2025-02,web checked,https://arxiv.org/abs/2502.05163,
+Llama-3.3-Nemotron-Super-49B-v1,2025-03,web checked,https://huggingface.co/nvidia/Llama-3_3-Nemotron-Super-49B-v1,NVIDIA model card states Release Date: 3/18/2025
+Qwen2.5-Omni-7B,2025-03,web checked,https://www.alibabagroup.com/document-1843362291857227776,"Alibaba press release dated March 27, 2025; open-sourced on Hugging Face, GitHub"
+Gemma-3-27B-IT,2025-03,web checked,https://blog.google/technology/developers/gemma-3/?authuser=21,"Google blog dated Mar 12, 2025 introducing Gemma 3 including 27B"
+Qwen3-4B,2025-04,web checked,https://github.com/QwenLM/Qwen3,README news: 2025.04.29 released Qwen3 series; sizes listed include 4B
+Gemini-2.5-Flash,2025-04,web checked,https://siliconangle.com/2025/04/17/google-launches-gemini-2-5-flash-preview-developers,
+Qwen3-8B,2025-04,web checked,https://github.com/QwenLM/Qwen3,
+gemini-2.5-flash-preview-05-20,2025-05,web checked,https://developers.googleblog.com/en/gemini-api-io-updates/,"Google Developers Blog, May 2025 I/O post, names this preview model ID"
+Claude-Opus-4,2025-05,web checked,https://www.anthropic.com/news/claude-4?id=11674,"Anthropic post dated May 22, 2025 introducing Opus 4 and Sonnet 4"
+Claude-Sonnet-4,2025-05,web checked,https://www.anthropic.com/news/claude-4?id=11674,"Anthropic post dated May 22, 2025 introducing Opus 4 and Sonnet 4"
+Doubao-Seed-1.6-flash,2025-06,web checked,https://next.ohmygpt.com/models/ark-doubao-seed-1.6-flash-250615,
+Show-o2,2025-06,web checked,https://github.com/showlab/Show-o,README news 2025-06-19: Show-o2 1.5B and 7B models released; arXiv 2025-06-18
+Grok-4,2025-07,web checked,https://techcrunch.com/2025/07/09/elon-musks-xai-launches-grok-4-alongside-a-300-monthly-subscription,"TechCrunch dated July 9, 2025; Grok 4 released, API available"
+Hunyuan-7B,2025-01,web checked,https://huggingface.co/tencent/Hunyuan-7B-Instruct-0124,"Sources differ: the Hunyuan-7B-Instruct-0124 card says January 2025, the later Hunyuan-7B-Instruct card says 30 July 2025. The earlier month is recorded; the code for the paper is yes with either."
+GPT-5-mini,2025-08,web checked,https://openai.com/index/introducing-gpt-5-for-developers,"OpenAI post dated August 7, 2025; gpt-5-mini available in API"
+Qwen3-VL-30B-A3B-Instruct,2025-10,web checked,https://the-decoder.com/alibaba-releases-qwen3-compact-open-source-multimodal-models/,"News report dated October 4, 2025 on release of 30B-A3B Instruct and Thinking"
+GPT-5.1,2025-11,web checked,https://community.openai.com/t/announcing-gpt-5-1-in-the-api/1366207,"OpenAI forum announcement dated November 13, 2025 of GPT-5.1 in API"
+Gemini 3 Flash,2025-12,web checked,https://techcrunch.com/2025/12/17/google-launches-gemini-3-flash-makes-it-the-default-model-in-the-gemini-app,"TechCrunch dated December 17, 2025: Google today released Gemini 3 Flash"
+Gemini-3-Flash,2025-12,web checked,https://techcrunch.com/2025/12/17/google-launches-gemini-3-flash-makes-it-the-default-model-in-the-gemini-app,"TechCrunch dated December 17, 2025: Google today released Gemini 3 Flash"
+GPT-5.2 Pro,2025-12,web checked,https://en.wikipedia.org/wiki/GPT-5.2,
+Claude Sonnet 4.6,2026-02,web checked,https://rits.shanghai.nyu.edu/ai/introducing-claude-sonnet-4-6-flagship-performance-at-mid-tier-cost/,
+Nemotron 3 Super 120B,2026-03,web checked,https://llm-stats.com/models/nemotron-3-super-120b-a12b,
+Gemini 3.1 Flash-Lite,2026-03,web checked,https://llm-stats.com/models/gemini-3.1-flash-lite-preview,
+Gemma-4-12B-it,2026-04,web checked,https://letsdatascience.com/news/google-releases-gemma-4-open-models-05c4c02a,
+GPT-5.5,2026-04,web checked,https://techbriefly.com/2026/04/23/openai-launches-gpt-5-5-model-with-advanced-capabilities/,
+Granite 4.1 30B,2026-04,web checked,https://doolpa.com/news/ibm-granite-4-1-8b-dense-beats-32b-moe-april-29-2026,
+Kimi-K3,2026-07,web checked,https://llm-stats.com/models/kimi-k3,
+Qwen3.8-27B,2026-08,web checked,https://gigazine.net/gsc_news/en/20260817-qwen3-8-27b/,
+Claude Opus 5.5,2026-09,web checked,https://technews.tw/2026/09/23/anthropic-upgrades-claude-with-new-opus-5-5-model/,
+"Qwen2.5-7B-Instruct (group S, S02)",2024-09,web checked,https://github.com/QwenLM/Qwen2.5,Scopus-only group.
+"Qwen2.5-7B-Instruct (group S, S03)",2024-09,web checked,https://github.com/QwenLM/Qwen2.5,Scopus-only group.
+"o4-mini (group S, S04)",2025-04,web checked,https://en.wikipedia.org/wiki/OpenAI_o4-mini,Scopus-only group.
+"Claude 3.5 Sonnet v1 (group S, S08)",2024-06,web checked,https://anthropic.com/research/claude-3-5-sonnet,Scopus-only group.
+"GPT-5 (group S, S09)",2025-08,web checked,https://openai.com/index/gpt-5-new-era-of-work/,Scopus-only group.
+"GPT-5.2 (group S, S12)",2025-12,web checked,https://openai.com/index/introducing-gpt-5-2/?id=GPT-5.2,Scopus-only group.
+"Vicuna-7B v1.5 (group S, S14)",2023-08,web checked,https://www.github.com/lm-sys/FastChat/blob/main/docs/vicuna_weights_version.md,"Scopus-only group. FastChat docs give Aug. 1, 2023; Hugging Face weights commit dated 2023-07-29."
+"Amazon Nova Premier (group S, S15)",2025-04,web checked,https://aws.amazon.com/about-aws/whats-new/2025/04/amazon-nova-premier-complex-tasks-model-distillation,Scopus-only group.
+"DeepSeek (group S, S16)",2023-11,web checked,https://www.thepaper.cn/newsDetail_forward_25168992,"Scopus-only group. Press report of Nov 2, 2023 announcement; official Hugging Face weights commit dated 2023-10-28."
+"Qwen2-VL-7B (group S, S18)",2024-08,web checked,https://github.com/QwenLM/Qwen2-VL,Scopus-only group.
+"Qwen3-8B (group S, S20)",2025-04,web checked,https://github.com/QwenLM/Qwen2.5,Scopus-only group.
+"Qwen2-7B-Instruct (group S, S23)",2024-06,web checked,https://github.com/QwenLM/Qwen2.5,Scopus-only group.
+"Mistral-7B-Instruct-v0.3 (group S, S25)",2024-05,web checked,https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3/commits/main,Scopus-only group. Official Hugging Face repository initial commit and weights upload dated 2024-05-22.
+"Qwen2.5-14B (group S, S31)",2024-09,web checked,https://github.com/QwenLM/Qwen2.5,Scopus-only group.
+"DeepSeek-R1-Distill-Qwen-32B (group S, S34)",2025-01,web checked,https://api-docs.deepseek.com/news/news250120/?pubDate=20250218,Scopus-only group.
+custom GPTs (OpenAI),2023-11,web checked,https://searchenginejournal.com/openai-introduces-gpt-4-turbo-custom-gpts-assistants-api-and-more,Group M. Article dated 2023-11-06 reports OpenAI launched GPTs at DevDay
+LLaVA (version not stated),2023-04,web checked,https://github.com/haotian-liu/llava,"Group M. README: first LLaVA release 4/17, year 2023 implied; 9 months; LLaVA-1.5 also yes"
+Qwen-7B,2023-08,web checked,https://technode.com/2023/08/04/alibaba-open-sources-two-large-models-with-7-billion-parameters/,Group M. Base of the paper's fine-tunes; open-sourced early August 2023; 5 months
+openchat-3.5-1210,2023-12,web checked,https://huggingface.co/openchat/openchat-3.5-1210/commits/main/.gitattributes,Group M. HF initial commit 2023-12-12; Mistral-7B-Instruct-v0.2 also 2023-12
+NexusRaven-13B-v2,2023-12,web checked,https://insidehpc.com/2023/12/nexusflow-unveils-open-source-generative-ai-model/,Group M. Article dated 2023-12-05 reports NexusRaven-V2 release; 2 months
+gpt-3.5-turbo-1106,2023-11,web checked,https://searchenginejournal.com/openai-introduces-gpt-4-turbo-custom-gpts-assistants-api-and-more,"Group M. Snapshot 1106; article dated 2023-11-06 reports updated GPT-3.5 Turbo, identifier not named"
+Phi-3-mini-4k,2024-04,web checked,https://azure.microsoft.com/en-us/blog/introducing-phi-3/,Group M. Microsoft post dated 2024-04-23; Llama-3-8B also 2024-04; after paper month
+CogVLM-chat-v1.1,2023-11,web checked,https://cdn.jsdelivr.net/gh/thudm/cogvlm@main/README.md,Group M. Mirror of official repo README: news 2023/11/20 cogvlm-chat-v1.1; 4 months
+ShareGPT4V-7B,2023-11,web checked,https://github.com/ShareGPT4Omni/ShareGPT4V,Group M. Repo news 2023/11/22: ShareGPT4V-7B checkpoint available; 4 months
+Llama Guard,2023-12,web checked,https://ai.meta.com/blog/purple-llama-open-trust-safety-generative-ai/,"Group M. Meta post dated 2023-12-07; NeMo 43B is NVIDIA internal, date not established"
+OLMo,2024-02,web checked,https://allenai.org/blog/hello-olmo-a-truly-open-llm-43f7e7359222,Group M. Ai2 post dated 2024-02-01 releases OLMo 7B weights; 2 months
+Phi-3-Mini,2024-04,web checked,https://azure.microsoft.com/en-us/blog/introducing-phi-3/,Group M. Microsoft post dated 2024-04-23; Gemma 1.1 also 2024-04; 1 month
+Mistral-7B-Instruct-v0.2,2023-12,web checked,https://mistral.ai/news/la-plateforme/,Group M. Mistral post dated 2023-12-11 introduces v0.2 as downloadable; 5 months
+cygnet-llama-3 (Gray Swan Cygnet),2024-07,web checked,https://grayswan.ai/news/gray-swan-launch,Group M. Gray Swan post dated 2024-07-16; third-party model built on Llama-3; 1 month
+Gemma2-9b-it,2024-06,web checked,https://blog.google/technology/developers/google-gemma-2/,Group M. Google post dated 2024-06-27 releases 9B and 27B; 5 months
+Llama Guard 3 Vision,2024-09,web checked,https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/,Group M. Meta post dated 2024-09-25 introduces Llama Guard 3 11B Vision; 2 months
+LlamaGuard 3-1B,2024-09,web checked,https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/,Group M. Meta post dated 2024-09-25 covers Llama Guard 3 1B; 4 months
+QwQ-preview 32B,2024-11,web checked,https://gigazine.net/gsc_news/en/20241128-alibaba-qwen-qwq-32b-preview,"Group M. Report dated 2024-11-28, model on Hugging Face; Aegis Guard 2.0 date unchecked"
+Llama-3.2-90B,2024-09,web checked,https://ai.meta.com/blog/llama-3-2-connect-2024-vision-edge-mobile-devices/,Group M. Meta post dated 2024-09-25 releases 11B and 90B vision models; 6 months
+Meta-SecAlign-70B,2025-07,web checked,https://arxiv.org/abs/2507.02735v1,Group M. arXiv v1 2025-07-03 links HF weights; Claude Sonnet 4 (2025-05) also after paper
+gemini-1.5-flash-001,2024-05,web checked,https://docs.cloud.google.com/vertex-ai/generative-ai/docs/learn/model-versions,"Group M. Vertex AI docs: release date 2024-05-24; exactly 12 months, on the boundary"
+o3 and o4-mini,2025-04,web checked,https://techcrunch.com/2025/04/16/openai-launches-a-pair-of-ai-reasoning-models-o3-and-o4-mini/,"Group M. Report dated 2025-04-16, available in ChatGPT that day; 1 month"
+Qwen2-Instruct-7B,2024-06,web checked,https://qwenlm.github.io/blog/qwen2/?id=Qwen2,"Group M. Qwen blog dated 2024-06-07, weights on Hugging Face; 13 months, just past boundary"
+GPT-4.1,2025-04,web checked,https://www.macrumors.com/2025/04/14/openai-coding-focused-models/,"Group M. Report dated 2025-04-14, available in API that day; 3 months"
+command-a-reasoning,2025-08,web checked,https://docs.cohere.com/changelog/2025-08-21-command-a-reasoning,Group M. Cohere changelog dated 2025-08-21; GPT-5 and GPT-5 mini also 2025-08
+Qwen3-32B,2025-04,web checked,https://www.alibabacloud.com/blog/alibaba-introduces-qwen3-setting-new-benchmark-in-open-source-ai-with-hybrid-reasoning_602192,Group M. Alibaba Cloud post dated 2025-04-29 lists 32B as open sourced; 9 months
+GPT-5.2-Codex,2025-12,web checked,https://www.gigazine.net/gsc_news/en/20251219-openai-gpt-5-2-codex,"Group M. Announced 2025-12-18, in Codex for paid users; Gemini 3 Flash also 2025-12"
+Vicuna-7B,2023-03,web checked,https://www.github.com/lm-sys/FastChat/blob/main/docs/vicuna_weights_version.md,"Blind-set papers, 18 November 2026. No version named. FastChat docs date the first Vicuna weights (v0) Mar 30, 2023 and the latest (v1.5) Aug 1, 2023, so any version is at most 5 months before the paper. Same page as the table source for Vicuna-7B v1.5."
+Guanaco,2023-05,web checked,https://huggingface.co/api/models/timdettmers/guanaco-7b/commits/main,"Blind-set papers, 18 November 2026. Hugging Face repo of the QLoRA author: initial commit and model upload 2023-05-22 (upload date, no announcement page checked). Falcon 7B (repo created 2023-04-24, readme and license 2023-05-25) and MPT-7B are from the same period; 4 months before the paper, yes with any of them."
+SeaLLM-7B-v2,2024-01,web checked,https://huggingface.co/api/models/SeaLLMs/SeaLLM-7B-v2/commits/main,"Blind-set papers, 18 November 2026. Released after the first arXiv version (2023-10), so the coded text is a later revision. Official Hugging Face repo initial commit and upload 2024-01-29, readme edits 2024-01-31; model card gives no release date, public availability may be early 2024-02. GPT-3.5-turbo-0613 (2023-06, table) alone also gives yes."
+OPT-125M; OPT-1.3b; OPT-2.7b,2022-05,web checked,https://huggingface.co/facebook/opt-2.7b,"Blind-set papers, 18 November 2026. Model card: OPT first released in the metaseq repository on May 3rd 2022 by Meta AI. 27 months before the paper month. GPT-Neo is older (2021, not checked)."
+DeepSeek-R1-Distill-Llama-8B,2025-01,web checked,https://api-docs.deepseek.com/news/news250120,"Blind-set papers, 18 November 2026. DeepSeek news post dated 2025/01/20 announces open source distilled models; official Hugging Face repos for Distill-Llama-8B and Distill-Qwen-7B were created 2025-01-20. Same release as the table rows for the 14B and 32B distills. 1 month before the paper."
+Gemma-4-E4B-IT,2026-04,web checked,https://blog.google/innovation-and-ai/technology/developers-tools/gemma-4/?hl=pt,"Blind-set papers, 18 November 2026. Google blog dated Apr 02, 2026 releases Gemma 4 in sizes E2B, E4B, 26B and 31B with weights on Hugging Face. 6 months before the paper month. Qwen3.5-4B is older (announced 2026-03-02 per Gigazine report of 2026-03-03)."

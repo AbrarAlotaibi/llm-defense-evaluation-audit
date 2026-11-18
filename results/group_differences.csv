@@ -1,0 +1,29 @@
+practice,scope,n_high_impact,k_high_impact,n_random,k_random,difference_points,ci95_low,ci95_high
+Attacker access stated as an explicit threat model,all years,96,51,64,24,15.6,-0.1,30.1
+Attacks adapt to the defense (not static only),all years,96,37,64,22,4.2,-11.1,18.6
+Attack designed with the defense in mind,all years,96,16,64,6,7.3,-4.1,17.3
+Any measure of cost to benign use,all years,96,86,64,47,16.1,4.1,28.9
+Refusals on benign inputs measured,all years,96,45,64,34,-6.2,-21.4,9.4
+Task utility measured,all years,96,64,64,32,16.7,1.2,31.4
+Combination with another defense evaluated as a whole,all years,96,25,64,11,8.9,-4.6,20.9
+At least one closed model,all years,96,65,64,25,28.6,12.9,42.6
+At least one model released in the 12 months before the paper,all years,96,92,64,40,33.3,20.9,45.8
+Own validation of the judge,all years,96,21,64,11,4.7,-8.4,16.5
+Repeated runs,all years,96,25,64,14,4.2,-9.7,16.9
+Interval or deviation with a main result,all years,96,25,64,18,-2.1,-16.4,11.4
+Inference cost measured,all years,96,29,64,31,-18.2,-32.8,-2.9
+Code or data released,all years,96,73,64,25,37.0,21.5,50.3
+Attacker access stated as an explicit threat model,2025,18,13,26,8,41.5,11.4,62.4
+Attacks adapt to the defense (not static only),2025,18,7,26,6,15.8,-10.7,41.3
+Attack designed with the defense in mind,2025,18,5,26,1,23.9,2.5,47.2
+Any measure of cost to benign use,2025,18,17,26,18,25.2,0.5,45.0
+Refusals on benign inputs measured,2025,18,11,26,13,11.1,-17.7,36.9
+Task utility measured,2025,18,11,26,14,7.3,-21.2,33.4
+Combination with another defense evaluated as a whole,2025,18,8,26,4,29.1,2.1,52.8
+At least one closed model,2025,18,13,26,10,33.8,3.9,55.9
+At least one model released in the 12 months before the paper,2025,18,16,26,21,8.1,-16.1,28.4
+Own validation of the judge,2025,18,1,26,6,-17.5,-37.0,6.0
+Repeated runs,2025,18,2,26,5,-8.1,-28.4,16.1
+Interval or deviation with a main result,2025,18,5,26,4,12.4,-11.3,37.3
+Inference cost measured,2025,18,10,26,10,17.1,-11.9,42.6
+Code or data released,2025,18,14,26,13,27.8,-1.4,50.1

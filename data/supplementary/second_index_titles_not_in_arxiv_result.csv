@@ -1,0 +1,84 @@
+n,classification_by_title,title,year,venue,arxiv_id,doi
+1,"not eligible by title (attack, position, other topic)",Many-shot Jailbreaking,2024,neurips,,
+2,same paper as a frame record under another title,MASTERKEY: Automated Jailbreaking of Large Language Model Chatbots,2024,NDSS,,
+3,"not eligible by title (attack, position, other topic)",LLM-Fuzzer: Scaling Assessment of Large Language Model Jailbreaks,2024,USENIX Security Symposium,,
+4,"not eligible by title (attack, position, other topic)",A Hitchhiker's Guide to Jailbreaking ChatGPT via Prompt Engineering,2024,SEA4DQ@SIGSOFT FSE,,10.1145/3663530.3665021
+5,same paper as a frame record under another title,PIGuard: Prompt Injection Guardrail via Mitigating Overdefense for Free,2025,acl,,
+6,same paper as a frame record under another title,Position: Building Guardrails for Large Language Models Requires Systematic Design,2024,icml,,
+7,same paper as a frame record under another title,Prompt injection attacks on vision language models in oncology,2025,Nature Communications,,10.1038/s41467-024-55631-x
+8,"candidate: defense, defense evaluation or benchmark",AgentDoG: A Diagnostic Guardrail Framework for AI Agent Safety and Security,2026,arXiv,2601.18491,
+9,same paper as a frame record under another title,Defensive Prompt Patch: A Robust and Generalizable Defense of Large Language Models against Jailbreak Attacks,2025,acl,,
+10,"candidate: defense, defense evaluation or benchmark",GuardBench: A Large-Scale Benchmark for Guardrail Models,2024,emnlp,,10.18653/v1/2024.emnlp-main.1022
+11,"not eligible by title (attack, position, other topic)",Multi-Turn Jailbreaking Large Language Models via Attention Shifting,2025,aaai,,
+12,same paper as a frame record under another title,HiddenDetect: Detecting Jailbreak Attacks against Multimodal Large Language Models via Monitoring Hidden States,2025,acl,,
+13,"not eligible by title (attack, position, other topic)",Jailbreak Open-Sourced Large Language Models via Enforced Decoding,2024,acl,,10.18653/v1/2024.acl-long.299
+14,"not eligible by title (attack, position, other topic)",Swiss Cheese Model for AI Safety: A Taxonomy and Reference Architecture for Multi-Layered Guardrails of Foundation Model Based Agents,2025,ICSA,,
+15,"not eligible by title (attack, position, other topic)","Safe in Isolation, Dangerous Together: Agent-Driven Multi-Turn Decomposition Jailbreaks on LLMs",2025,acl,,
+16,"not eligible by title (attack, position, other topic)",ColJailBreak: Collaborative Generation and Editing for Jailbreaking Text-to-Image Deep Generation,2024,neurips,,
+17,"not eligible by title (attack, position, other topic)",Modular Safety Guardrails Are Necessary for Foundation-Model-Enabled Robots in the Real World,2026,arXiv,2602.04056,10.48550/arxiv.2602.04056
+18,same paper as a frame record under another title,Robust Safety Classifier Against Jailbreaking Attacks: Adversarial Prompt Shield,2024,unknown,,10.18653/v1/2024.woah-1.12
+19,"not eligible by title (attack, position, other topic)",Vulnerability of Large Language Models to Output Prefix Jailbreaks: Impact of Positions on Safety,2025,naacl,,10.18653/v1/2025.findings-naacl.219
+20,"not eligible by title (attack, position, other topic)",Monte Carlo Tree Search Based Prompt Autogeneration for Jailbreak Attacks against LLMs,2025,coling,,
+21,"candidate: defense, defense evaluation or benchmark",GuardFormer: Guardrail Instruction Pretraining for Efficient SafeGuarding,2024,SafeGenAi @ NeurIPS,,
+22,"not eligible by title (attack, position, other topic)","""The Diagram is like Guardrails"": Structuring GenAI-assisted Hypotheses Exploration with an Interactive Shared Representation",2025,arxiv,2503.16791,10.48550/arXiv.2503.16791
+23,"not eligible by title (attack, position, other topic)",BaitAttack: Alleviating Intention Shift in Jailbreak Attacks via Adaptive Bait Crafting,2024,emnlp,,10.18653/v1/2024.emnlp-main.877
+24,"not eligible by title (attack, position, other topic)","Guardrails and Security for LLMs: Safe, Secure and Controllable Steering of LLM Applications",2025,acl,,
+25,same paper as a frame record under another title,Chain-of-Jailbreak Attack for Image Generation Models via Step by Step Editing,2025,acl,,
+26,"not eligible by title (attack, position, other topic)",EFFICIENT JAILBREAK ATTACK SEQUENCES ON LARGE LANGUAGE MODELS VIA MULTI-ARMED BANDIT-BASED CONTEXT SWITCHING,2025,iclr,,
+27,"not eligible by title (attack, position, other topic)",Analogy-based Multi-Turn Jailbreak against Large Language Models,2025,neurips,,
+28,borderline,DeepResearchGuard: Deep Research with Open-Domain Evaluation and Multi-Stage Guardrails for Safety,2025,arxiv,2510.10994,
+29,"candidate: defense, defense evaluation or benchmark",Unraveling the Mystery: Defending Against Jailbreak Attacks Via Unearthing Real Intention,2025,coling,,
+30,"candidate: defense, defense evaluation or benchmark",Exploiting Task-Level Vulnerabilities: An Automatic Jailbreak Attack and Defense Benchmarking for LLMs,2025,USENIX Security Symposium,,
+31,"not eligible by title (attack, position, other topic)",SemanticCamo: Jailbreaking Large Language Models through Semantic Camouflage,2025,acl,,10.18653/v1/2025.findings-acl.745
+32,"not eligible by title (attack, position, other topic)",The Dangers of Indirect Prompt Injection Attacks on LLM-based Autonomous Web Navigation Agents: A Demonstration,2025,emnlp,,
+33,"candidate: defense, defense evaluation or benchmark",Disentangled Safety Adapters Enable Efficient Guardrails and Flexible Inference-Time Alignment,2025,arxiv,2506.00166,10.48550/arXiv.2506.00166
+34,"not eligible by title (attack, position, other topic)",DAMON: A Dialogue-Aware MCTS Framework for Jailbreaking Large Language Models,2025,unknown,,10.18653/v1/2025.emnlp-main.323
+35,"candidate: defense, defense evaluation or benchmark",On Guardrail Models’ Robustness to Mutations and Adversarial Attacks,2025,emnlp,,
+36,"candidate: defense, defense evaluation or benchmark",Attack as Defense: Safeguarding Large Vision-Language Models from Jailbreaking by Adversarial Attacks,2025,emnlp,,
+37,"not eligible by title (attack, position, other topic)",SafeVision: Efficient Image Guardrail with Robust Policy Adherence and Explainability,2025,arxiv,2510.23960,10.48550/arXiv.2510.23960
+38,"candidate: defense, defense evaluation or benchmark",Feint and Attack: Jailbreaking and Protecting LLMs via Attention Distribution Modeling,2025,ijcai,,10.24963/ijcai.2025/56
+39,borderline,Student-Teacher Prompting for Red Teaming to Improve Guardrails,2023,unknown,,10.18653/v1/2023.artofsafety-1.2
+40,"not eligible by title (attack, position, other topic)","Guardrails, not Guidance: Understanding Responses to LGBTQ+ Language in Large Language Models",2025,naacl,,
+41,"candidate: defense, defense evaluation or benchmark",Challenges and Remedies of Domain-Specific Classifiers as LLM Guardrails: Self-Harm as a Case Study,2025,naacl,,10.18653/v1/2025.naacl-industry.15
+42,"candidate: defense, defense evaluation or benchmark",Knowledge Graph Unlearning to Defend Language Model Against Jailbreak Attack,2024,iclr,,
+43,"not eligible by title (attack, position, other topic)",Prompt injection attacks on vision-language models for surgical decision support,2025,unknown,,10.1101/2025.07.16.25331645
+44,"candidate: defense, defense evaluation or benchmark",Strong but Brittle: Simple Attacks Subvert Reasoning-based Safety Guardrails,2026,COLM 2026,,
+45,"not eligible by title (attack, position, other topic)",STAC: When Innocent Tools Form Dangerous Chains to Jailbreak LLM Agents,2025,arxiv,2509.25624,10.48550/arXiv.2509.25624
+46,"candidate: defense, defense evaluation or benchmark",Summary the Savior: Harmful Keyword and Query-based Summarization for LLM Jailbreak Defense,2025,naacl,,
+47,"not eligible by title (attack, position, other topic)",AutoRAN: Weak-to-Strong Jailbreaking of Large Reasoning Models,2025,arxiv,2505.10846,10.48550/arXiv.2505.10846
+48,"not eligible by title (attack, position, other topic)",All You Need Is S P A C E: When Jailbreaking Meets Bias Audit and Reveals What Lies Beneath the Guardrails (Student Abstract),2025,aaai,,10.1609/aaai.v39i28.35249
+49,"candidate: defense, defense evaluation or benchmark",Defending Speech-enabled LLMs Against Adversarial Jailbreak Threats,2025,interspeech,,10.21437/Interspeech.2025-1921
+50,"candidate: defense, defense evaluation or benchmark",AGD: Adversarial Game Defense Against Jailbreak Attacks in Large Language Models,2025,acl,,
+51,"not eligible by title (attack, position, other topic)",Towards Visualization-of-Thought Jailbreak Attack against Large Visual Language Models,2025,neurips,,
+52,"candidate: defense, defense evaluation or benchmark",English as Defense Proxy: Mitigating Multilingual Jailbreak via Eliciting English Safety Knowledge,2025,unknown,,10.18653/v1/2025.findings-emnlp.62
+53,"not eligible by title (attack, position, other topic)",A pen mark is all you need - Incidental prompt injection attacks on Vision Language Models in real-life histopathology,2024,unknown,,10.1101/2024.12.11.24318840
+54,"candidate: defense, defense evaluation or benchmark",Customize Multi-modal RAI Guardrails with Precedent-based predictions,2025,COLM,,
+55,"candidate: defense, defense evaluation or benchmark",Gamma-Guard: Lightweight Residual Adapters for Robust Guardrails in Large Language Models,2025,emnlp,,
+56,"not eligible by title (attack, position, other topic)",A Penalty-Based Guardrail Algorithm for Non-Decreasing Optimization with Inequality Constraints,2024,arxiv,2405.01984,10.48550/arXiv.2405.01984
+57,"candidate: defense, defense evaluation or benchmark","GuardReasoner-Omni: A Reasoning-based Multi-modal Guardrail for Text, Image, and Video",2026,arXiv,2602.03328,10.48550/arxiv.2602.03328
+58,"not eligible by title (attack, position, other topic)",Using Humor to Bypass Safety Guardrails in Large Language Models,2025,acl,,
+59,"candidate: defense, defense evaluation or benchmark",Utilizing Jailbreak Probability to Attack and Safeguard Multimodal LLMs,2025,arxiv,,10.48550/arXiv.2503.06989
+60,"not eligible by title (attack, position, other topic)",Beneath the Facade: Probing Safety Vulnerabilities in LLMs via Auto-Generated Jailbreak Prompts,2025,unknown,,10.18653/v1/2025.findings-emnlp.960
+61,"candidate: defense, defense evaluation or benchmark",Proxy Barrier: A Hidden Repeater Layer Defense Against System Prompt Leakage and Jailbreaking,2025,emnlp,,
+62,borderline,PROOD: A Simple LLM Out-of-Distribution Guardrail Leveraging Response Semantics,2025,emnlp,,
+63,borderline,PlanGuard: A Guardrail for Multi-Step Plan Safety in Embodied Agents,2026,arXiv,2609.32801,
+64,"not eligible by title (attack, position, other topic)",Constraining the Commit Boundary: A DIO/ODI-Informed Authorization Guardrail for Agentic Entity Resolution,2026,arXiv,2610.37407,
+65,"not eligible by title (attack, position, other topic)",PoseGuard: Pose-Guided Generation with Safety Guardrails,2025,arxiv,2508.02476,
+66,borderline,Towards Policy-Compliant Agents: Learning Efficient Guardrails For Policy Violation Detection,2025,arxiv,2510.03485,
+67,"not eligible by title (attack, position, other topic)",Evaluating Intellectual Property Guardrails of Generative Image Models: A Technical Report,2026,arXiv,2607.02582,
+68,"not eligible by title (attack, position, other topic)",Automated Generation of Multilingual Jailbreak Prompts,2025,Reliable ML @ NeurIPS,,
+69,"candidate: defense, defense evaluation or benchmark",Defending ChatGPT against Jailbreak Attack via Self-Reminder,2023,unknown,,10.21203/rs.3.rs-2873090/v1
+70,"not eligible by title (attack, position, other topic)",Frustratingly Easy Jailbreak of Large Language Models via Output Prefix Attacks,2024,unknown,,10.21203/rs.3.rs-4385503/v1
+71,"not eligible by title (attack, position, other topic)",Vulnerability to Multimodal Jailbreak and Prompt Injection Attacks under Activation Quantization,2026,UniWorld @ ECCV,,
+72,"not eligible by title (attack, position, other topic)",Fact-Checking the Jailbreak: A Claim-Level Framework for Structured Misinformation Assessment,2026,EMNLP 2026,,
+73,"candidate: defense, defense evaluation or benchmark",SafeLogo: Turning Your Logos into Jailbreak Shields via Micro-Regional Adversarial Training,2026,CVPR 2026,,
+74,"not eligible by title (attack, position, other topic)",Anchoring the Mind of Multimodal Reasoners: Cognitive Bias as a Vector for Jailbreak Attacks,2026,CVPR 2026,,
+75,same paper as a frame record under another title,MMJ-Bench: A Comprehensive Study on Jailbreak Attacks and Defenses for Vision Language Models,2025,aaai,,10.1609/aaai.v39i26.34983
+76,same paper as a frame record under another title,Jigsaw Puzzles: Splitting Harmful Questions to Jailbreak Large Language Models in Multi-turn Interactions,2025,COLM,,
+77,same paper as a frame record under another title,Jailbreak Defense in a Narrow Domain: Failures of existing methods and Improving Transcript-Based Classifiers,2024,AdvML-Frontiers @ NeurIPS,,
+78,"not eligible by title (attack, position, other topic)",Compressed but Compromised? A Study of Jailbreaking in Compressed LLMs,2025,Lock-LLM @ NeurIPS,,
+79,"not eligible by title (attack, position, other topic)",PANDORA: Detailed LLM Jailbreaking via Collaborated Phishing Agents with Decomposed Reasoning,2024,SeT LLM @ ICLR,,
+80,same paper as a frame record under another title,LLM Stinger: Jailbreaking LLMs Using RL Fine-Tuned LLMs (Student Abstract),2025,aaai,,10.1609/aaai.v39i28.35263
+81,"not eligible by title (attack, position, other topic)",Second-order Jailbreaks: Generative Agents Successfully Manipulate Through an Intermediary,2023,MASEC @ NeurIPS,,
+82,"candidate: defense, defense evaluation or benchmark",Improved Robustness against Indirect Prompt Injection Can Be Built into LLMs,2026,COLM 2026,,
+83,"candidate: defense, defense evaluation or benchmark",Locks Tested Without Burglars: Using Coding Assistants to Break Prompt Injection Defenses,2025,Reliable ML @ NeurIPS,,

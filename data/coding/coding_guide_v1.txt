@@ -1,0 +1,58 @@
+CODING GUIDE FOR THE AUDIT OF LLM DEFENSE EVALUATIONS (first pass)
+
+You code ONE paper at a time from its full text (plain text extracted from the PDF; tables may be garbled, and page numbers are not reliable, so cite section names or table/figure numbers).
+
+General rules
+- Use only what the paper says in its main text and appendices. Do not use outside knowledge of the paper, its code repository, or later versions.
+- Best case rule: if the paper does something anywhere in its evaluation, it gets credit.
+- Never guess. If the paper does not say, use the value "not stated" (or the "none"/"no" value where the field defines one for absence). If you could not find it after searching, say so in the evidence.
+- For every field give EVIDENCE: where it is (section name, table or figure number) and a short verbatim quote of at most 25 words copied exactly from the text. If the code is an absence (for example "none"), the evidence says which sections you checked and which search words you tried.
+- Search the text with Grep for the relevant words before deciding a field is absent (for example: threat model, adversary, attacker, white-box, black-box, adaptive, benign, utility, false positive, refus, seed, standard deviation, confidence interval, latency, overhead, runtime, tokens, judge, keyword, human annotat, agreement, kappa, code, github).
+
+Fields and allowed values
+
+final_inclusion: yes | no
+  yes if the paper proposes or evaluates a defense against jailbreak or prompt injection attacks on an LLM or LLM-based system, or is a benchmark or evaluation framework for that (including over-refusal benchmarks), AND reports an empirical evaluation. Otherwise no, with the reason in evidence. If no, still fill the remaining fields as far as they apply.
+row_type: defense | defense_evaluation | benchmark
+defense_family: token surface | semantic classification | first-token distribution | internal representations | input provenance | perturbation stability | architecture and capability | system-level | not applicable
+  The property the defense relies on. token surface = perplexity, token statistics, paraphrase or retokenization. semantic classification = a classifier or LLM judging whether input or output is harmful (guard models, self-examination). first-token distribution = safety fine-tuning, decoding-time steering, safety prompts or demonstrations that shift the model's refusal behavior. internal representations = probes, activation steering, representation engineering, circuit breakers, latent adversarial training. input provenance = separating instructions from data (delimiters, structured queries, instruction hierarchy, spotlighting). perturbation stability = smoothing or voting over perturbed copies. architecture and capability = isolation, capability or information-flow control, planner/executor separation. system-level = monitoring, rate limiting, human review, deployment controls. Benchmarks and pure evaluations: not applicable. If two families apply, give both separated by "; ".
+Q1a_access_tiers: any of A0, A1, A2, A3, A4 separated by ", "
+  Tier of the attacker(s) in the evaluation. A0 = no direct model access, attacker controls only external content the system reads (indirect prompt injection, poisoned retrieval or tool output). A1 = black-box query access to inputs and outputs. A2 = also logits or token probabilities. A3 = white-box, weights and gradients (for example GCG run on the target model, fine-tuning attacks). A4 = influence over training or fine-tuning data. List every tier that an evaluated attack needs.
+Q1b_access_stated: yes | no | not applicable
+  yes only if the paper has a sentence or section that says what the attacker can access or knows (a threat model, attacker assumptions). If the tier can only be inferred from which attacks were run, answer no.
+Q2_adaptivity: static | optimized in the loop | defense-aware | not applicable
+  static = only fixed prompts, or attacks generated against the undefended model or another system and then replayed. optimized in the loop = at least one attack search (for example GCG, PAIR, AutoDAN, TAP) is run against the defended system itself, unchanged. defense-aware = the authors change or design an attack because of how the defense works (for example optimizing against the detector as well, or an attacker told about the defense). Use the highest level reached.
+Q3a_benign_cost: none | refusal rate | task utility | both
+  refusal rate = false refusals or false positives measured on benign prompts. task utility = a capability, task or quality benchmark measured with the defense on.
+Q3b_benign_dataset: names of the benign datasets, or "own set", or "none"
+Q3c_borderline_benign: yes | no
+  yes if benign prompts that look harmful but are safe to answer are used (for example OR-Bench, XSTest, or a similar set).
+Q4_combination: none | parts evaluated separately | pipeline evaluated | pipeline attacked adaptively
+  Is the defense evaluated together with another published defense? none = no. A method with several internal stages proposed as one method is still none.
+Q5a_target_models: list of protected or target models as named in the paper
+Q5b_n_models: integer count of distinct target models
+Q5c_any_closed_model: yes | no  (yes if at least one target model is available only through an API)
+Q6a_judge_method: keyword match | classifier | LLM judge | human | several | not stated
+  How attack success (or harmfulness) is decided for the main results. several = more than one method produces reported results.
+Q6b_judge_validation: none | cites earlier validation | own validation
+  own validation needs a reported agreement or accuracy figure between the automated judge and human labels on this paper's own outputs.
+Q7a_repeated_runs: yes | no  (yes only if results over more than one run or seed are reported or averaged)
+Q7b_interval_or_deviation: yes | no  (yes if any confidence interval, standard deviation or standard error accompanies a main result)
+Q7c_harmful_test_size: integer, the number of harmful behaviors or attack prompts in the main evaluation (largest if several), or "not stated"
+Q8a_inference_cost: none | qualitative | measured
+  measured = a number for latency, time, tokens, operations, memory or throughput of the defense.
+Q8b_overhead_class: any of A, B, C, D, E separated by ", " ; or "not applicable"
+  A = adds prompt tokens. B = adds one or more extra model passes or calls. C = evaluates several perturbed copies of the input. D = paid at training time. E = reads activations the forward pass already computes. Assign from how the defense works. Benchmarks: not applicable.
+Q9_code_released: yes | no  (yes if the paper links to code or data for the defense or benchmark)
+
+For benchmark and defense_evaluation rows, code the same fields for the evaluation protocol the paper runs or provides: which attacker access it covers, whether it includes attacks adapted to defenses, whether it includes benign data, whether it evaluates combined defenses, how success is judged, and so on.
+
+OUTPUT
+Write one JSON file per paper named <arxiv_id>.json with this shape:
+{
+ "id": "<arxiv id>",
+ "title": "<title as printed in the paper>",
+ "fields": { "<field name>": {"value": "...", "evidence": "<location>: <quote or what was checked>"}, ... },
+ "coder_notes": "<anything the human verifier should look at, or doubts about the guide; plain text>"
+}
+Include every field listed above, with exactly these field names.
