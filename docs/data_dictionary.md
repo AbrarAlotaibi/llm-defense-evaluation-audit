@@ -62,14 +62,18 @@ A record is eligible when both passes assign an eligible role, not eligible when
 | `q8a_inference_cost` | `none`, `qualitative`, `measured` |
 | `q8b_overhead_class` | Any of A to E, or `not applicable` |
 | `q9_code_released` | `yes`, `no` |
-| `entered_by`, `verified_by_author` | Provenance of the row. `verified_by_author` is `yes` for the papers whose codes the first author verified, and empty otherwise |
+| `entered_by`, `verified_by_author` | Provenance of the row. `entered_by` says whether the review step reviewed the codes of the first step or coded the paper anew. `verified_by_author` is `yes` for the papers whose codes the first author verified, and empty otherwise |
 | `coding_status` | `coded` for every row in this version |
 
 The decision rule for each field is in `coding_guide_v2.txt`. Other columns (`link`, `authors_first_three`, `year`, `title`, `citations`, `venue`, `peer_reviewed`, `goal_at_screening`, `modality_at_screening`, `notes`) are metadata.
 
 `first_pass_evidence.csv`: `paper_id`, `field`, `first_pass_value`, `evidence`. The evidence gives the location in the paper and a verbatim quote, or, for an absence value, the sections checked and the search words tried. Field names are those of the coding guide.
 
-`verification_by_first_author.csv` (added when the verification is finished): `paper_id`, `field`, `decision` (`accept` or `change`), `code_of_the_first_author`. `verification_sample.json` gives the random seed, the size of the sampling frame and the order of the sample.
+`second_pass_decisions.csv`: `paper_id`, `field`, `decision` (`accepted`, `changed`, or `coded anew` for the 18 papers that the review step coded without being shown a proposal), `second_pass_value`, `second_pass_note`, `written_utc`. `second_pass_changes.csv` lists the 258 fields on which the two steps differ: `row_id`, `paper_id`, `field`, `first_pass_value`, `second_pass_value`, `second_pass_note`, `mode`. Where the steps differ, `corpus.csv` holds the value of the review, except for the ten rows whose `mode` says that the change was not applied.
+
+In `data/screening`, `second_pass_eligibility_opinions.csv` and `second_pass_screening_check.csv` hold the opinion of the review step on the 27 readable full-text exclusions and on a random sample of 50 arXiv records that both screening passes rejected. These opinions were not applied to the corpus.
+
+`verification_by_first_author.csv` (added when the verification is finished): `paper_id`, `field`, `decision` (`accept` or `change`), `proposed_code` (the code after the review step), `code_of_the_first_author`. `verification_sample.json` gives the random seed, the size of the sampling frame and the order of the sample.
 
 `hand_coded_pilot.csv`: the two papers that the first author coded by hand without seeing proposals: `paper_id`, `field`, `code_by_first_author`, `first_pass_code`, `same`, `entered_utc`. These codes are not used in `corpus.csv`.
 

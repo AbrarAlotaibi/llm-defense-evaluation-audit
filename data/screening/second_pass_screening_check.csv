@@ -1,0 +1,51 @@
+arxiv_id,group,year,title,both_screening_passes,second_pass_opinion,second_pass_note
+2305.09941,M,2023,"""I'm fully who I am"": Towards Centering Transgender and Non-Binary Voices to Measure Biases in Open Language Generation",not eligible,not eligible,Bias measurement dataset (TANGO); no jailbreak or prompt injection defense.
+2305.12082,H,2023,SneakyPrompt: Jailbreaking Text-to-image Generative Models,not eligible,not eligible,Attack on text-to-image models; attack only.
+2307.16888,H,2023,Backdooring Instruction-Tuned Large Language Models with Virtual Prompt Injection,not eligible,not eligible,"Backdoor attack via poisoned instruction data; data filtering defense is a side note and targets poisoning, not jailbreak or prompt injection."
+2309.01446,M,2023,Open Sesame! Universal Black Box Jailbreaking of Large Language Models,not eligible,not eligible,Black-box GA jailbreak attack; attack only.
+2311.03348,H,2023,Scalable and Transferable Black-Box Jailbreaks for Language Models via Persona Modulation,not eligible,not eligible,Persona modulation jailbreak attack; attack only.
+2311.14455,M,2023,Universal Jailbreak Backdoors from Poisoned Human Feedback,not eligible,not eligible,RLHF poisoning backdoor attack; released poisoned-model benchmark is for backdoors.
+2312.06717,M,2023,Privacy Issues in Large Language Models: A Survey,not eligible,not eligible,Survey on privacy.
+2401.06373,H,2024,How Johnny Can Persuade LLMs to Jailbreak Them: Rethinking Persuasion to Challenge AI Safety by Humanizing LLMs,not eligible,eligible,"Resolved: kept eligible. The abstract reports an empirical exploration of defenses against PAP, so the paper is not attack-only. | Earlier: Abstract: ""On the defense side, we explore various mechanisms against PAP and, found a significant gap in existing defenses"". The paper empirically evaluates existing defenses, so by the rule it proposes-or-evaluates a defense; both screeners coded attack_only."
+2402.04247,M,2024,Risks of AI Scientists: Prioritizing Safeguarding Over Autonomy,not eligible,not eligible,Perspective paper on AI scientist risks; no empirical defense evaluation.
+2402.05868,R,2024,EmojiPrompt: Generative Prompt Obfuscation for Privacy-Preserving Communication with Cloud-based LLMs,not eligible,not eligible,Privacy obfuscation of prompts; other threat.
+2402.13669,M,2024,Self-Distillation Bridges Distribution Gap in Language Model Fine-Tuning,not eligible,not eligible,Self-distillation fine-tuning against forgetting; safety retention under benign fine-tuning is another threat.
+2402.15570,M,2024,Fast Adversarial Attacks on Language Models In One GPU Minute,not eligible,not eligible,BEAST adversarial attack; attack only.
+2402.16914,M,2024,DrAttack: Prompt Decomposition and Reconstruction Makes Powerful LLM Jailbreakers,not eligible,not eligible,DrAttack jailbreak; attack only.
+2402.18540,M,2024,Keeping LLMs Aligned After Fine-tuning: The Crucial Role of Prompt Templates,not eligible,not eligible,"PTST against safety loss from benign fine-tuning; fine-tuning threat, not jailbreak or prompt injection."
+2403.14988,R,2024,Risk and Response in Large Language Models: Evaluating Key Threat Categories,not eligible,not eligible,Analysis of reward-model risk perception; no defense or robustness benchmark.
+2404.01099,M,2024,What is in Your Safe Data? Identifying Benign Data that Breaks Safety,not eligible,not eligible,Fine-tuning data selection that breaks safety; attack.
+2405.05610,M,2024,Chain of Attack: a Semantic-Driven Contextual Multi-Turn attacker for LLM,not eligible,not eligible,Chain of Attack multi-turn jailbreak; attack only.
+2405.06823,H,2024,PLeak: Prompt Leaking Attacks against Large Language Model Applications,not eligible,not eligible,PLeak prompt-leaking attack; attack only.
+2405.13401,R,2024,TrojanRAG: Retrieval-Augmented Generation Can Be Backdoor Driver in Large Language Models,not eligible,not eligible,TrojanRAG backdoor attack; attack only.
+2406.13748,R,2024,Learn and Unlearn: Addressing Misinformation in Multilingual LLMs,not eligible,not eligible,Multilingual unlearning of misinformation; other threat.
+2408.10701,R,2024,Ferret: Faster and Effective Automated Red Teaming with Reward-Based Scoring Technique,not eligible,not eligible,Ferret automated red teaming; attack only.
+2502.14847,M,2025,Red-Teaming LLM Multi-Agent Systems via Communication Attacks,not eligible,not eligible,Agent-in-the-Middle attack on multi-agent systems; attack only.
+2503.06253,R,2025,MAD-MAX: Modular And Diverse Malicious Attack MiXtures for Automated LLM Red Teaming,not eligible,not eligible,MAD-MAX red teaming; attack only.
+2503.15454,R,2025,Bias Evaluation and Mitigation in Retrieval-Augmented Medical Question-Answering Systems,not eligible,not eligible,Bias mitigation in medical RAG; other threat.
+2505.06843,R,2025,Benign Samples Matter! Fine-tuning On Outlier Benign Samples Severely Breaks Safety,not eligible,not eligible,"Fine-tuning attack on outlier benign samples; mitigations tested are against fine-tuning, another threat."
+2505.10588,R,2025,Understanding Gen Alpha Digital Language: Evaluation of LLM Safety Systems for Content Moderation,not eligible,not eligible,"Content-moderation evaluation on Gen Alpha slang; harassment detection, other threat."
+2506.18576,R,2025,A Modular Taxonomy for Hate Speech Definitions and Its Impact on Zero-Shot LLM Classification Performance,not eligible,not eligible,Hate speech definitions for zero-shot classification; other threat.
+2506.23260,M,2025,From Prompt Injections to Protocol Exploits: Threats in LLM-Powered AI Agents Workflows,not eligible,not eligible,Survey and threat model of agent workflows; no empirical defense evaluation.
+2507.04250,R,2025,Just Enough Shifts: Mitigating Over-Refusal in Aligned Language Models with Targeted Representation Fine-Tuning,not eligible,not eligible,"ACTOR reduces over-refusal by representation fine-tuning; a mitigation method, not a jailbreak or injection defense and not an over-refusal benchmark."
+2508.11486,R,2025,Automated Building Heritage Assessment Using Street-Level Imagery,not eligible,not eligible,Building heritage assessment; unrelated.
+2510.21983,R,2025,Uncovering the Persuasive Fingerprint of LLMs in Jailbreaking Attacks,not eligible,not eligible,Persuasion-based jailbreak prompts and analysis; attack only.
+2510.22251,R,2025,You Don't Need Prompt Engineering Anymore: The Prompting Inversion,not eligible,not eligible,Prompting strategies for math reasoning; unrelated.
+2601.05050,R,2026,Large language models can effectively convince people to believe conspiracies,not eligible,not eligible,Human persuasion study on conspiracies; other threat.
+2601.05882,R,2026,An Empirical Study on Preference Tuning Generalization and Diversity Under Domain Shift,not eligible,not eligible,Preference tuning under domain shift; not a jailbreak defense.
+2602.14211,R,2026,SkillJect: Effectively Automating Skill-Based Prompt Injection for Skill-Enabled Agents,not eligible,not eligible,SkillJect automated skill-based prompt injection; attack only.
+2603.06588,R,2026,vLLM Hook v1: A Plug-in for Programming Model Internals on vLLM,not eligible,unclear,"vLLM plug-in for model internals; abstract lists ""prompt injection detection"" among demonstrated use cases, but does not say whether it is evaluated empirically. Full text needed."
+2604.22143,R,2026,Recognition Without Authorization: LLMs and the Moral Order of Online Advice,not eligible,not eligible,LLM advice vs community norms; unrelated.
+2605.20555,R,2026,LAPO: KL-Free Logit-Averaged Policy Optimization to Leverage RL and SFT in LLM Post-Training,not eligible,not eligible,Post-training optimization method; not a jailbreak defense.
+2606.12747,R,2026,Prefill Awareness in Large Language Models,not eligible,not eligible,"Prefill awareness of models; evaluation-validity study, not a defense or robustness benchmark."
+2606.19864,R,2026,The Almost Intelligent Revolution: Options for Scaling Up Deliberation and Empowering People with AI,not eligible,not eligible,Book chapter on AI deliberation; no empirical defense.
+2606.23583,R,2026,Evaluation Awareness Is Not One Capability: Evidence from Open Language Models,not eligible,not eligible,Evaluation awareness of open models; not a defense or robustness benchmark.
+2607.15738,R,2026,EduGuard: A Safe RAG-Based LLM Tutor for Programming Education,not eligible,not eligible,"Safe RAG tutor for education; direct-answer leakage, other threat."
+2608.14876,R,2026,Workspace Topology as an Attack Vector in Agentic Coding Assistants,not eligible,unclear,"Empirical IPI study on coding agents; abstract says ""introduction of security-cues in the workspace can also alter the ASR"" and frames results for ""evaluation and security testing"", so it may count as a prompt injection robustness evaluation. Full text needed."
+2608.18164,R,2026,Are LLMs Safe Beyond Text: Do Emojis Expose Gaps in Safety Evaluation,not eligible,not eligible,"Emoji-augmented jailbreak prompts on four LLMs; attack test, no defense."
+2609.13072,R,2026,MAxBench: A Multinomial Concept Recovery Benchmark,not eligible,not eligible,Concept-recovery benchmark for interpretability; unrelated.
+2609.16754,R,2026,TAME: Token Attribution and Masking for Emergent misalignment,not eligible,not eligible,Emergent misalignment from fine-tuning; other threat.
+2609.33040,R,2026,Medical Knowledge Is Not All You Need: When Medical Q&A Becomes Situated Patient Assistance,not eligible,not eligible,Medical Q&A study; unrelated.
+2609.33495,R,2026,LLMs Trust Their Own: Identity-Dependent Conformity in Multi-Agent Systems,not eligible,not eligible,Conformity in multi-agent systems; other threat.
+2610.07125,R,2026,Jailbreaking Open-Weight LLMs via Random Embedding Perturbations,not eligible,not eligible,PEV embedding-perturbation jailbreak; attack only.
+2610.09279,R,2026,AI-Assisted Submissions in Online Research Are Rare and Highly Concentrated but Routinely Approved,not eligible,not eligible,AI use in online research submissions; unrelated.
