@@ -1,23 +1,23 @@
 practice,scope,n_high_impact,k_high_impact,n_random,k_random,difference_points,ci95_low,ci95_high
-Attacker access stated as an explicit threat model,all years,98,52,67,24,17.2,1.8,31.4
-Attacks adapt to the defense (not static only),all years,98,37,67,22,4.9,-10.0,19.0
-Attack designed with the defense in mind,all years,98,16,67,6,7.4,-3.7,17.2
-Any measure of cost to benign use,all years,98,87,67,52,11.2,-0.2,23.5
-Refusals on benign inputs measured,all years,98,48,67,40,-10.7,-25.3,4.7
-Task utility measured,all years,98,63,67,32,16.5,1.2,31.0
-Combination with another defense evaluated as a whole,all years,98,25,67,14,4.6,-8.9,17.0
-At least one closed model,all years,98,68,67,29,26.1,10.7,40.0
-At least one model released in the 12 months before the paper,all years,98,94,67,45,28.8,17.1,40.9
-Own validation of the judge,all years,98,21,67,12,3.5,-9.4,15.2
-Repeated runs,all years,98,24,67,12,6.6,-6.6,18.5
-Interval or deviation with a main result,all years,98,24,67,17,-0.9,-14.6,12.0
-Inference cost measured,all years,98,25,67,35,-26.7,-40.5,-11.7
-Code or data released,all years,98,76,67,29,34.3,19.2,47.5
-Attacker access stated as an explicit threat model,2025,19,13,27,8,38.8,9.5,60.1
+Attacker access stated as an explicit threat model,all years,97,54,67,24,19.8,4.3,33.9
+Attacks adapt to the defense (not static only),all years,97,37,67,22,5.3,-9.6,19.4
+Attack designed with the defense in mind,all years,97,16,67,7,6.0,-5.3,16.2
+Any measure of cost to benign use,all years,97,84,67,49,13.5,1.2,26.3
+Refusals on benign inputs measured,all years,97,45,67,37,-8.8,-23.7,6.6
+Task utility measured,all years,97,63,67,32,17.2,1.8,31.7
+Combination with another defense evaluated as a whole,all years,97,26,67,14,5.9,-7.7,18.4
+At least one closed model,all years,97,67,67,29,25.8,10.4,39.7
+At least one model released in the 12 months before the paper,all years,97,93,67,45,28.7,17.0,40.9
+Own validation of the judge,all years,97,20,67,12,2.7,-10.1,14.4
+Repeated runs,all years,97,23,67,12,5.8,-7.3,17.7
+Interval or deviation with a main result,all years,97,24,67,17,-0.6,-14.4,12.3
+Inference cost measured,all years,97,25,67,32,-22.0,-36.0,-7.1
+Code or data released,all years,97,74,67,27,36.0,20.8,49.1
+Attacker access stated as an explicit threat model,2025,19,14,27,8,44.1,14.7,64.1
 Attacks adapt to the defense (not static only),2025,19,7,27,6,14.6,-11.0,39.6
-Attack designed with the defense in mind,2025,19,5,27,1,22.6,2.0,45.3
-Any measure of cost to benign use,2025,19,18,27,20,20.7,-2.5,39.9
-Refusals on benign inputs measured,2025,19,12,27,16,3.9,-23.5,29.5
+Attack designed with the defense in mind,2025,19,5,27,2,18.9,-2.7,42.0
+Any measure of cost to benign use,2025,19,17,27,18,22.8,-2.7,43.1
+Refusals on benign inputs measured,2025,19,11,27,14,6.0,-21.7,32.1
 Task utility measured,2025,19,11,27,14,6.0,-21.7,32.1
 Combination with another defense evaluated as a whole,2025,19,8,27,6,19.9,-6.6,44.4
 At least one closed model,2025,19,14,27,10,36.6,7.4,57.9
@@ -25,5 +25,5 @@ At least one model released in the 12 months before the paper,2025,19,17,27,21,1
 Own validation of the judge,2025,19,1,27,6,-17.0,-36.0,5.6
 Repeated runs,2025,19,2,27,4,-4.3,-23.5,18.4
 Interval or deviation with a main result,2025,19,5,27,3,15.2,-7.1,38.8
-Inference cost measured,2025,19,11,27,11,17.2,-11.3,42.1
+Inference cost measured,2025,19,11,27,9,24.6,-4.1,48.5
 Code or data released,2025,19,15,27,15,23.4,-4.5,45.5

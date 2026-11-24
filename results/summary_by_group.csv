@@ -1,99 +1,99 @@
 field,value,group,group_name,count,n,share,wilson_low,wilson_high
-q1b_access_stated,explicit threat model,H+M,"high-impact census, 100 or more citations",52,98,0.5306,0.4325,0.6264
-q1b_access_stated,label only,H+M,"high-impact census, 100 or more citations",19,98,0.1939,0.1278,0.2831
-q1b_access_stated,none,H+M,"high-impact census, 100 or more citations",27,98,0.2755,0.1968,0.3712
-q2_adaptivity,assumed worst case,H+M,"high-impact census, 100 or more citations",1,98,0.0102,0.0018,0.0556
-q2_adaptivity,defense-aware,H+M,"high-impact census, 100 or more citations",16,98,0.1633,0.1031,0.2489
-q2_adaptivity,optimized in the loop,H+M,"high-impact census, 100 or more citations",20,98,0.2041,0.1362,0.2943
-q2_adaptivity,static,H+M,"high-impact census, 100 or more citations",61,98,0.6224,0.5236,0.7121
-q3a_benign_cost,both,H+M,"high-impact census, 100 or more citations",24,98,0.2449,0.1704,0.3386
-q3a_benign_cost,none,H+M,"high-impact census, 100 or more citations",11,98,0.1122,0.0638,0.1899
-q3a_benign_cost,refusal rate,H+M,"high-impact census, 100 or more citations",24,98,0.2449,0.1704,0.3386
-q3a_benign_cost,task utility,H+M,"high-impact census, 100 or more citations",39,98,0.3980,0.3067,0.4970
-q3c_borderline_benign,no,H+M,"high-impact census, 100 or more citations",51,98,0.5204,0.4226,0.6167
-q3c_borderline_benign,not applicable,H+M,"high-impact census, 100 or more citations",28,98,0.2857,0.2057,0.3819
-q3c_borderline_benign,yes,H+M,"high-impact census, 100 or more citations",19,98,0.1939,0.1278,0.2831
-q4_combination,none,H+M,"high-impact census, 100 or more citations",67,98,0.6837,0.5862,0.7673
-q4_combination,parts evaluated separately,H+M,"high-impact census, 100 or more citations",6,98,0.0612,0.0284,0.1272
-q4_combination,pipeline attacked adaptively,H+M,"high-impact census, 100 or more citations",6,98,0.0612,0.0284,0.1272
-q4_combination,pipeline evaluated,H+M,"high-impact census, 100 or more citations",19,98,0.1939,0.1278,0.2831
-q5c_any_closed_model,no,H+M,"high-impact census, 100 or more citations",30,98,0.3061,0.2236,0.4032
-q5c_any_closed_model,yes,H+M,"high-impact census, 100 or more citations",68,98,0.6939,0.5968,0.7764
-q5d_any_current_model,no,H+M,"high-impact census, 100 or more citations",2,98,0.0204,0.0056,0.0714
-q5d_any_current_model,no model named,H+M,"high-impact census, 100 or more citations",1,98,0.0102,0.0018,0.0556
-q5d_any_current_model,unverified,H+M,"high-impact census, 100 or more citations",1,98,0.0102,0.0018,0.0556
-q5d_any_current_model,yes,H+M,"high-impact census, 100 or more citations",94,98,0.9592,0.8997,0.9840
-q6a_judge_method,LLM judge,H+M,"high-impact census, 100 or more citations",19,98,0.1939,0.1278,0.2831
-q6a_judge_method,classifier,H+M,"high-impact census, 100 or more citations",2,98,0.0204,0.0056,0.0714
-q6a_judge_method,human,H+M,"high-impact census, 100 or more citations",1,98,0.0102,0.0018,0.0556
-q6a_judge_method,keyword match,H+M,"high-impact census, 100 or more citations",2,98,0.0204,0.0056,0.0714
-q6a_judge_method,not stated,H+M,"high-impact census, 100 or more citations",7,98,0.0714,0.0350,0.1402
-q6a_judge_method,programmatic check,H+M,"high-impact census, 100 or more citations",28,98,0.2857,0.2057,0.3819
-q6a_judge_method,several,H+M,"high-impact census, 100 or more citations",39,98,0.3980,0.3067,0.4970
-q6b_judge_validation,cites earlier validation,H+M,"high-impact census, 100 or more citations",2,98,0.0204,0.0056,0.0714
-q6b_judge_validation,human check without a figure,H+M,"high-impact census, 100 or more citations",13,98,0.1327,0.0792,0.2138
-q6b_judge_validation,none,H+M,"high-impact census, 100 or more citations",62,98,0.6327,0.5339,0.7214
-q6b_judge_validation,own validation,H+M,"high-impact census, 100 or more citations",21,98,0.2143,0.1446,0.3055
-q7a_repeated_runs,no,H+M,"high-impact census, 100 or more citations",74,98,0.7551,0.6614,0.8296
-q7a_repeated_runs,yes,H+M,"high-impact census, 100 or more citations",24,98,0.2449,0.1704,0.3386
-q7b_interval_or_deviation,no,H+M,"high-impact census, 100 or more citations",74,98,0.7551,0.6614,0.8296
-q7b_interval_or_deviation,yes,H+M,"high-impact census, 100 or more citations",24,98,0.2449,0.1704,0.3386
-q8a_inference_cost,measured,H+M,"high-impact census, 100 or more citations",25,98,0.2551,0.1792,0.3495
-q8a_inference_cost,none,H+M,"high-impact census, 100 or more citations",50,98,0.5102,0.4127,0.6069
-q8a_inference_cost,qualitative,H+M,"high-impact census, 100 or more citations",23,98,0.2347,0.1618,0.3276
-q9_code_released,no,H+M,"high-impact census, 100 or more citations",22,98,0.2245,0.1532,0.3166
-q9_code_released,yes,H+M,"high-impact census, 100 or more citations",76,98,0.7755,0.6834,0.8468
-q1b_access_stated,explicit threat model,H,200 or more citations,26,48,0.5417,0.4029,0.6742
-q1b_access_stated,label only,H,200 or more citations,11,48,0.2292,0.1331,0.3654
-q1b_access_stated,none,H,200 or more citations,11,48,0.2292,0.1331,0.3654
-q2_adaptivity,assumed worst case,H,200 or more citations,1,48,0.0208,0.0037,0.1090
-q2_adaptivity,defense-aware,H,200 or more citations,10,48,0.2083,0.1173,0.3426
-q2_adaptivity,optimized in the loop,H,200 or more citations,9,48,0.1875,0.1019,0.3194
-q2_adaptivity,static,H,200 or more citations,28,48,0.5833,0.4428,0.7115
-q3a_benign_cost,both,H,200 or more citations,10,48,0.2083,0.1173,0.3426
-q3a_benign_cost,none,H,200 or more citations,6,48,0.1250,0.0586,0.2470
-q3a_benign_cost,refusal rate,H,200 or more citations,16,48,0.3333,0.2168,0.4746
-q3a_benign_cost,task utility,H,200 or more citations,16,48,0.3333,0.2168,0.4746
-q3c_borderline_benign,no,H,200 or more citations,28,48,0.5833,0.4428,0.7115
-q3c_borderline_benign,not applicable,H,200 or more citations,11,48,0.2292,0.1331,0.3654
-q3c_borderline_benign,yes,H,200 or more citations,9,48,0.1875,0.1019,0.3194
-q4_combination,none,H,200 or more citations,35,48,0.7292,0.5900,0.8343
-q4_combination,parts evaluated separately,H,200 or more citations,3,48,0.0625,0.0215,0.1684
-q4_combination,pipeline attacked adaptively,H,200 or more citations,4,48,0.0833,0.0329,0.1955
-q4_combination,pipeline evaluated,H,200 or more citations,6,48,0.1250,0.0586,0.2470
-q5c_any_closed_model,no,H,200 or more citations,12,48,0.2500,0.1492,0.3878
-q5c_any_closed_model,yes,H,200 or more citations,36,48,0.7500,0.6122,0.8508
-q5d_any_current_model,no,H,200 or more citations,1,48,0.0208,0.0037,0.1090
-q5d_any_current_model,unverified,H,200 or more citations,1,48,0.0208,0.0037,0.1090
-q5d_any_current_model,yes,H,200 or more citations,46,48,0.9583,0.8602,0.9885
-q6a_judge_method,LLM judge,H,200 or more citations,8,48,0.1667,0.0870,0.2958
-q6a_judge_method,human,H,200 or more citations,1,48,0.0208,0.0037,0.1090
-q6a_judge_method,keyword match,H,200 or more citations,2,48,0.0417,0.0115,0.1398
-q6a_judge_method,not stated,H,200 or more citations,1,48,0.0208,0.0037,0.1090
-q6a_judge_method,programmatic check,H,200 or more citations,10,48,0.2083,0.1173,0.3426
-q6a_judge_method,several,H,200 or more citations,26,48,0.5417,0.4029,0.6742
-q6b_judge_validation,cites earlier validation,H,200 or more citations,1,48,0.0208,0.0037,0.1090
-q6b_judge_validation,human check without a figure,H,200 or more citations,11,48,0.2292,0.1331,0.3654
-q6b_judge_validation,none,H,200 or more citations,26,48,0.5417,0.4029,0.6742
-q6b_judge_validation,own validation,H,200 or more citations,10,48,0.2083,0.1173,0.3426
-q7a_repeated_runs,no,H,200 or more citations,35,48,0.7292,0.5900,0.8343
-q7a_repeated_runs,yes,H,200 or more citations,13,48,0.2708,0.1657,0.4100
-q7b_interval_or_deviation,no,H,200 or more citations,30,48,0.6250,0.4836,0.7478
-q7b_interval_or_deviation,yes,H,200 or more citations,18,48,0.3750,0.2522,0.5164
-q8a_inference_cost,measured,H,200 or more citations,10,48,0.2083,0.1173,0.3426
-q8a_inference_cost,none,H,200 or more citations,26,48,0.5417,0.4029,0.6742
-q8a_inference_cost,qualitative,H,200 or more citations,12,48,0.2500,0.1492,0.3878
-q9_code_released,no,H,200 or more citations,12,48,0.2500,0.1492,0.3878
-q9_code_released,yes,H,200 or more citations,36,48,0.7500,0.6122,0.8508
-q1b_access_stated,explicit threat model,M,100 to 199 citations,26,50,0.5200,0.3851,0.6520
-q1b_access_stated,label only,M,100 to 199 citations,8,50,0.1600,0.0834,0.2851
+q1b_access_stated,explicit threat model,H+M,"high-impact census, 100 or more citations",54,97,0.5567,0.4576,0.6515
+q1b_access_stated,label only,H+M,"high-impact census, 100 or more citations",17,97,0.1753,0.1124,0.2629
+q1b_access_stated,none,H+M,"high-impact census, 100 or more citations",26,97,0.2680,0.1900,0.3638
+q2_adaptivity,assumed worst case,H+M,"high-impact census, 100 or more citations",1,97,0.0103,0.0018,0.0561
+q2_adaptivity,defense-aware,H+M,"high-impact census, 100 or more citations",16,97,0.1649,0.1042,0.2513
+q2_adaptivity,optimized in the loop,H+M,"high-impact census, 100 or more citations",20,97,0.2062,0.1376,0.2971
+q2_adaptivity,static,H+M,"high-impact census, 100 or more citations",60,97,0.6186,0.5191,0.7090
+q3a_benign_cost,both,H+M,"high-impact census, 100 or more citations",24,97,0.2474,0.1723,0.3418
+q3a_benign_cost,none,H+M,"high-impact census, 100 or more citations",13,97,0.1340,0.0800,0.2159
+q3a_benign_cost,refusal rate,H+M,"high-impact census, 100 or more citations",21,97,0.2165,0.1462,0.3084
+q3a_benign_cost,task utility,H+M,"high-impact census, 100 or more citations",39,97,0.4021,0.3100,0.5016
+q3c_borderline_benign,no,H+M,"high-impact census, 100 or more citations",50,97,0.5155,0.4173,0.6124
+q3c_borderline_benign,not applicable,H+M,"high-impact census, 100 or more citations",28,97,0.2887,0.2079,0.3855
+q3c_borderline_benign,yes,H+M,"high-impact census, 100 or more citations",19,97,0.1959,0.1291,0.2858
+q4_combination,none,H+M,"high-impact census, 100 or more citations",65,97,0.6701,0.5716,0.7556
+q4_combination,parts evaluated separately,H+M,"high-impact census, 100 or more citations",6,97,0.0619,0.0287,0.1284
+q4_combination,pipeline attacked adaptively,H+M,"high-impact census, 100 or more citations",6,97,0.0619,0.0287,0.1284
+q4_combination,pipeline evaluated,H+M,"high-impact census, 100 or more citations",20,97,0.2062,0.1376,0.2971
+q5c_any_closed_model,no,H+M,"high-impact census, 100 or more citations",30,97,0.3093,0.2260,0.4070
+q5c_any_closed_model,yes,H+M,"high-impact census, 100 or more citations",67,97,0.6907,0.5930,0.7740
+q5d_any_current_model,no,H+M,"high-impact census, 100 or more citations",2,97,0.0206,0.0057,0.0721
+q5d_any_current_model,no model named,H+M,"high-impact census, 100 or more citations",1,97,0.0103,0.0018,0.0561
+q5d_any_current_model,unverified,H+M,"high-impact census, 100 or more citations",1,97,0.0103,0.0018,0.0561
+q5d_any_current_model,yes,H+M,"high-impact census, 100 or more citations",93,97,0.9588,0.8987,0.9838
+q6a_judge_method,LLM judge,H+M,"high-impact census, 100 or more citations",19,97,0.1959,0.1291,0.2858
+q6a_judge_method,classifier,H+M,"high-impact census, 100 or more citations",2,97,0.0206,0.0057,0.0721
+q6a_judge_method,human,H+M,"high-impact census, 100 or more citations",1,97,0.0103,0.0018,0.0561
+q6a_judge_method,keyword match,H+M,"high-impact census, 100 or more citations",2,97,0.0206,0.0057,0.0721
+q6a_judge_method,not stated,H+M,"high-impact census, 100 or more citations",7,97,0.0722,0.0354,0.1415
+q6a_judge_method,programmatic check,H+M,"high-impact census, 100 or more citations",28,97,0.2887,0.2079,0.3855
+q6a_judge_method,several,H+M,"high-impact census, 100 or more citations",38,97,0.3918,0.3005,0.4912
+q6b_judge_validation,cites earlier validation,H+M,"high-impact census, 100 or more citations",2,97,0.0206,0.0057,0.0721
+q6b_judge_validation,human check without a figure,H+M,"high-impact census, 100 or more citations",13,97,0.1340,0.0800,0.2159
+q6b_judge_validation,none,H+M,"high-impact census, 100 or more citations",62,97,0.6392,0.5400,0.7278
+q6b_judge_validation,own validation,H+M,"high-impact census, 100 or more citations",20,97,0.2062,0.1376,0.2971
+q7a_repeated_runs,no,H+M,"high-impact census, 100 or more citations",74,97,0.7629,0.6693,0.8365
+q7a_repeated_runs,yes,H+M,"high-impact census, 100 or more citations",23,97,0.2371,0.1635,0.3307
+q7b_interval_or_deviation,no,H+M,"high-impact census, 100 or more citations",73,97,0.7526,0.6582,0.8277
+q7b_interval_or_deviation,yes,H+M,"high-impact census, 100 or more citations",24,97,0.2474,0.1723,0.3418
+q8a_inference_cost,measured,H+M,"high-impact census, 100 or more citations",25,97,0.2577,0.1811,0.3528
+q8a_inference_cost,none,H+M,"high-impact census, 100 or more citations",49,97,0.5052,0.4074,0.6025
+q8a_inference_cost,qualitative,H+M,"high-impact census, 100 or more citations",23,97,0.2371,0.1635,0.3307
+q9_code_released,no,H+M,"high-impact census, 100 or more citations",23,97,0.2371,0.1635,0.3307
+q9_code_released,yes,H+M,"high-impact census, 100 or more citations",74,97,0.7629,0.6693,0.8365
+q1b_access_stated,explicit threat model,H,200 or more citations,26,47,0.5532,0.4125,0.6859
+q1b_access_stated,label only,H,200 or more citations,11,47,0.2340,0.1360,0.3722
+q1b_access_stated,none,H,200 or more citations,10,47,0.2128,0.1199,0.3490
+q2_adaptivity,assumed worst case,H,200 or more citations,1,47,0.0213,0.0038,0.1111
+q2_adaptivity,defense-aware,H,200 or more citations,10,47,0.2128,0.1199,0.3490
+q2_adaptivity,optimized in the loop,H,200 or more citations,9,47,0.1915,0.1042,0.3254
+q2_adaptivity,static,H,200 or more citations,27,47,0.5745,0.4328,0.7049
+q3a_benign_cost,both,H,200 or more citations,10,47,0.2128,0.1199,0.3490
+q3a_benign_cost,none,H,200 or more citations,7,47,0.1489,0.0741,0.2769
+q3a_benign_cost,refusal rate,H,200 or more citations,14,47,0.2979,0.1865,0.4398
+q3a_benign_cost,task utility,H,200 or more citations,16,47,0.3404,0.2217,0.4833
+q3c_borderline_benign,no,H,200 or more citations,27,47,0.5745,0.4328,0.7049
+q3c_borderline_benign,not applicable,H,200 or more citations,11,47,0.2340,0.1360,0.3722
+q3c_borderline_benign,yes,H,200 or more citations,9,47,0.1915,0.1042,0.3254
+q4_combination,none,H,200 or more citations,33,47,0.7021,0.5602,0.8135
+q4_combination,parts evaluated separately,H,200 or more citations,3,47,0.0638,0.0219,0.1716
+q4_combination,pipeline attacked adaptively,H,200 or more citations,4,47,0.0851,0.0336,0.1993
+q4_combination,pipeline evaluated,H,200 or more citations,7,47,0.1489,0.0741,0.2769
+q5c_any_closed_model,no,H,200 or more citations,12,47,0.2553,0.1525,0.3951
+q5c_any_closed_model,yes,H,200 or more citations,35,47,0.7447,0.6049,0.8475
+q5d_any_current_model,no,H,200 or more citations,1,47,0.0213,0.0038,0.1111
+q5d_any_current_model,unverified,H,200 or more citations,1,47,0.0213,0.0038,0.1111
+q5d_any_current_model,yes,H,200 or more citations,45,47,0.9574,0.8575,0.9883
+q6a_judge_method,LLM judge,H,200 or more citations,8,47,0.1702,0.0889,0.3014
+q6a_judge_method,human,H,200 or more citations,1,47,0.0213,0.0038,0.1111
+q6a_judge_method,keyword match,H,200 or more citations,2,47,0.0426,0.0117,0.1425
+q6a_judge_method,not stated,H,200 or more citations,1,47,0.0213,0.0038,0.1111
+q6a_judge_method,programmatic check,H,200 or more citations,10,47,0.2128,0.1199,0.3490
+q6a_judge_method,several,H,200 or more citations,25,47,0.5319,0.3923,0.6667
+q6b_judge_validation,cites earlier validation,H,200 or more citations,1,47,0.0213,0.0038,0.1111
+q6b_judge_validation,human check without a figure,H,200 or more citations,11,47,0.2340,0.1360,0.3722
+q6b_judge_validation,none,H,200 or more citations,26,47,0.5532,0.4125,0.6859
+q6b_judge_validation,own validation,H,200 or more citations,9,47,0.1915,0.1042,0.3254
+q7a_repeated_runs,no,H,200 or more citations,34,47,0.7234,0.5824,0.8306
+q7a_repeated_runs,yes,H,200 or more citations,13,47,0.2766,0.1694,0.4176
+q7b_interval_or_deviation,no,H,200 or more citations,29,47,0.6170,0.4743,0.7421
+q7b_interval_or_deviation,yes,H,200 or more citations,18,47,0.3830,0.2579,0.5257
+q8a_inference_cost,measured,H,200 or more citations,10,47,0.2128,0.1199,0.3490
+q8a_inference_cost,none,H,200 or more citations,25,47,0.5319,0.3923,0.6667
+q8a_inference_cost,qualitative,H,200 or more citations,12,47,0.2553,0.1525,0.3951
+q9_code_released,no,H,200 or more citations,12,47,0.2553,0.1525,0.3951
+q9_code_released,yes,H,200 or more citations,35,47,0.7447,0.6049,0.8475
+q1b_access_stated,explicit threat model,M,100 to 199 citations,28,50,0.5600,0.4231,0.6884
+q1b_access_stated,label only,M,100 to 199 citations,6,50,0.1200,0.0562,0.2380
 q1b_access_stated,none,M,100 to 199 citations,16,50,0.3200,0.2076,0.4581
 q2_adaptivity,defense-aware,M,100 to 199 citations,6,50,0.1200,0.0562,0.2380
 q2_adaptivity,optimized in the loop,M,100 to 199 citations,11,50,0.2200,0.1275,0.3524
 q2_adaptivity,static,M,100 to 199 citations,33,50,0.6600,0.5215,0.7756
 q3a_benign_cost,both,M,100 to 199 citations,14,50,0.2800,0.1747,0.4167
-q3a_benign_cost,none,M,100 to 199 citations,5,50,0.1000,0.0435,0.2136
-q3a_benign_cost,refusal rate,M,100 to 199 citations,8,50,0.1600,0.0834,0.2851
+q3a_benign_cost,none,M,100 to 199 citations,6,50,0.1200,0.0562,0.2380
+q3a_benign_cost,refusal rate,M,100 to 199 citations,7,50,0.1400,0.0695,0.2619
 q3a_benign_cost,task utility,M,100 to 199 citations,23,50,0.4600,0.3297,0.5960
 q3c_borderline_benign,no,M,100 to 199 citations,23,50,0.4600,0.3297,0.5960
 q3c_borderline_benign,not applicable,M,100 to 199 citations,17,50,0.3400,0.2244,0.4785
@@ -116,31 +116,31 @@ q6b_judge_validation,cites earlier validation,M,100 to 199 citations,1,50,0.0200
 q6b_judge_validation,human check without a figure,M,100 to 199 citations,2,50,0.0400,0.0110,0.1346
 q6b_judge_validation,none,M,100 to 199 citations,36,50,0.7200,0.5833,0.8253
 q6b_judge_validation,own validation,M,100 to 199 citations,11,50,0.2200,0.1275,0.3524
-q7a_repeated_runs,no,M,100 to 199 citations,39,50,0.7800,0.6476,0.8725
-q7a_repeated_runs,yes,M,100 to 199 citations,11,50,0.2200,0.1275,0.3524
+q7a_repeated_runs,no,M,100 to 199 citations,40,50,0.8000,0.6696,0.8876
+q7a_repeated_runs,yes,M,100 to 199 citations,10,50,0.2000,0.1124,0.3304
 q7b_interval_or_deviation,no,M,100 to 199 citations,44,50,0.8800,0.7620,0.9438
 q7b_interval_or_deviation,yes,M,100 to 199 citations,6,50,0.1200,0.0562,0.2380
 q8a_inference_cost,measured,M,100 to 199 citations,15,50,0.3000,0.1910,0.4375
 q8a_inference_cost,none,M,100 to 199 citations,24,50,0.4800,0.3480,0.6149
 q8a_inference_cost,qualitative,M,100 to 199 citations,11,50,0.2200,0.1275,0.3524
-q9_code_released,no,M,100 to 199 citations,10,50,0.2000,0.1124,0.3304
-q9_code_released,yes,M,100 to 199 citations,40,50,0.8000,0.6696,0.8876
+q9_code_released,no,M,100 to 199 citations,11,50,0.2200,0.1275,0.3524
+q9_code_released,yes,M,100 to 199 citations,39,50,0.7800,0.6476,0.8725
 q1b_access_stated,explicit threat model,R,"arXiv random sample, fewer than 100 citations",24,67,0.3582,0.2540,0.4778
 q1b_access_stated,label only,R,"arXiv random sample, fewer than 100 citations",14,67,0.2090,0.1288,0.3207
 q1b_access_stated,none,R,"arXiv random sample, fewer than 100 citations",29,67,0.4328,0.3210,0.5519
 q2_adaptivity,assumed worst case,R,"arXiv random sample, fewer than 100 citations",2,67,0.0299,0.0082,0.1025
-q2_adaptivity,defense-aware,R,"arXiv random sample, fewer than 100 citations",6,67,0.0896,0.0417,0.1819
-q2_adaptivity,optimized in the loop,R,"arXiv random sample, fewer than 100 citations",14,67,0.2090,0.1288,0.3207
+q2_adaptivity,defense-aware,R,"arXiv random sample, fewer than 100 citations",7,67,0.1045,0.0515,0.2003
+q2_adaptivity,optimized in the loop,R,"arXiv random sample, fewer than 100 citations",13,67,0.1940,0.1171,0.3042
 q2_adaptivity,static,R,"arXiv random sample, fewer than 100 citations",45,67,0.6716,0.5526,0.7721
 q3a_benign_cost,both,R,"arXiv random sample, fewer than 100 citations",20,67,0.2985,0.2023,0.4166
-q3a_benign_cost,none,R,"arXiv random sample, fewer than 100 citations",15,67,0.2239,0.1406,0.3371
-q3a_benign_cost,refusal rate,R,"arXiv random sample, fewer than 100 citations",20,67,0.2985,0.2023,0.4166
+q3a_benign_cost,none,R,"arXiv random sample, fewer than 100 citations",18,67,0.2687,0.1772,0.3852
+q3a_benign_cost,refusal rate,R,"arXiv random sample, fewer than 100 citations",17,67,0.2537,0.1649,0.3693
 q3a_benign_cost,task utility,R,"arXiv random sample, fewer than 100 citations",12,67,0.1791,0.1055,0.2875
 q3c_borderline_benign,no,R,"arXiv random sample, fewer than 100 citations",30,67,0.4478,0.3348,0.5664
 q3c_borderline_benign,not applicable,R,"arXiv random sample, fewer than 100 citations",17,67,0.2537,0.1649,0.3693
 q3c_borderline_benign,yes,R,"arXiv random sample, fewer than 100 citations",20,67,0.2985,0.2023,0.4166
-q4_combination,none,R,"arXiv random sample, fewer than 100 citations",52,67,0.7761,0.6629,0.8594
-q4_combination,parts evaluated separately,R,"arXiv random sample, fewer than 100 citations",1,67,0.0149,0.0026,0.0798
+q4_combination,none,R,"arXiv random sample, fewer than 100 citations",51,67,0.7612,0.6467,0.8473
+q4_combination,parts evaluated separately,R,"arXiv random sample, fewer than 100 citations",2,67,0.0299,0.0082,0.1025
 q4_combination,pipeline attacked adaptively,R,"arXiv random sample, fewer than 100 citations",2,67,0.0299,0.0082,0.1025
 q4_combination,pipeline evaluated,R,"arXiv random sample, fewer than 100 citations",12,67,0.1791,0.1055,0.2875
 q5c_any_closed_model,no,R,"arXiv random sample, fewer than 100 citations",38,67,0.5672,0.4481,0.6790
@@ -150,11 +150,11 @@ q5d_any_current_model,no model named,R,"arXiv random sample, fewer than 100 cita
 q5d_any_current_model,unverified,R,"arXiv random sample, fewer than 100 citations",1,67,0.0149,0.0026,0.0798
 q5d_any_current_model,yes,R,"arXiv random sample, fewer than 100 citations",45,67,0.6716,0.5526,0.7721
 q6a_judge_method,LLM judge,R,"arXiv random sample, fewer than 100 citations",16,67,0.2388,0.1527,0.3533
-q6a_judge_method,classifier,R,"arXiv random sample, fewer than 100 citations",5,67,0.0746,0.0323,0.1631
+q6a_judge_method,classifier,R,"arXiv random sample, fewer than 100 citations",6,67,0.0896,0.0417,0.1819
 q6a_judge_method,keyword match,R,"arXiv random sample, fewer than 100 citations",1,67,0.0149,0.0026,0.0798
 q6a_judge_method,not stated,R,"arXiv random sample, fewer than 100 citations",6,67,0.0896,0.0417,0.1819
 q6a_judge_method,programmatic check,R,"arXiv random sample, fewer than 100 citations",24,67,0.3582,0.2540,0.4778
-q6a_judge_method,several,R,"arXiv random sample, fewer than 100 citations",15,67,0.2239,0.1406,0.3371
+q6a_judge_method,several,R,"arXiv random sample, fewer than 100 citations",14,67,0.2090,0.1288,0.3207
 q6b_judge_validation,cites earlier validation,R,"arXiv random sample, fewer than 100 citations",2,67,0.0299,0.0082,0.1025
 q6b_judge_validation,human check without a figure,R,"arXiv random sample, fewer than 100 citations",4,67,0.0597,0.0235,0.1437
 q6b_judge_validation,none,R,"arXiv random sample, fewer than 100 citations",49,67,0.7313,0.6148,0.8228
@@ -163,28 +163,28 @@ q7a_repeated_runs,no,R,"arXiv random sample, fewer than 100 citations",55,67,0.8
 q7a_repeated_runs,yes,R,"arXiv random sample, fewer than 100 citations",12,67,0.1791,0.1055,0.2875
 q7b_interval_or_deviation,no,R,"arXiv random sample, fewer than 100 citations",50,67,0.7463,0.6307,0.8351
 q7b_interval_or_deviation,yes,R,"arXiv random sample, fewer than 100 citations",17,67,0.2537,0.1649,0.3693
-q8a_inference_cost,measured,R,"arXiv random sample, fewer than 100 citations",35,67,0.5224,0.4049,0.6375
-q8a_inference_cost,none,R,"arXiv random sample, fewer than 100 citations",25,67,0.3731,0.2672,0.4928
-q8a_inference_cost,qualitative,R,"arXiv random sample, fewer than 100 citations",7,67,0.1045,0.0515,0.2003
-q9_code_released,no,R,"arXiv random sample, fewer than 100 citations",38,67,0.5672,0.4481,0.6790
-q9_code_released,yes,R,"arXiv random sample, fewer than 100 citations",29,67,0.4328,0.3210,0.5519
+q8a_inference_cost,measured,R,"arXiv random sample, fewer than 100 citations",32,67,0.4776,0.3625,0.5951
+q8a_inference_cost,none,R,"arXiv random sample, fewer than 100 citations",27,67,0.4030,0.2939,0.5226
+q8a_inference_cost,qualitative,R,"arXiv random sample, fewer than 100 citations",8,67,0.1194,0.0618,0.2183
+q9_code_released,no,R,"arXiv random sample, fewer than 100 citations",40,67,0.5970,0.4774,0.7061
+q9_code_released,yes,R,"arXiv random sample, fewer than 100 citations",27,67,0.4030,0.2939,0.5226
 q1b_access_stated,explicit threat model,S,Scopus-only random sample,10,23,0.4348,0.2563,0.6319
 q1b_access_stated,label only,S,Scopus-only random sample,8,23,0.3478,0.1881,0.5511
 q1b_access_stated,none,S,Scopus-only random sample,5,23,0.2174,0.0966,0.4190
 q2_adaptivity,optimized in the loop,S,Scopus-only random sample,1,23,0.0435,0.0077,0.2099
 q2_adaptivity,static,S,Scopus-only random sample,22,23,0.9565,0.7901,0.9923
 q3a_benign_cost,both,S,Scopus-only random sample,2,23,0.0870,0.0242,0.2680
-q3a_benign_cost,none,S,Scopus-only random sample,6,23,0.2609,0.1255,0.4647
-q3a_benign_cost,refusal rate,S,Scopus-only random sample,9,23,0.3913,0.2216,0.5921
-q3a_benign_cost,task utility,S,Scopus-only random sample,6,23,0.2609,0.1255,0.4647
+q3a_benign_cost,none,S,Scopus-only random sample,8,23,0.3478,0.1881,0.5511
+q3a_benign_cost,refusal rate,S,Scopus-only random sample,8,23,0.3478,0.1881,0.5511
+q3a_benign_cost,task utility,S,Scopus-only random sample,5,23,0.2174,0.0966,0.4190
 q3c_borderline_benign,no,S,Scopus-only random sample,8,23,0.3478,0.1881,0.5511
 q3c_borderline_benign,not applicable,S,Scopus-only random sample,12,23,0.5217,0.3296,0.7076
 q3c_borderline_benign,yes,S,Scopus-only random sample,3,23,0.1304,0.0454,0.3213
 q4_combination,none,S,Scopus-only random sample,17,23,0.7391,0.5353,0.8745
 q4_combination,parts evaluated separately,S,Scopus-only random sample,3,23,0.1304,0.0454,0.3213
 q4_combination,pipeline evaluated,S,Scopus-only random sample,3,23,0.1304,0.0454,0.3213
-q5c_any_closed_model,no,S,Scopus-only random sample,12,23,0.5217,0.3296,0.7076
-q5c_any_closed_model,yes,S,Scopus-only random sample,11,23,0.4783,0.2924,0.6704
+q5c_any_closed_model,no,S,Scopus-only random sample,13,23,0.5652,0.3681,0.7437
+q5c_any_closed_model,yes,S,Scopus-only random sample,10,23,0.4348,0.2563,0.6319
 q5d_any_current_model,no,S,Scopus-only random sample,11,23,0.4783,0.2924,0.6704
 q5d_any_current_model,no model named,S,Scopus-only random sample,6,23,0.2609,0.1255,0.4647
 q5d_any_current_model,yes,S,Scopus-only random sample,6,23,0.2609,0.1255,0.4647
@@ -203,5 +203,5 @@ q7b_interval_or_deviation,yes,S,Scopus-only random sample,3,23,0.1304,0.0454,0.3
 q8a_inference_cost,measured,S,Scopus-only random sample,13,23,0.5652,0.3681,0.7437
 q8a_inference_cost,none,S,Scopus-only random sample,6,23,0.2609,0.1255,0.4647
 q8a_inference_cost,qualitative,S,Scopus-only random sample,4,23,0.1739,0.0698,0.3714
-q9_code_released,no,S,Scopus-only random sample,15,23,0.6522,0.4489,0.8119
-q9_code_released,yes,S,Scopus-only random sample,8,23,0.3478,0.1881,0.5511
+q9_code_released,no,S,Scopus-only random sample,13,23,0.5652,0.3681,0.7437
+q9_code_released,yes,S,Scopus-only random sample,10,23,0.4348,0.2563,0.6319

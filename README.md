@@ -2,7 +2,7 @@
 
 Data and code for a coded literature audit of evaluation practice in papers that propose or evaluate defenses for large language models (LLMs).
 
-> **Status: pre-release.** The codes in this repository were proposed by one language model, each with a quote from the paper as evidence, and reviewed by a second language model, which accepted or replaced each code with a written reason. The first author is verifying the codes against the papers. Until that verification is added here, **no code has been verified by a person**.
+> **Status: pre-release.** The codes in this repository were proposed by one language model, each with a quote from the paper as evidence, reviewed by a second language model, and then verified field by field against the papers by the first author, who saw the proposed codes while verifying. `corpus.csv` holds her verified codes for all 219 papers.
 
 Authors: Abrar Alotaibi, Muhammad Shahid Jabbar, Sadam Al-Azani, Moataz Ahmed (corresponding author).
 
@@ -74,11 +74,11 @@ python scripts/compare_groups.py  # writes results/group_differences.csv
 
 ## How the codes were produced
 
-Language models screened titles and abstracts in two independent passes and checked eligibility from the full text where the passes disagreed. One language model then proposed the code for each of the 24 fields of every paper, with a quote from the paper as evidence (`data/coding/first_pass_evidence.csv`). A second, different language model reviewed every proposed code and accepted or replaced it with a written reason (`data/coding/second_pass_decisions.csv`). `corpus.csv` holds the codes after this review. The first author verifies the codes against the papers; her decisions replace the codes for the papers she verified. Details are in `docs/pipeline.md`.
+Language models screened titles and abstracts in two independent passes and checked eligibility from the full text where the passes disagreed. One language model then proposed the code for each of the 24 fields of every paper, with a quote from the paper as evidence (`data/coding/first_pass_evidence.csv`). A second, different language model reviewed every proposed code and accepted or replaced it with a written reason (`data/coding/second_pass_decisions.csv`). `corpus.csv` holds the codes after this review. The first author then verified every code against the paper (`data/coding/verification_by_first_author.csv`); her codes are the ones in `corpus.csv`. Details are in `docs/pipeline.md`.
 
 ## Open items before the first public release
 
-- [ ] Verification of the codes by the first author (in progress)
+- [x] Verification of the codes by the first author (all 219 papers, 21 to 24 November 2026)
 - [ ] Confirm the model identifier of the first coding step from the session logs (see the note at the end of `docs/pipeline.md`)
 - [ ] The exact Scopus query string as logged by Scopus, if it can still be found. `docs/scopus_query.md` holds a reconstruction and a check of it against the export
 - [ ] Mark which of the 54 references in `data/screening/known_papers_check.csv` are the 42 in-scope ones
