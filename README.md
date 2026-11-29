@@ -40,6 +40,7 @@ docs/            data dictionary, pipeline description, Scopus query
 
 | File | Content |
 |---|---|
+| `docs/online_resource_1.pdf` | Online Resource 1 of the manuscript: search strings, figures and tables moved from the article, the coding guide, and the list of audited papers with their main codes |
 | `data/coding/corpus.csv` | One row per paper in the corpus (228 rows) with its group, metadata and the code for each of the 24 fields |
 | `data/coding/first_pass_evidence.csv` | For each coded paper and field: the first-pass value, the location in the paper and a verbatim quote of at most 25 words |
 | `data/coding/coding_guide_v2.txt` | The decision rule for every field |
