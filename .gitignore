@@ -13,3 +13,4 @@ scopus_export*.csv
 _not_published/
 # local helper
 create_github_repo.bat
+push_to_github.bat
