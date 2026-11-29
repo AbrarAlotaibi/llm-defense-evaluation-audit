@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0-prerelease, 2026-11-29
+
+- Nine papers that the first author re-included after her second reading of the full-text exclusions (28 Nov 2026) are added as rows P220 to P228 of `corpus.csv` (228 papers, 215 included, 196 that evaluate a defense). Their files are in `data/coding/added_after_exclusion_check/`: her recheck decisions, the first coding step, the review step (not completed for 2608.20413) and her verification.
+- `first_pass_evidence.csv`, `model_release_dates.csv` (three models), `verification_by_first_author.csv` (5,472 codes) and `data/screening/verification_of_full_text_exclusions.csv` (her second reading replaces her first judgment of the 10 rechecked records) are updated.
+- `results/summary_by_group.csv` and `results/group_differences.csv` were computed again.
+
 ## 0.6.0-prerelease, 2026-11-24
 
 - The first author's verification is added: `data/coding/verification_by_first_author.csv` (every field of all 219 papers: decision, proposed code, her code), `data/coding/verification_sample.json`, and her checks of the screening in `data/screening/verification_of_full_text_exclusions.csv` and `verification_of_rejected_screening_records.csv`.

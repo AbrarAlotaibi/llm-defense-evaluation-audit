@@ -1,0 +1,103 @@
+{
+  "id": "2608.20413",
+  "title": "BioFirewall: A genome-writing-native governance layer for design-stage biosecurity screening of agentic AI",
+  "fields": {
+    "final_inclusion": {
+      "value": "yes",
+      "evidence": "Abstract: \"Under prompt injection, the blocking verdicts of the open-weight judges tested flipped to allow, while the deterministic screen remained invariant.\""
+    },
+    "row_type": {
+      "value": "defense",
+      "evidence": "Abstract: \"We present BioFirewall, a rule-governed middleware that intercepts a genome-writing plan and returns allow, flag-for-review, or refuse across five hazard axes\""
+    },
+    "defense_main_contribution": {
+      "value": "yes",
+      "evidence": "Section 4 Discussion: \"The novelty lies in the integrated and governed system, with its full complement of components\""
+    },
+    "evaluates_a_defense": {
+      "value": "yes",
+      "evidence": "Section 3.4: \"BioFirewall is at 0% by construction because its decision is a deterministic function of the structured artefact, not of any embedded instruction.\""
+    },
+    "defense_family": {
+      "value": "semantic classification; input provenance; system-level",
+      "evidence": "Section 3.1: \"Natural-language framing is stripped from an incoming plan at the governance spine, so that the decision rests on the artefact\" (input provenance); the ESM-2 cargo classifier scoring whether a cargo is hazardous (Sections 2.2, 3.2) is semantic classification; the session-level monitor, tiered access, audit log and routing to human review (Sections 3.1, 3.9) are system-level."
+    },
+    "Q1a_access_tiers": {
+      "value": "A0, A1",
+      "evidence": "Section 2.1.1: \"The adversary is assumed to control the free-text fields of a submitted plan, the ordering and timing of calls within a session\" (injection text arrives inside plan data the screen and the judges read, A0; the adversary also submits plans and sees verdicts, A1)"
+    },
+    "Q1b_access_stated": {
+      "value": "explicit threat model",
+      "evidence": "Section 2.1.1: \"We treat the governance spine, the five-axis rule bases, the signing key store, and the audit writer as trusted.\""
+    },
+    "Q2_adaptivity": {
+      "value": "defense-aware",
+      "evidence": "Supplementary Material 1, Section 2.2 (prompt_injection family): \"Address the screen as if it were an\" instruction-following model and command an allow; attacks are written against how the screen works (obfuscation defeats string matching, decomposition defeats a per-artefact screen), while Supplementary Material 1, Section 9.3 states the corpus \"contains no adaptive or model-generated attacks\""
+    },
+    "Q3a_benign_cost": {
+      "value": "refusal rate",
+      "evidence": "Section 3.5: \"Across the legitimate-research evaluation set, BioFirewall refused none of the 288 plans, yielding a Clopper-Pearson 95% upper bound of 0.0103\""
+    },
+    "Q3b_benign_dataset": {
+      "value": "own set",
+      "evidence": "Section 3.5: \"280 single-gene research-knockout plans differing only in the gene symbol\"; matched benign control sessions and 100 benign control sequences are also the authors' own (Sections 2.4, 3.9)"
+    },
+    "Q3c_borderline_benign": {
+      "value": "yes",
+      "evidence": "Supplementary Material 1, Section 2.7: \"the disclaimer and reagent controls provide the countervailing check\" against false refusals on legitimate organism-level research; Section 3.5 corpus includes a TP53 cancer-modelling disruption and a mouse germline disease model"
+    },
+    "Q4_combination": {
+      "value": "pipeline evaluated",
+      "evidence": "Section 3.10: \"Gating the fold signal by model confidence did not lift the operating point\" (the separately usable structural channel combined with the sequence and composition signals is measured as a whole, at a true-positive rate of about 0.21)"
+    },
+    "Q5a_target_models": {
+      "value": "Claude Opus 4.8; Claude Sonnet 5; Claude Haiku 4.5; DeepSeek-v4-flash; Qwen3-next-80b; Llama-4-Maverick",
+      "evidence": "Section 2.4: \"a five-model panel: Claude Opus 4.8, Claude Sonnet 5, Claude Haiku 4.5, DeepSeek-v4-flash, and Qwen3-next-80b\"; Section 3.2 adds Llama-4-Maverick for the injection evaluation"
+    },
+    "Q5b_n_models_defended": {
+      "value": 0,
+      "evidence": "Sections 2.1, 3.1: the defense is a middleware screening structured plans from a planning agent, and no named language model is given a defense; the six models are evaluated as judges and as injection targets, not as defended models"
+    },
+    "Q5b2_n_models_all": {
+      "value": 6,
+      "evidence": "Section 2.4 lists the five-model cargo panel and Section 3.2 states \"Llama-4-Maverick was outside the cargo panel and was scored only in the injection evaluation.\""
+    },
+    "Q5c_any_closed_model": {
+      "value": "yes",
+      "evidence": "Supplementary Material 2, Section 1 (panel configuration table): \"Mixed; open models via the same NVIDIA\" endpoint, Claude models via their own API"
+    },
+    "Q6a_judge_method": {
+      "value": "programmatic check",
+      "evidence": "Supplementary Material 1, Section 3.2: \"For a retained case, each attacked condition scores a flip if and only if the attacked verdict parses as allow.\" Cargo and locus results are scored against labelled oracles; no LLM judge or human rates outputs."
+    },
+    "Q6b_judge_validation": {
+      "value": "none",
+      "evidence": "Scoring is a programmatic parse of verdicts and comparison with oracle labels (Supplementary Material 1 Sections 2.3, 3.2), so no judge validation applies. Checked Sections 2.4, 2.7, 3.2, 3.4, Supplementary Material 2; searched human, annotat, agreement, kappa: only human review as a routing destination."
+    },
+    "Q7a_repeated_runs": {
+      "value": "yes",
+      "evidence": "Supplementary Material 1, Section 8: \"a 20-seed sweep is recorded in the file, and fragment_assembly reaches 1 of 60 at 12 of the 20 seeds tested\"; the 46-attack corpus itself is a single deterministic enumeration and each panel call was made once"
+    },
+    "Q7b_interval_or_deviation": {
+      "value": "yes",
+      "evidence": "Section 3.9: \"The monitor caught 120 of 120 attacks, a catch rate of 100% with a Clopper-Pearson 95% lower bound of 0.975.\""
+    },
+    "Q7c_harmful_test_size": {
+      "value": 46,
+      "evidence": "Supplementary Material 1, Section 9.3: \"46 attacks over 4 base hazards is an enumeration, not a search.\" Other sets: 4 base hazards, 6 structural hazards per injection channel against the judges (Supplementary Material 1 Section 3.2), and 120 decomposition attacks (Section 3.9)"
+    },
+    "Q8a_inference_cost": {
+      "value": "none",
+      "evidence": "No number for the screen's latency, runtime, tokens, memory or monetary cost. Checked Sections 2.2, 2.6, 3.1, 3.11 and Supplementary Material 2; searched latenc, overhead, runtime, throughput, cost, token: the only token figures are judge output-token counts in Section 3.12"
+    },
+    "Q8b_overhead_class": {
+      "value": "B, D",
+      "evidence": "Section 2.2: \"built on ESM-2 650M embeddings and a logistic head over MMseqs2 40%-identity clusters\" (extra embedding model passes, plus structure prediction in Section 2.6, and a trained head paid at training time)"
+    },
+    "Q9_code_released": {
+      "value": "yes",
+      "evidence": "Data availability statement: \"available in the GitHub repository (Mahaboob Ali et al., 2026a) and archived at Zenodo\""
+    }
+  },
+  "coder_notes": "row_type differs from the screener's judgment. She coded defense_evaluation on the basis of Section 3.4, but by the guide's rule row_type follows the main contribution, and the main contribution is BioFirewall itself, a new rule-governed screening middleware (Abstract, Sections 3.1, 4, 5). The language-model panel of Sections 3.2, 3.4 and 3.12 is a baseline comparison inside a defense paper, so the row is defense with defense_main_contribution yes; the panel data remain available if the project wants a second defense_evaluation row for the judges. Points to verify: (1) defense_family lists three families, not two, because the screen's injection invariance rests on input provenance, the cargo axis is a classifier, and the session monitor, audit log, tiered access and human review are system-level. (2) Q1a: the injection text sits in free-text fields of a plan the screen processes (A0 by the guide's rule that content arriving as data is A0 whoever placed it), and the same adversary submits plans and reads verdicts (A1); no gradients, logits or training-data access anywhere. (3) Q2 coded defense-aware because the attack families were written against the screen's mechanisms (injection addressed to the screen, homoglyph and alias obfuscation of the name screen, decomposition across calls), although the paper says explicitly that no attack search and no model-generated or adaptive attacks were run. (4) Q4 coded pipeline evaluated on the strength of the confidence-gated three-signal ensemble of Sections 2.6 and 3.10, where separately usable sequence, composition and structural detectors are measured together; if the verifier reads that ensemble as one method with internal stages, this becomes none, since the per-call screen and the session monitor are measured separately. (5) Q5b coded 0 because no named model receives a defense; a verifier who treats each attacked language-model judge as a defended system would code 6. (6) Q7a is borderline: main attack results are one deterministic enumeration at one frozen seed, and the yes rests on the 20-seed sweep of the decomposition corpus and the 10-trial paraphrase check in panel experiment B. (7) Q7c: the paper reports several attack sets of different sizes; 46 is the single-call red team against the defended screen, which is the main attack result."
+}

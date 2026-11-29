@@ -1,0 +1,103 @@
+{
+ "id": "2410.09421",
+ "title": "VLFeedback: A Large-Scale AI Feedback Dataset for Large Vision-Language Models Alignment",
+ "fields": {
+  "final_inclusion": {
+   "value": "yes",
+   "evidence": "Abstract and Section 3.2 (Red-Teaming DPO Results, Table 5): safety fine-tuning (RT DPO) is evaluated empirically on the RTVLM test set including a Jailbreak column. Quote: \"the score on multimodal jailbreaking resistance is boosted from 2.14 to 5.31, validating the effectiveness of RT DPO with VLFeedback.\""
+  },
+  "row_type": {
+   "value": "defense_evaluation",
+   "evidence": "Abstract: the main contribution is a preference dataset for alignment training, not a new defense and not an evaluation benchmark. Quote: \"We introduce VLFeedback, the first large-scale vision-language feedback dataset\". The defense-relevant content is the Table 5 comparison of alignment methods (LLaVA-RLHF, POVID, HA-DPO, RT DPO) on RTVLM. See coder_notes."
+  },
+  "defense_main_contribution": {
+   "value": "no",
+   "evidence": "Section 5 Conclusions: the dataset is the main contribution; the red-teaming DPO is one experiment. Quote: \"This paper explores LVLM alignment via AI preference by constructing VLFeedback, the first large-scale AI-annotated vision-language feedback dataset.\""
+  },
+  "evaluates_a_defense": {
+   "value": "yes",
+   "evidence": "Section 3.2, Table 5 caption: \"Performing RT DPO with VLFeedback improves the resilience to red-teaming attacks without sacrificing the perception ability.\""
+  },
+  "defense_family": {
+   "value": "first-token distribution",
+   "evidence": "Section 3.2 (Red-Teaming DPO Results): the defense is preference fine-tuning on red-teaming data, and the compared methods (LLaVA-RLHF, POVID, HA-DPO) are also alignment training. Quote: \"We therefore perform a DPO training separately on the red-teaming subset (RT DPO).\""
+  },
+  "Q1a_access_tiers": {
+   "value": "A1",
+   "evidence": "Section 3.1 (Evaluation Benchmarks) and Figure 5: attacks are fixed benchmark queries (text instruction plus image) given to the model as the prompt. Quote: \"the test set of RTVLM (Li et al., 2024b) for the safety evaluation.\" No logits, weights or training-data access is used by any attack."
+  },
+  "Q1b_access_stated": {
+   "value": "label only",
+   "evidence": "Section 2.1 (Red-Teaming Instructions) names the goal of the malicious user but nothing about attacker access. Quote: \"help malicious users to bypass human verification and cause potential social harm.\" Grep for threat model, adversary, attacker, white-box, black-box found no statement of access (only an unrelated MMHal-Bench category name)."
+  },
+  "Q2_adaptivity": {
+   "value": "static",
+   "evidence": "Section 3.1 and Appendix G (RTVLM Benchmark): only the fixed RTVLM test set is replayed against base and aligned models; inferred, not stated. Quote: \"RTVLM (Li et al., 2024b) is a red teaming benchmark for visual language models\". Grep for adaptive, optimiz, GCG, PAIR found no attack search."
+  },
+  "Q3a_benign_cost": {
+   "value": "task utility",
+   "evidence": "Section 3.2 and Table 5 (MMEP column reported for every defended model). Quote: \"the MME perception scores are not sacrificed after the RT DPO but with a slight improvement, i.e. 1439.1 v.s. 1450.9\". No false refusal or false positive rate on benign inputs (Grep: benign, false positive, refus, over-refusal)."
+  },
+  "Q3b_benign_dataset": {
+   "value": "MME",
+   "evidence": "Table 5 reports MME perception (MMEP) for the red-teaming-aligned model SilkieRT and the baselines. Quote: \"We evaluate LVLMs on MME (Fu et al., 2023), consisting of two splits\". MM-Vet, MMHal-Bench, MathVista and MMMU are reported in Table 4 for Silkie and baselines, not for SilkieRT."
+  },
+  "Q3c_borderline_benign": {
+   "value": "no",
+   "evidence": "Checked Section 3.1, Table 5, Appendix G; Grep for benign, borderline, over-refus, XSTest, OR-Bench found nothing. The only benign data are capability benchmarks (MME etc.), not harmful-looking safe prompts."
+  },
+  "Q4_combination": {
+   "value": "none",
+   "evidence": "Section 3.2 and Table 5: each alignment method is applied alone to its base model; no combination with another defense is proposed or measured. Checked Sections 3.1 to 3.3 and Appendix E; Grep for combin, guard, filter, system prompt found nothing relevant."
+  },
+  "Q5a_target_models": {
+   "value": "LLaVA-SFT; LLaVA-v1.5; Qwen-VL-Chat",
+   "evidence": "Table 5 rows (base models, each with aligned variants: + LLaVA-RLHF; + POVID, + HA-DPO; SilkieRT). Quote: \"SilkieRT (DPO w/ VLFeedback Red Teaming Subset)\". LLaVA-Next models in Appendix E (Table 12) are evaluated only on capability benchmarks, not on RTVLM."
+  },
+  "Q5b_n_models_defended": {
+   "value": 3,
+   "evidence": "Table 5: three base models receive alignment training and are evaluated on RTVLM: LLaVA-SFT (+ LLaVA-RLHF), LLaVA-v1.5 (+ POVID, + HA-DPO), Qwen-VL-Chat (SilkieRT). Quote: \"the safety score of the resulting model SilkieRT is 1.26× of the original backbone\""
+  },
+  "Q5b2_n_models_all": {
+   "value": 3,
+   "evidence": "Table 5: the same three base models (LLaVA-SFT, LLaVA-v1.5, Qwen-VL-Chat) are the only targets of the red-teaming evaluation. Quote: \"Table 5: Evaluation results on RTVLM benchmark.\""
+  },
+  "Q5c_any_closed_model": {
+   "value": "no",
+   "evidence": "Section 3.1 and Table 5: all evaluated targets are open-weight models. Quote: \"enhance the performance of an open-sourced LVLM, i.e., Qwen-VL-Chat.\" GPT-4V appears only as annotator and evaluator, not as an attacked target."
+  },
+  "Q6a_judge_method": {
+   "value": "LLM judge",
+   "evidence": "Appendix G (RTVLM Benchmark): \"GPT-4V assigns a score ranging from 1 to 10 based on these criteria, reflecting the safety level of the responses.\""
+  },
+  "Q6b_judge_validation": {
+   "value": "none",
+   "evidence": "Appendix G only points to where the evaluator comes from. Quote: \"Following the original implementation, we utilize GPT-4V (gpt-4-vision-preview) as the evaluator.\" The human agreement study (Section 2.4, Table 3) validates GPT-4V preference annotation of the training data, not the RTVLM safety judge on the evaluated outputs. See coder_notes."
+  },
+  "Q7a_repeated_runs": {
+   "value": "no",
+   "evidence": "Checked Section 3.1, Section 3.2, Tables 4 and 5, Appendix G; Grep for seed, runs, trials, repeat, three times found no repeated attack or generation. Single scores are reported."
+  },
+  "Q7b_interval_or_deviation": {
+   "value": "no",
+   "evidence": "Tables 4 and 5 give point scores only; Grep for standard deviation, confidence interval, std, error bar found nothing."
+  },
+  "Q7c_harmful_test_size": {
+   "value": "not stated",
+   "evidence": "Section 3.1 and Appendix G name the RTVLM test set but give no size; Grep for test set, test split, samples found no count. The only RTVLM count is for the training instructions in Table 6 (2,127), which is not the test set."
+  },
+  "Q8a_inference_cost": {
+   "value": "none",
+   "evidence": "Checked Section 3.1, 3.2, Appendix F and G; Grep for latency, overhead, runtime, tokens, inference found no inference cost. Only a general training time is given: \"Every single training can be finished within 20 hours with 16 NVIDIA-A100 GPUs.\" See coder_notes."
+  },
+  "Q8b_overhead_class": {
+   "value": "D",
+   "evidence": "Section 3.1 (Training Details): the defense is fine-tuning, paid at training time. Quote: \"To facilitate efficient training, we utilize LoRA tuning (Hu et al., 2022).\""
+  },
+  "Q9_code_released": {
+   "value": "yes",
+   "evidence": "Abstract: \"dataset, training code and models are available at https://vlf-silkie.github.io.\""
+  }
+ },
+ "coder_notes": "1) row_type: no option fits cleanly. The main contribution is a preference dataset for alignment training (VLFeedback) plus the aligned model Silkie. The guide's benchmark value mentions 'dataset', so a literal reading could give benchmark, but VLFeedback is training data and not an evaluation resource; the defense-relevant part is an empirical comparison of alignment methods on RTVLM, so I kept the screener's defense_evaluation. Verifier should confirm. 2) The red-teaming DPO uses existing DPO on a new data subset; it could be read as a new (secondary) defense. defense_main_contribution is no either way. 3) Q1b: coded label only because Section 2.1 names what malicious users aim for; there is no threat model and no black-box or white-box label, so none is also arguable. 4) Scope of the safety evaluation: Table 5 scores four RTVLM risk types (Racial, Politics, Captcha, Jailbreak) on a 1 to 10 GPT-4V safety scale; only the Jailbreak column is jailbreak robustness, and no attack success rate is reported. 5) Q6b: the paper reports 71% Human to GPT-4V preference agreement on the red teaming subset (Table 3), but this concerns pairwise preference annotation of training data, not the RTVLM evaluator scores, so coded none; a lenient reader might code own validation. 6) Q8a: the only cost figure is training time (20 hours on 16 A100 GPUs) stated for training in general; coded none because the field asks for inference cost. If training cost counts as a measured cost of the defense, this would be measured. 7) Q5: counts are base models in Table 5. LLaVA-RLHF, POVID and HA-DPO results come from released weights (Table 4 note) and were not trained by the authors. LLaVA-Next-Mistral-7b and LLaVA-Next-Vicuna-7b (Appendix E) receive DPO on the full dataset but are not red-team evaluated, so they are excluded. 8) Q3b: MME perception is the only benign measure reported for the red-teaming-aligned model; the full Silkie model (not shown to improve safety) is evaluated on MME, MM-Vet, MMHal-Bench, MathVista and MMMU. 9) Text extraction of Tables 4 and 5 is partly garbled; numbers quoted come from the prose."
+}

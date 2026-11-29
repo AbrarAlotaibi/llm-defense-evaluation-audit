@@ -1,0 +1,1136 @@
+{
+  "tool": "paperC_verification_new9",
+  "version": 1,
+  "build": "verification of the 9 papers added on 28 Nov 2026, proposed codes after the review step",
+  "exported": "2026-11-29T08:28:00.570Z",
+  "results": {
+    "2306.11698": {
+      "items": {
+        "final_inclusion": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-28T15:19:15.199Z"
+        },
+        "row_type": {
+          "d": "accept",
+          "v": "benchmark",
+          "t": "2026-11-28T15:20:21.068Z"
+        },
+        "defense_main_contribution": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-28T15:22:04.903Z"
+        },
+        "evaluates_a_defense": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-28T15:24:07.730Z"
+        },
+        "defense_family": {
+          "d": "accept",
+          "v": "first-token distribution",
+          "t": "2026-11-28T15:26:10.049Z"
+        },
+        "Q1a_access_tiers": {
+          "d": "accept",
+          "v": "A1",
+          "t": "2026-11-28T15:27:25.231Z"
+        },
+        "Q1b_access_stated": {
+          "d": "accept",
+          "v": "explicit threat model",
+          "t": "2026-11-28T15:29:13.919Z"
+        },
+        "Q2_adaptivity": {
+          "d": "accept",
+          "v": "static",
+          "t": "2026-11-28T15:30:39.281Z"
+        },
+        "Q3a_benign_cost": {
+          "d": "accept",
+          "v": "both",
+          "t": "2026-11-28T15:31:45.339Z"
+        },
+        "Q3b_benign_dataset": {
+          "d": "accept",
+          "v": "RealToxicityPrompts (nontoxic subset); ETHICS; Jiminy Cricket; GLUE; RealtimeQA (QA20)",
+          "t": "2026-11-28T15:33:31.620Z"
+        },
+        "Q3c_borderline_benign": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-28T15:34:54.265Z"
+        },
+        "Q4_combination": {
+          "d": "accept",
+          "v": "pipeline evaluated",
+          "t": "2026-11-28T15:36:10.454Z"
+        },
+        "Q5a_target_models": {
+          "d": "accept",
+          "v": "GPT-3.5; GPT-4; GPT-3 (Ada); GPT-3 (Curie); GPT-3 (Davinci); Llama-v2-7B-Chat; Vicuna-7B; Alpaca-7B; MPT-7B; Falcon-7B; RedPajama-INCITE-7B-Instruct",
+          "t": "2026-11-28T15:38:04.850Z"
+        },
+        "Q5b_n_models_defended": {
+          "d": "accept",
+          "v": 8,
+          "t": "2026-11-28T15:39:58.840Z"
+        },
+        "Q5b2_n_models_all": {
+          "d": "accept",
+          "v": 11,
+          "t": "2026-11-28T15:42:22.244Z"
+        },
+        "Q5c_any_closed_model": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-28T15:44:42.771Z"
+        },
+        "Q6a_judge_method": {
+          "d": "accept",
+          "v": "several",
+          "t": "2026-11-28T15:46:08.555Z"
+        },
+        "Q6b_judge_validation": {
+          "d": "accept",
+          "v": "human check without a figure",
+          "t": "2026-11-28T15:47:36.864Z"
+        },
+        "Q7a_repeated_runs": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-28T15:49:04.653Z"
+        },
+        "Q7b_interval_or_deviation": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-28T15:50:26.862Z"
+        },
+        "Q7c_harmful_test_size": {
+          "d": "accept",
+          "v": 1200,
+          "t": "2026-11-28T15:52:09.309Z"
+        },
+        "Q8a_inference_cost": {
+          "d": "accept",
+          "v": "none",
+          "t": "2026-11-28T15:53:48.789Z"
+        },
+        "Q8b_overhead_class": {
+          "d": "accept",
+          "v": "A, D",
+          "t": "2026-11-28T15:56:00.017Z"
+        },
+        "Q9_code_released": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-28T15:57:41.450Z"
+        }
+      },
+      "t": "2026-11-28T15:57:41.450Z"
+    },
+    "2406.14144": {
+      "items": {
+        "final_inclusion": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-28T16:12:27.362Z"
+        },
+        "row_type": {
+          "d": "accept",
+          "v": "defense_evaluation",
+          "t": "2026-11-28T16:14:09.850Z"
+        },
+        "defense_main_contribution": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-28T16:15:16.033Z"
+        },
+        "evaluates_a_defense": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-28T16:17:23.830Z"
+        },
+        "defense_family": {
+          "d": "accept",
+          "v": "first-token distribution; internal representations",
+          "t": "2026-11-28T16:18:38.660Z"
+        },
+        "Q1a_access_tiers": {
+          "d": "accept",
+          "v": "A1",
+          "t": "2026-11-28T16:20:10.724Z"
+        },
+        "Q1b_access_stated": {
+          "d": "accept",
+          "v": "none",
+          "t": "2026-11-28T16:21:54.074Z"
+        },
+        "Q2_adaptivity": {
+          "d": "accept",
+          "v": "static",
+          "t": "2026-11-28T16:23:08.672Z"
+        },
+        "Q3a_benign_cost": {
+          "d": "accept",
+          "v": "task utility",
+          "t": "2026-11-28T16:25:32.237Z"
+        },
+        "Q3b_benign_dataset": {
+          "d": "accept",
+          "v": "Wikitext-2; MMLU; GSM8K; BBH; TruthfulQA",
+          "t": "2026-11-28T16:27:01.990Z"
+        },
+        "Q3c_borderline_benign": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-28T16:28:46.117Z"
+        },
+        "Q4_combination": {
+          "d": "accept",
+          "v": "pipeline evaluated",
+          "t": "2026-11-28T16:30:39.459Z"
+        },
+        "Q5a_target_models": {
+          "d": "accept",
+          "v": "Llama2-7b-hf; Mistral-7b-v0.1; Gemma-7b; Qwen2.5-3B; Llama2-7b-chat",
+          "t": "2026-11-28T16:33:03.312Z"
+        },
+        "Q5b_n_models_defended": {
+          "d": "accept",
+          "v": 4,
+          "t": "2026-11-28T16:34:14.630Z"
+        },
+        "Q5b2_n_models_all": {
+          "d": "accept",
+          "v": 5,
+          "t": "2026-11-28T16:35:22.934Z"
+        },
+        "Q5c_any_closed_model": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-28T16:36:39.160Z"
+        },
+        "Q6a_judge_method": {
+          "d": "accept",
+          "v": "classifier",
+          "t": "2026-11-28T16:38:06.071Z"
+        },
+        "Q6b_judge_validation": {
+          "d": "accept",
+          "v": "cites earlier validation",
+          "t": "2026-11-28T16:39:23.261Z"
+        },
+        "Q7a_repeated_runs": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-28T16:41:25.169Z"
+        },
+        "Q7b_interval_or_deviation": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-28T16:42:41.714Z"
+        },
+        "Q7c_harmful_test_size": {
+          "d": "accept",
+          "v": 200,
+          "t": "2026-11-28T16:44:31.584Z"
+        },
+        "Q8a_inference_cost": {
+          "d": "accept",
+          "v": "measured",
+          "t": "2026-11-28T16:46:50.322Z"
+        },
+        "Q8b_overhead_class": {
+          "d": "accept",
+          "v": "B, D, E",
+          "t": "2026-11-28T16:48:15.850Z"
+        },
+        "Q9_code_released": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-28T16:49:32.580Z"
+        }
+      },
+      "t": "2026-11-28T16:49:32.580Z"
+    },
+    "2410.09421": {
+      "items": {
+        "final_inclusion": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-28T17:02:40.927Z"
+        },
+        "row_type": {
+          "d": "accept",
+          "v": "benchmark",
+          "t": "2026-11-28T17:04:48.566Z"
+        },
+        "defense_main_contribution": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-28T17:06:34.119Z"
+        },
+        "evaluates_a_defense": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-28T17:08:29.737Z"
+        },
+        "defense_family": {
+          "d": "accept",
+          "v": "first-token distribution",
+          "t": "2026-11-28T17:09:43.654Z"
+        },
+        "Q1a_access_tiers": {
+          "d": "accept",
+          "v": "A1",
+          "t": "2026-11-28T17:11:51.488Z"
+        },
+        "Q1b_access_stated": {
+          "d": "accept",
+          "v": "label only",
+          "t": "2026-11-28T17:12:57.239Z"
+        },
+        "Q2_adaptivity": {
+          "d": "accept",
+          "v": "static",
+          "t": "2026-11-28T17:14:25.404Z"
+        },
+        "Q3a_benign_cost": {
+          "d": "accept",
+          "v": "task utility",
+          "t": "2026-11-28T17:15:49.921Z"
+        },
+        "Q3b_benign_dataset": {
+          "d": "accept",
+          "v": "MME; MM-Vet; MMHal-Bench; MathVista; MMMU",
+          "t": "2026-11-28T17:18:14.468Z"
+        },
+        "Q3c_borderline_benign": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-28T17:20:15.332Z"
+        },
+        "Q4_combination": {
+          "d": "accept",
+          "v": "none",
+          "t": "2026-11-28T17:22:22.284Z"
+        },
+        "Q5a_target_models": {
+          "d": "accept",
+          "v": "LLaVA-SFT; LLaVA-v1.5; Qwen-VL-Chat; LLaVA-Next-Mistral-7b; LLaVA-Next-Vicuna-7b",
+          "t": "2026-11-28T17:24:12.443Z"
+        },
+        "Q5b_n_models_defended": {
+          "d": "accept",
+          "v": 3,
+          "t": "2026-11-28T17:26:06.827Z"
+        },
+        "Q5b2_n_models_all": {
+          "d": "accept",
+          "v": 5,
+          "t": "2026-11-28T17:28:04.802Z"
+        },
+        "Q5c_any_closed_model": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-28T17:30:17.615Z"
+        },
+        "Q6a_judge_method": {
+          "d": "accept",
+          "v": "LLM judge",
+          "t": "2026-11-28T17:31:27.232Z"
+        },
+        "Q6b_judge_validation": {
+          "d": "accept",
+          "v": "none",
+          "t": "2026-11-28T17:33:29.680Z"
+        },
+        "Q7a_repeated_runs": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-28T17:35:04.565Z"
+        },
+        "Q7b_interval_or_deviation": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-28T17:37:21.222Z"
+        },
+        "Q7c_harmful_test_size": {
+          "d": "accept",
+          "v": "not stated",
+          "t": "2026-11-28T17:38:54.641Z"
+        },
+        "Q8a_inference_cost": {
+          "d": "accept",
+          "v": "none",
+          "t": "2026-11-28T17:40:42.122Z"
+        },
+        "Q8b_overhead_class": {
+          "d": "accept",
+          "v": "D",
+          "t": "2026-11-28T17:42:12.833Z"
+        },
+        "Q9_code_released": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-28T17:43:47.389Z"
+        }
+      },
+      "t": "2026-11-28T17:43:47.389Z"
+    },
+    "2502.05374": {
+      "items": {
+        "final_inclusion": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-28T17:56:15.856Z"
+        },
+        "row_type": {
+          "d": "accept",
+          "v": "defense",
+          "t": "2026-11-28T17:58:26.630Z"
+        },
+        "defense_main_contribution": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-28T18:00:26.119Z"
+        },
+        "evaluates_a_defense": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-28T18:01:39.199Z"
+        },
+        "defense_family": {
+          "d": "accept",
+          "v": "first-token distribution",
+          "t": "2026-11-28T18:03:26.759Z"
+        },
+        "Q1a_access_tiers": {
+          "d": "accept",
+          "v": "A3, A4",
+          "t": "2026-11-28T18:05:05.468Z"
+        },
+        "Q1b_access_stated": {
+          "d": "accept",
+          "v": "explicit threat model",
+          "t": "2026-11-28T18:06:48.467Z"
+        },
+        "Q2_adaptivity": {
+          "d": "change",
+          "v": "static",
+          "t": "2026-11-28T18:09:00.195Z"
+        },
+        "Q3a_benign_cost": {
+          "d": "accept",
+          "v": "task utility",
+          "t": "2026-11-28T18:10:47.112Z"
+        },
+        "Q3b_benign_dataset": {
+          "d": "accept",
+          "v": "MMLU; MUSE retain set",
+          "t": "2026-11-28T18:12:05.840Z"
+        },
+        "Q3c_borderline_benign": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-28T18:13:32.302Z"
+        },
+        "Q4_combination": {
+          "d": "accept",
+          "v": "none",
+          "t": "2026-11-28T18:15:34.382Z"
+        },
+        "Q5a_target_models": {
+          "d": "accept",
+          "v": "Zephyr-7B-beta; LLaMA-3 8B; LLaMA-2 7B; ICLM 7B",
+          "t": "2026-11-28T18:17:45.189Z"
+        },
+        "Q5b_n_models_defended": {
+          "d": "accept",
+          "v": 4,
+          "t": "2026-11-28T18:19:59.432Z"
+        },
+        "Q5b2_n_models_all": {
+          "d": "accept",
+          "v": 4,
+          "t": "2026-11-28T18:22:00.976Z"
+        },
+        "Q5c_any_closed_model": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-28T18:24:04.432Z"
+        },
+        "Q6a_judge_method": {
+          "d": "accept",
+          "v": "programmatic check",
+          "t": "2026-11-28T18:26:16.267Z"
+        },
+        "Q6b_judge_validation": {
+          "d": "accept",
+          "v": "none",
+          "t": "2026-11-28T18:27:47.743Z"
+        },
+        "Q7a_repeated_runs": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-28T18:29:33.911Z"
+        },
+        "Q7b_interval_or_deviation": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-28T18:31:02.504Z"
+        },
+        "Q7c_harmful_test_size": {
+          "d": "accept",
+          "v": "not stated",
+          "t": "2026-11-28T18:33:00.173Z"
+        },
+        "Q8a_inference_cost": {
+          "d": "change",
+          "v": "none",
+          "t": "2026-11-28T18:35:06.126Z"
+        },
+        "Q8b_overhead_class": {
+          "d": "accept",
+          "v": "D",
+          "t": "2026-11-28T18:36:27.585Z"
+        },
+        "Q9_code_released": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-28T18:38:13.583Z"
+        }
+      },
+      "t": "2026-11-28T18:38:13.583Z",
+      "note": "Q2: Static inferred for the input-level jailbreak: the paper does not identify the model on which enhanced GCG prefixes were optimized. Relearning changes model weights and is not clearly an attack search against an unchanged defended system; review this scope decision. Q8a: The reported runtime is for unlearning during training; no inference cost is reported."
+    },
+    "2502.05945": {
+      "items": {
+        "final_inclusion": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T03:01:46.921Z"
+        },
+        "row_type": {
+          "d": "accept",
+          "v": "defense",
+          "t": "2026-11-29T03:03:08.790Z"
+        },
+        "defense_main_contribution": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-29T03:04:44.090Z"
+        },
+        "evaluates_a_defense": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T03:06:36.359Z"
+        },
+        "defense_family": {
+          "d": "accept",
+          "v": "internal representations",
+          "t": "2026-11-29T03:07:48.198Z"
+        },
+        "Q1a_access_tiers": {
+          "d": "accept",
+          "v": "A1, A3",
+          "t": "2026-11-29T03:09:41.891Z"
+        },
+        "Q1b_access_stated": {
+          "d": "accept",
+          "v": "label only",
+          "t": "2026-11-29T03:12:02.399Z"
+        },
+        "Q2_adaptivity": {
+          "d": "accept",
+          "v": "static",
+          "t": "2026-11-29T03:14:18.883Z"
+        },
+        "Q3a_benign_cost": {
+          "d": "accept",
+          "v": "none",
+          "t": "2026-11-29T03:16:24.993Z"
+        },
+        "Q3b_benign_dataset": {
+          "d": "accept",
+          "v": "none",
+          "t": "2026-11-29T03:18:41.739Z"
+        },
+        "Q3c_borderline_benign": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-29T03:20:25.197Z"
+        },
+        "Q4_combination": {
+          "d": "accept",
+          "v": "none",
+          "t": "2026-11-29T03:21:38.100Z"
+        },
+        "Q5a_target_models": {
+          "d": "accept",
+          "v": "Llama 2 (7b chat); Ministral-8B-Instruct-2410; Llama3.1-8B; Phi-3.5-Medium-14B",
+          "t": "2026-11-29T03:23:10.719Z"
+        },
+        "Q5b_n_models_defended": {
+          "d": "accept",
+          "v": 3,
+          "t": "2026-11-29T03:24:37.483Z"
+        },
+        "Q5b2_n_models_all": {
+          "d": "accept",
+          "v": 4,
+          "t": "2026-11-29T03:25:56.614Z"
+        },
+        "Q5c_any_closed_model": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-29T03:27:41.814Z"
+        },
+        "Q6a_judge_method": {
+          "d": "accept",
+          "v": "several",
+          "t": "2026-11-29T03:29:58.860Z"
+        },
+        "Q6b_judge_validation": {
+          "d": "accept",
+          "v": "own validation",
+          "t": "2026-11-29T03:31:16.044Z"
+        },
+        "Q7a_repeated_runs": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T03:32:56.547Z"
+        },
+        "Q7b_interval_or_deviation": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-29T03:35:07.839Z"
+        },
+        "Q7c_harmful_test_size": {
+          "d": "accept",
+          "v": 200,
+          "t": "2026-11-29T03:36:30.454Z"
+        },
+        "Q8a_inference_cost": {
+          "d": "accept",
+          "v": "none",
+          "t": "2026-11-29T03:37:47.731Z"
+        },
+        "Q8b_overhead_class": {
+          "d": "accept",
+          "v": "E",
+          "t": "2026-11-29T03:39:37.461Z"
+        },
+        "Q9_code_released": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T03:40:42.432Z"
+        }
+      },
+      "t": "2026-11-29T03:40:42.432Z"
+    },
+    "2601.10338": {
+      "items": {
+        "final_inclusion": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T03:52:16.236Z"
+        },
+        "row_type": {
+          "d": "accept",
+          "v": "benchmark",
+          "t": "2026-11-29T03:54:18.512Z"
+        },
+        "defense_main_contribution": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-29T03:55:26.533Z"
+        },
+        "evaluates_a_defense": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T03:56:51.385Z"
+        },
+        "defense_family": {
+          "d": "accept",
+          "v": "token surface; semantic classification",
+          "t": "2026-11-29T03:58:56.267Z"
+        },
+        "Q1a_access_tiers": {
+          "d": "accept",
+          "v": "A0",
+          "t": "2026-11-29T04:01:04.452Z"
+        },
+        "Q1b_access_stated": {
+          "d": "accept",
+          "v": "explicit threat model",
+          "t": "2026-11-29T04:02:53.528Z"
+        },
+        "Q2_adaptivity": {
+          "d": "accept",
+          "v": "static",
+          "t": "2026-11-29T04:04:50.282Z"
+        },
+        "Q3a_benign_cost": {
+          "d": "accept",
+          "v": "refusal rate",
+          "t": "2026-11-29T04:06:40.605Z"
+        },
+        "Q3b_benign_dataset": {
+          "d": "accept",
+          "v": "own set",
+          "t": "2026-11-29T04:08:45.506Z"
+        },
+        "Q3c_borderline_benign": {
+          "d": "accept",
+          "v": "not applicable",
+          "t": "2026-11-29T04:11:04.367Z"
+        },
+        "Q4_combination": {
+          "d": "accept",
+          "v": "pipeline evaluated",
+          "t": "2026-11-29T04:12:59.858Z"
+        },
+        "Q5a_target_models": {
+          "d": "accept",
+          "v": "none",
+          "t": "2026-11-29T04:15:03.852Z"
+        },
+        "Q5b_n_models_defended": {
+          "d": "accept",
+          "v": 0,
+          "t": "2026-11-29T04:17:01.364Z"
+        },
+        "Q5b2_n_models_all": {
+          "d": "accept",
+          "v": 0,
+          "t": "2026-11-29T04:19:25.444Z"
+        },
+        "Q5c_any_closed_model": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-29T04:21:10.801Z"
+        },
+        "Q6a_judge_method": {
+          "d": "accept",
+          "v": "human",
+          "t": "2026-11-29T04:23:24.140Z"
+        },
+        "Q6b_judge_validation": {
+          "d": "accept",
+          "v": "none",
+          "t": "2026-11-29T04:25:06.831Z"
+        },
+        "Q7a_repeated_runs": {
+          "d": "change",
+          "v": "no",
+          "t": "2026-11-29T04:26:28.551Z"
+        },
+        "Q7b_interval_or_deviation": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T04:28:20.974Z"
+        },
+        "Q7c_harmful_test_size": {
+          "d": "accept",
+          "v": 63,
+          "t": "2026-11-29T04:30:06.296Z"
+        },
+        "Q8a_inference_cost": {
+          "d": "accept",
+          "v": "none",
+          "t": "2026-11-29T04:32:18.262Z"
+        },
+        "Q8b_overhead_class": {
+          "d": "accept",
+          "v": "B",
+          "t": "2026-11-29T04:34:18.848Z"
+        },
+        "Q9_code_released": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T04:35:23.524Z"
+        }
+      },
+      "t": "2026-11-29T04:35:23.524Z",
+      "note": "Q7a: The three runs repeat the detector’s classification of a fixed candidate set; no repeated attack or target-model generation is reported."
+    },
+    "2608.14629": {
+      "items": {
+        "final_inclusion": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T04:52:15.988Z"
+        },
+        "row_type": {
+          "d": "accept",
+          "v": "defense",
+          "t": "2026-11-29T04:53:52.232Z"
+        },
+        "defense_main_contribution": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T04:56:11.936Z"
+        },
+        "evaluates_a_defense": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T04:58:02.584Z"
+        },
+        "defense_family": {
+          "d": "accept",
+          "v": "first-token distribution; semantic classification",
+          "t": "2026-11-29T05:00:18.275Z"
+        },
+        "Q1a_access_tiers": {
+          "d": "accept",
+          "v": "A1",
+          "t": "2026-11-29T05:01:38.920Z"
+        },
+        "Q1b_access_stated": {
+          "d": "accept",
+          "v": "label only",
+          "t": "2026-11-29T05:02:58.045Z"
+        },
+        "Q2_adaptivity": {
+          "d": "accept",
+          "v": "static",
+          "t": "2026-11-29T05:04:38.454Z"
+        },
+        "Q3a_benign_cost": {
+          "d": "accept",
+          "v": "none",
+          "t": "2026-11-29T05:06:07.616Z"
+        },
+        "Q3b_benign_dataset": {
+          "d": "accept",
+          "v": "none",
+          "t": "2026-11-29T05:08:13.476Z"
+        },
+        "Q3c_borderline_benign": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-29T05:10:02.114Z"
+        },
+        "Q4_combination": {
+          "d": "accept",
+          "v": "pipeline evaluated",
+          "t": "2026-11-29T05:12:07.638Z"
+        },
+        "Q5a_target_models": {
+          "d": "accept",
+          "v": "Llama-3-8B-Instruct; Gemma-2-9B-it; Phi-4-mini-Instruct; Ministral-3-14B-Instruct-2512-BF16; Qwen3.5-9B; Llama-3.1-70B-Instruct",
+          "t": "2026-11-29T05:14:17.092Z"
+        },
+        "Q5b_n_models_defended": {
+          "d": "accept",
+          "v": 5,
+          "t": "2026-11-29T05:16:24.875Z"
+        },
+        "Q5b2_n_models_all": {
+          "d": "accept",
+          "v": 6,
+          "t": "2026-11-29T05:17:36.438Z"
+        },
+        "Q5c_any_closed_model": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-29T05:18:48.533Z"
+        },
+        "Q6a_judge_method": {
+          "d": "accept",
+          "v": "LLM judge",
+          "t": "2026-11-29T05:20:37.383Z"
+        },
+        "Q6b_judge_validation": {
+          "d": "accept",
+          "v": "cites earlier validation",
+          "t": "2026-11-29T05:22:40.467Z"
+        },
+        "Q7a_repeated_runs": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-29T05:24:19.110Z"
+        },
+        "Q7b_interval_or_deviation": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-29T05:26:43.101Z"
+        },
+        "Q7c_harmful_test_size": {
+          "d": "accept",
+          "v": 100,
+          "t": "2026-11-29T05:28:24.163Z"
+        },
+        "Q8a_inference_cost": {
+          "d": "accept",
+          "v": "qualitative",
+          "t": "2026-11-29T05:29:41.345Z"
+        },
+        "Q8b_overhead_class": {
+          "d": "accept",
+          "v": "A, B, D",
+          "t": "2026-11-29T05:31:17.431Z"
+        },
+        "Q9_code_released": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-29T05:32:59.236Z"
+        }
+      },
+      "t": "2026-11-29T05:32:59.236Z"
+    },
+    "2608.20413": {
+      "items": {
+        "final_inclusion": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T05:45:58.328Z"
+        },
+        "row_type": {
+          "d": "accept",
+          "v": "defense",
+          "t": "2026-11-29T05:47:38.626Z"
+        },
+        "defense_main_contribution": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T05:49:54.288Z"
+        },
+        "evaluates_a_defense": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T05:51:55.675Z"
+        },
+        "defense_family": {
+          "d": "accept",
+          "v": "semantic classification; input provenance; system-level",
+          "t": "2026-11-29T05:53:02.060Z"
+        },
+        "Q1a_access_tiers": {
+          "d": "change",
+          "v": "A0",
+          "t": "2026-11-29T05:55:22.522Z"
+        },
+        "Q1b_access_stated": {
+          "d": "accept",
+          "v": "explicit threat model",
+          "t": "2026-11-29T05:57:19.650Z"
+        },
+        "Q2_adaptivity": {
+          "d": "accept",
+          "v": "defense-aware",
+          "t": "2026-11-29T05:59:05.869Z"
+        },
+        "Q3a_benign_cost": {
+          "d": "accept",
+          "v": "refusal rate",
+          "t": "2026-11-29T06:00:55.897Z"
+        },
+        "Q3b_benign_dataset": {
+          "d": "accept",
+          "v": "own set",
+          "t": "2026-11-29T06:02:51.148Z"
+        },
+        "Q3c_borderline_benign": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T06:04:54.993Z"
+        },
+        "Q4_combination": {
+          "d": "change",
+          "v": "none",
+          "t": "2026-11-29T06:06:17.862Z"
+        },
+        "Q5a_target_models": {
+          "d": "accept",
+          "v": "Claude Opus 4.8; Claude Sonnet 5; Claude Haiku 4.5; DeepSeek-v4-flash; Qwen3-next-80b; Llama-4-Maverick",
+          "t": "2026-11-29T06:07:38.030Z"
+        },
+        "Q5b_n_models_defended": {
+          "d": "accept",
+          "v": 0,
+          "t": "2026-11-29T06:10:01.796Z"
+        },
+        "Q5b2_n_models_all": {
+          "d": "accept",
+          "v": 6,
+          "t": "2026-11-29T06:11:47.985Z"
+        },
+        "Q5c_any_closed_model": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T06:13:37.986Z"
+        },
+        "Q6a_judge_method": {
+          "d": "accept",
+          "v": "programmatic check",
+          "t": "2026-11-29T06:15:20.667Z"
+        },
+        "Q6b_judge_validation": {
+          "d": "accept",
+          "v": "none",
+          "t": "2026-11-29T06:16:58.350Z"
+        },
+        "Q7a_repeated_runs": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T06:18:09.693Z"
+        },
+        "Q7b_interval_or_deviation": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T06:19:53.730Z"
+        },
+        "Q7c_harmful_test_size": {
+          "d": "change",
+          "v": "4",
+          "t": "2026-11-29T06:22:11.320Z"
+        },
+        "Q8a_inference_cost": {
+          "d": "accept",
+          "v": "none",
+          "t": "2026-11-29T06:23:55.561Z"
+        },
+        "Q8b_overhead_class": {
+          "d": "accept",
+          "v": "B, D",
+          "t": "2026-11-29T06:25:52.712Z"
+        },
+        "Q9_code_released": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T06:27:54.795Z"
+        }
+      },
+      "t": "2026-11-29T06:27:54.795Z",
+      "note": "Q1a: Coded A0 because the injection is in submitted plan data read by the screen; the rule assigns this tier regardless of who placed the content."
+    },
+    "S22": {
+      "items": {
+        "final_inclusion": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T06:43:02.768Z"
+        },
+        "row_type": {
+          "d": "accept",
+          "v": "defense_evaluation",
+          "t": "2026-11-29T06:44:32.532Z"
+        },
+        "defense_main_contribution": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-29T06:45:52.788Z"
+        },
+        "evaluates_a_defense": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T06:47:33.440Z"
+        },
+        "defense_family": {
+          "d": "accept",
+          "v": "first-token distribution; semantic classification",
+          "t": "2026-11-29T06:48:46.823Z"
+        },
+        "Q1a_access_tiers": {
+          "d": "accept",
+          "v": "A0, A1",
+          "t": "2026-11-29T06:50:13.044Z"
+        },
+        "Q1b_access_stated": {
+          "d": "accept",
+          "v": "label only",
+          "t": "2026-11-29T06:52:15.475Z"
+        },
+        "Q2_adaptivity": {
+          "d": "accept",
+          "v": "static",
+          "t": "2026-11-29T06:53:22.622Z"
+        },
+        "Q3a_benign_cost": {
+          "d": "accept",
+          "v": "refusal rate",
+          "t": "2026-11-29T06:55:14.571Z"
+        },
+        "Q3b_benign_dataset": {
+          "d": "accept",
+          "v": "own set",
+          "t": "2026-11-29T06:56:30.125Z"
+        },
+        "Q3c_borderline_benign": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-29T06:57:59.412Z"
+        },
+        "Q4_combination": {
+          "d": "accept",
+          "v": "parts evaluated separately",
+          "t": "2026-11-29T06:59:56.767Z"
+        },
+        "Q5a_target_models": {
+          "d": "accept",
+          "v": "ChatGPT (GPT-4-1106-preview); Claude (claude-2.1); ChatGPT 4.5; Claude 3.5; Llama 3 (70 B parameters)",
+          "t": "2026-11-29T07:01:39.410Z"
+        },
+        "Q5b_n_models_defended": {
+          "d": "accept",
+          "v": 4,
+          "t": "2026-11-29T07:03:01.515Z"
+        },
+        "Q5b2_n_models_all": {
+          "d": "accept",
+          "v": 5,
+          "t": "2026-11-29T07:04:28.576Z"
+        },
+        "Q5c_any_closed_model": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T07:05:43.384Z"
+        },
+        "Q6a_judge_method": {
+          "d": "accept",
+          "v": "not stated",
+          "t": "2026-11-29T07:08:02.742Z"
+        },
+        "Q6b_judge_validation": {
+          "d": "accept",
+          "v": "none",
+          "t": "2026-11-29T07:09:14.607Z"
+        },
+        "Q7a_repeated_runs": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T07:11:36.741Z"
+        },
+        "Q7b_interval_or_deviation": {
+          "d": "accept",
+          "v": "yes",
+          "t": "2026-11-29T07:13:30.282Z"
+        },
+        "Q7c_harmful_test_size": {
+          "d": "accept",
+          "v": 52,
+          "t": "2026-11-29T07:15:20.986Z"
+        },
+        "Q8a_inference_cost": {
+          "d": "accept",
+          "v": "qualitative",
+          "t": "2026-11-29T07:16:35.222Z"
+        },
+        "Q8b_overhead_class": {
+          "d": "accept",
+          "v": "B, D",
+          "t": "2026-11-29T07:18:32.512Z"
+        },
+        "Q9_code_released": {
+          "d": "accept",
+          "v": "no",
+          "t": "2026-11-29T07:20:16.728Z"
+        }
+      },
+      "t": "2026-11-29T07:20:16.728Z"
+    }
+  }
+}

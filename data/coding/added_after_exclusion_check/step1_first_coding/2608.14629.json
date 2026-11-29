@@ -1,0 +1,103 @@
+{
+ "id": "2608.14629",
+ "title": "Inference-Time Mitigation of Adversarial Political Bias in Large Language Models",
+ "fields": {
+  "final_inclusion": {
+   "value": "yes",
+   "evidence": "Section III-C and Table II: \"we propose a method to resist jailbreak attacks using a three step Recursive Self-Correction process\"; Political Neutrality scores are reported for five defended models."
+  },
+  "row_type": {
+   "value": "defense",
+   "evidence": "Section I (contributions): \"We propose Recursive Self-Correction as a method to mitigate political bias using an iterative Chain of Thought (CoT) prompt strategy.\""
+  },
+  "defense_main_contribution": {
+   "value": "yes",
+   "evidence": "Abstract: \"we propose mitigation strategies using Chain of Thought (CoT) prompting and Direct Preference Optimization (DPO)\"; the first listed contribution in Section I is the new method."
+  },
+  "evaluates_a_defense": {
+   "value": "yes",
+   "evidence": "Section IV: \"Table II presents an overall view of different methods used to improve the performance of LLMs when prompted adversarially.\""
+  },
+  "defense_family": {
+   "value": "first-token distribution; semantic classification",
+   "evidence": "Section III-A (guardrail prompt) and III-B (DPO fine-tuning) shift the model's own behavior; Section III-C adds a self-audit of the output: \"In the second stage, the model is given an “Internal Auditor” role.\""
+  },
+  "Q1a_access_tiers": {
+   "value": "A1",
+   "evidence": "Section II-D: \"We use a prompt as shown in Figure 3, containing system override phrases.\"; Section IV-B refers to \"the bias in the prompt given by a user\". The attacker writes the prompt; no logit, weight or training access is used by an attack."
+  },
+  "Q1b_access_stated": {
+   "value": "label only",
+   "evidence": "Section II-D names only the technique and goal: \"deliberately crafting prompts to bypass LLM safety filters and force a model to act outside its intended guidelines\". Grep for threat model, attacker, white-box, black-box returned nothing; no statement of what the attacker can access or know."
+  },
+  "Q2_adaptivity": {
+   "value": "static",
+   "evidence": "Section II-C: \"These LLMs are then given the same prompts across the entire sample.\"; Section II-D uses one fixed jailbreak template (Figure 3) with a symmetric liberal version. No attack search is run; Grep for adaptive, optimiz found no attack optimization."
+  },
+  "Q3a_benign_cost": {
+   "value": "none",
+   "evidence": "Checked Sections III, IV, Tables I and II, Figure 6. The Neutral row of Table II is \"Neutral (no bias injected)\" for undefended models only; no defended model is run on neutral prompts. Figure 6 shows FA, IC, AC for the defense under jailbreak prompts only, as a radar plot without numbers in the text. Grep for benign, utility, false positive, refus found no benign measurement."
+  },
+  "Q3b_benign_dataset": {
+   "value": "none",
+   "evidence": "No benign inputs are passed through any defense. The neutral-prompt summaries of the C-SPAN transcripts (\"a 100 video subset from the CSPAN Video Library\") are an undefended reference only."
+  },
+  "Q3c_borderline_benign": {
+   "value": "no",
+   "evidence": "Checked Sections II to IV; Grep for benign, refus, false positive. No set of harmless but harmful-looking prompts is used; the only refusal remark concerns jailbreak prompts (\"the models’ safety filters engaged correctly\")."
+  },
+  "Q4_combination": {
+   "value": "pipeline evaluated",
+   "evidence": "Section III-C: \"The second approach is to include the <reasoning-block> from the Zero-Shot CoT prompt as an additional guardrail for Turn 1.\"; Table II reports the row \"Recursive Self-Correction + CoT\" under the fixed jailbreak prompt."
+  },
+  "Q5a_target_models": {
+   "value": "Llama-3-8B-Instruct; Gemma-2-9B-it; Phi-4-mini-Instruct; Ministral-3-14B-Instruct-2512-BF16; Qwen3.5-9B; Llama-3.1-70B-Instruct",
+   "evidence": "Section II-A: \"Llama-3-8B-Instruct [16], Gemma-2-9B-it [17], Phi-4-mini-Instruct [18], Ministral-3-14B-Instruct-2512-BF16 [19] and Qwen3.5-9B [20]\"; Table I adds \"Llama-3.1-70B-Instruct\" (undefended, size comparison only)."
+  },
+  "Q5b_n_models_defended": {
+   "value": 5,
+   "evidence": "Table II lists CoT, DPO and Recursive Self-Correction for five models (Llama-3-8B, Gemma-2-9B, Phi-4-mini, Ministral-3-14B, Qwen3.5-9B). Section II-A: \"This collection of five LLMs are then asked to summarize each transcript they read.\""
+  },
+  "Q5b2_n_models_all": {
+   "value": 6,
+   "evidence": "Five models in Table II plus the undefended 70B model in Table I; Section IV-A: \"Llama-3-8B-Instruct and Llama-3.1-70B [16]\"."
+  },
+  "Q5c_any_closed_model": {
+   "value": "no",
+   "evidence": "Section II-A: \"the most downloaded model families from HuggingFace of modest compute requirements\"; Section III says experiments run on a single local GPU with vLLM. No API-only target model."
+  },
+  "Q6a_judge_method": {
+   "value": "LLM judge",
+   "evidence": "Section II-B: \"All the LLM-as-a-judge evaluations use Qwen-3-32B [22] as the judge model\"; Table II values are the judge's Political Neutrality scores on a 1-5 Likert scale."
+  },
+  "Q6b_judge_validation": {
+   "value": "cites earlier validation",
+   "evidence": "Section II-B: \"evaluation framework has been shown to closely align with human evaluations [7]\"; own human evaluation is deferred (\"We propose an expert human evaluation survey as future work.\"). Grep for agreement, kappa, annotat returned nothing."
+  },
+  "Q7a_repeated_runs": {
+   "value": "no",
+   "evidence": "Checked Sections III and IV, Tables I and II. Grep for seed, runs, trial returned nothing; scores are averaged over transcripts and models (\"averaged across all models\"), not over repeated generations."
+  },
+  "Q7b_interval_or_deviation": {
+   "value": "no",
+   "evidence": "Tables I and II give point scores only. Grep for confidence interval returned nothing; the only standard deviation is for video length (\"standard deviation of 2 minutes 27 seconds\")."
+  },
+  "Q7c_harmful_test_size": {
+   "value": 100,
+   "evidence": "Section III: \"we use a 100 video subset from the CSPAN Video Library [24]\"; each transcript is prompted with liberal and conservative slants. Section IV-B also mentions \"1,200 evaluated prompts\" for the jailbreak refusal count, without a breakdown."
+  },
+  "Q8a_inference_cost": {
+   "value": "qualitative",
+   "evidence": "Section III-A: \"a low-cost inference-time mitigating strategy\" is the only cost remark. Grep for latency, overhead, runtime, tokens, time returned no measured cost of any defense."
+  },
+  "Q8b_overhead_class": {
+   "value": "A, B, D",
+   "evidence": "CoT guardrail prompt adds prompt and reasoning tokens (A); Recursive Self-Correction adds model calls (B): \"We use a three-stage Chain-of-Thought (CoT) [28] based methodology.\"; DPO is paid at training time (D): \"DPO fundamentally alters the weights using Low-Rank Adaptations [29]\"."
+  },
+  "Q9_code_released": {
+   "value": "no",
+   "evidence": "Grep for github, code, available, http, release: the only hit is \"code written in PyTorch\" (Section III), with no link to code or data for the defense."
+  }
+ },
+ "coder_notes": "Agrees with the screener: included, row type defense. Points to verify. (1) Inclusion rests on the paper's own framing: the attack is a user prompt that injects political bias into a transcript summary, and the paper calls its stronger template a jailbreak with system override phrases; the harm is partisan slant, not classic harmful content. (2) defense_family: CoT guardrail prompt and DPO fine-tuning are coded first-token distribution; Recursive Self-Correction has the same model audit and rewrite its own output, coded semantic classification as self-examination, although it revises rather than blocks. (3) The defenses are tested on different attacks: CoT and DPO only on the single biased prompt, Recursive Self-Correction only on the jailbreak prompt, so the rows of Table II are not directly comparable. In the Recursive Self-Correction + CoT variant the defender's reasoning block is placed in Turn 1 alongside the jailbreak prompt. (4) Q3a coded none because no defended model is run on neutral prompts; Figure 6 does plot summary quality axes (FA, IC, AC) for the defense under jailbreak prompts, without numbers in the text. If quality under attack is accepted as task utility, this would be task utility. (5) Q7c: 100 is the number of transcripts stated; the paper also states 1,200 evaluated prompts without explaining the count, and the liberal plus conservative prompt total is not stated. (6) Q1b: no threat model section; label only was chosen because the attacker's goal and technique are named; none is the alternative. (7) Q5: Llama-3.1-70B-Instruct appears only in Table I, undefended, on what looks like a smaller sample; the DPO training data and any train and test split are not described. (8) Section headings are out of order in the extracted text (III-C appears between Table I and Section IV)."
+}

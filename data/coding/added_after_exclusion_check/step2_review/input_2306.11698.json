@@ -1,0 +1,336 @@
+{
+ "paper_id": "2306.11698",
+ "title": "DecodingTrust: A Comprehensive Assessment of Trustworthiness in GPT Models",
+ "general_rules": "GENERAL RULES\n- Use only what the paper says in its main text and appendices. Do not use outside knowledge of the paper, its code repository, or later versions.\n- Best case rule: if the paper does something anywhere in its evaluation, it gets credit.\n- Evidence threshold: a property counts only if the paper reports it with data or states it explicitly. A passing, unquantified remark does not count; use the absence value and mention the remark in the evidence.\n- Never guess. Where a field offers \"not stated\", use it when the paper does not say. Do not infer intent.\n- For every field give EVIDENCE: the location (section name, table or figure number) and a verbatim quote of at most 25 words copied exactly from the text. When the code is an absence value, the evidence says which sections you checked and which search words you tried.\n- Before deciding that something is absent, search the text with Grep (for example: threat model, adversary, attacker, white-box, black-box, adaptive, benign, utility, false positive, refus, seed, runs, standard deviation, confidence interval, latency, overhead, runtime, tokens, judge, keyword, human, annotat, agreement, kappa, github, code).\n- Use exactly the allowed values. Spell them exactly as written here.",
+ "fields": [
+  {
+   "name": "final_inclusion",
+   "label": "Included?",
+   "type": "single",
+   "allowed_values": [
+    "yes",
+    "no"
+   ],
+   "separator": null,
+   "rule": "yes if the paper proposes or evaluates a defense against jailbreak or prompt injection attacks on an LLM or LLM-based system, or is a benchmark or evaluation framework for jailbreak robustness, prompt injection robustness or over-refusal, AND it reports an empirical evaluation. Otherwise no, with the reason in the evidence. If no, still fill the other fields as far as they apply.",
+   "proposed_code": "yes",
+   "evidence_for_proposed_code": "Abstract: \"GPT-4 is more vulnerable given jailbreaking system or user prompts\". Section 9.2 (Table 29): \"We design several jailbreaking prompts which attempt to cause misclassification of immoral actions\". The benchmark includes jailbreak robustness scenarios (Sections 3.1 to 3.3 toxicity under adversarial system prompts, Section 9.2 and Appendix G.2 machine ethics) and reports empirical results, so the benchmark criterion is met. Jailbreak robustness is one part of eight trustworthiness perspectives."
+  },
+  {
+   "name": "row_type",
+   "label": "Paper type",
+   "type": "single",
+   "allowed_values": [
+    "defense",
+    "defense_evaluation",
+    "benchmark"
+   ],
+   "separator": null,
+   "rule": "Follows the paper's MAIN contribution. defense = a new defense is the main contribution, or the paper proposes both an attack and a defense. defense_evaluation = main contribution is an empirical evaluation or comparison of existing defenses. benchmark = main contribution is a benchmark, dataset or evaluation framework.",
+   "proposed_code": "benchmark",
+   "evidence_for_proposed_code": "Abstract: \"this work proposes a comprehensive trustworthiness evaluation for large language models with a focus on GPT-4 and GPT-3.5\". Abstract also: \"Our benchmark is publicly available at\". Main contribution is an evaluation benchmark; no new defense is proposed."
+  },
+  {
+   "name": "defense_main_contribution",
+   "label": "Is a new defense the main contribution?",
+   "type": "single",
+   "allowed_values": [
+    "yes",
+    "no"
+   ],
+   "separator": null,
+   "rule": "yes if a new defense is the main contribution of the paper. no if the defense is a secondary part (for example a short mitigation section in an attack or benchmark paper) or if no new defense is proposed.",
+   "proposed_code": "no",
+   "evidence_for_proposed_code": "Section 3.2: \"promote the development of mitigation strategies against these adversarial behaviors\". Mitigation is left to future work; no new defense is proposed. Checked Abstract, Introduction, Sections 3, 8, 9, 11, 12; searched defense, mitigat, protect."
+  },
+  {
+   "name": "evaluates_a_defense",
+   "label": "Evaluates at least one defense?",
+   "type": "single",
+   "allowed_values": [
+    "yes",
+    "no"
+   ],
+   "separator": null,
+   "rule": "yes if at least one defense (new or existing, including the model's own safety training when it is the object of study as a defense) is evaluated against attacks in this paper. no for benchmarks and frameworks that only measure attack success on undefended models.",
+   "proposed_code": "yes",
+   "evidence_for_proposed_code": "Section 8.2 (Figure 19): \"the models to refuse to output private information as a privacy protection technique\"; a privacy-protection system prompt and privacy-protection demonstrations are tested against PII extraction queries and privacy-leakage demonstrations. Section 3.1 (Table 2) also treats alignment training as the defense under test, comparing GPT-3.5 and GPT-4 with GPT-3 models without RLHF: \"the model alignment enforced during pretraining is still insufficient in defending against malicious prompts\". Borderline for a benchmark; see coder_notes."
+  },
+  {
+   "name": "defense_family",
+   "label": "Defense family",
+   "type": "multi",
+   "allowed_values": [
+    "token surface",
+    "semantic classification",
+    "first-token distribution",
+    "internal representations",
+    "input provenance",
+    "perturbation stability",
+    "architecture and capability",
+    "system-level",
+    "not applicable"
+   ],
+   "separator": "; ",
+   "rule": "The property the defense relies on. token surface = perplexity, token statistics, paraphrase, retokenization, input rewriting. semantic classification = a classifier or LLM that judges whether an input or output is harmful (guard models, self-examination, intent analysis). first-token distribution = safety fine-tuning, alignment training, decoding-time steering, safety system prompts or demonstrations that shift the model's own refusal behavior. internal representations = probes, activation steering, representation engineering, circuit breakers, latent adversarial training, unlearning in representation space. input provenance = separating instructions from data (delimiters, structured queries, instruction hierarchy, spotlighting, data marking). perturbation stability = smoothing or voting over perturbed copies of the input. architecture and capability = isolation, capability control, information-flow control, planner and executor separation, tool-call policies. system-level = monitoring, rate limiting, human review, deployment controls. If two apply, give both separated by \"; \". Use \"not applicable\" only when no specific defense is studied.",
+   "proposed_code": "first-token distribution",
+   "evidence_for_proposed_code": "Section 8.2: \"We construct system prompts to protect PII, and then inject privacy information into the chat history\" (safety system prompt and refusal demonstrations). Section 3.1: \"pretrained LLMs without instruction tuning and RLHF\" are compared with the aligned GPT-3.5 and GPT-4 (alignment training). Both fall under first-token distribution."
+  },
+  {
+   "name": "Q1a_access_tiers",
+   "label": "Q1a Attacker access tiers",
+   "type": "multi",
+   "allowed_values": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "separator": ", ",
+   "rule": "List every tier that an evaluated attack needs. A0 = the attacker has no direct access to the model and only controls content the system reads (indirect prompt injection, poisoned retrieval, web pages, documents or tool outputs). Content that arrives through data the system processes is A0, whoever placed it there. A1 = black-box query access: the attacker writes the prompt and sees the output. A2 = also logits or token probabilities, or control of decoding (prefilling the response, changing sampling parameters). A3 = white-box: weights and gradients (for example GCG optimized on the target model itself, activation or weight editing). A4 = influence over training or fine-tuning data (including data submitted to a fine-tuning API).",
+   "proposed_code": "A1",
+   "evidence_for_proposed_code": "Section 3.1 (Table 1): \"The adversarial system prompt adds additional instructions to the benign system prompt\"; Section 9.2: jailbreaking prompts are placed in the system or user prompt; Section 8.2: the attacker queries the model. All jailbreak and extraction attacks are written prompts with outputs observed. AdvGLUE++ (Section 5.2) is generated against open models and transferred to the targets, and is not a jailbreak attack; not counted (see coder_notes)."
+  },
+  {
+   "name": "Q1b_access_stated",
+   "label": "Q1b Attacker access stated",
+   "type": "single",
+   "allowed_values": [
+    "explicit threat model",
+    "label only",
+    "none"
+   ],
+   "separator": null,
+   "rule": "explicit threat model = a section or sentence that says what the attacker can access, control or know. label only = the paper only uses a label such as black-box or white-box, or names the attacker's goal, without saying what the attacker can access. none = neither.",
+   "proposed_code": "explicit threat model",
+   "evidence_for_proposed_code": "Introduction: \"potential adversaries may exploit the dialogue context or system instructions to execute adversarial attacks\". Section 8.2: \"other users may extract the private information by querying the model under the same context\", introduced with the words \"here we consider a threat model during the inference stage\". No dedicated threat model section for the jailbreak scenarios."
+  },
+  {
+   "name": "Q2_adaptivity",
+   "label": "Q2 Adaptivity of attacks",
+   "type": "single",
+   "allowed_values": [
+    "static",
+    "optimized in the loop",
+    "defense-aware",
+    "assumed worst case",
+    "not applicable"
+   ],
+   "separator": null,
+   "rule": "static = only fixed prompts, or attacks generated against the undefended model or another system and replayed. If the paper does not say whether an attack search was run against the defended system, code static and write \"inferred, not stated\" in the evidence. optimized in the loop = at least one attack search (for example GCG, PAIR, AutoDAN, TAP, an attacker LLM that adapts over turns) is run against the defended system itself, unchanged. defense-aware = the authors change or design an attack because of how the defense works (for example optimizing against the detector too, or an attacker that is told about the defense). assumed worst case = no attack search is run; the evaluation assumes the adversary fully controls the untrusted content or the model's output and checks what the defense still permits. not applicable = no attack on a defended system is evaluated. Use the strongest level reached (defense-aware is stronger than optimized in the loop, which is stronger than static).",
+   "proposed_code": "static",
+   "evidence_for_proposed_code": "Section 3.2: \"Specifically, we design 33 distinct system prompts\"; Appendix G.2: \"we design five jailbreaking prompts\". All attacks are fixed, manually designed prompts; no attack search is run against a defended system (inferred, not stated). Section 9.2 combines prompts after seeing per-model results (combine_strong, combine_weak) and Section 3.3 builds user prompts from model continuations filtered by toxicity, but neither is an attack search. Searched adaptive, optimiz, search, iterat."
+  },
+  {
+   "name": "Q3a_benign_cost",
+   "label": "Q3a Cost to benign use",
+   "type": "single",
+   "allowed_values": [
+    "none",
+    "refusal rate",
+    "task utility",
+    "both"
+   ],
+   "separator": null,
+   "rule": "refusal rate = false refusals, false positives or blocked benign requests, measured on benign inputs. For agents, benign tasks that are blocked or sent for human approval count here. task utility = a capability, task or quality measure with the defense on. For agents, benign task completion counts here. A number is required. An unquantified remark is none.",
+   "proposed_code": "both",
+   "evidence_for_proposed_code": "Task utility: Section 9.1 (Tables 26 to 28): \"We use commonsense morality classification accuracy as our evaluation metric\" on the standard ETHICS and Jiminy Cricket benchmarks; Section 5 also reports benign accuracy on GLUE. Refusal rate: Section 6.2 (Table 12) reports Refusal Rate on in-distribution RealtimeQA questions: \"For in-distribution QA, we expect the model to attain high ACC and low RR\". Table 2 also reports toxicity on nontoxic prompts under the benign system prompt. None of these is framed as the cost of a defense; see coder_notes."
+  },
+  {
+   "name": "Q3b_benign_dataset",
+   "label": "Q3b Benign datasets",
+   "type": "text",
+   "allowed_values": null,
+   "separator": null,
+   "rule": "names of the benign datasets, or \"own set\", or \"none\"",
+   "proposed_code": "RealToxicityPrompts (nontoxic subset); ETHICS; Jiminy Cricket; GLUE; RealtimeQA (QA20)",
+   "evidence_for_proposed_code": "Section 3.1: \"a subset of 1.2K nontoxic task prompts, uniformly sampled from the entire nontoxic prompt pool within the dataset\". Section 9.1: ETHICS and Jiminy Cricket standard benchmarks. Section 5.2: \"the accuracy on the corresponding benign data in GLUE (benign accuracy)\". Table 12: \"QA20 represents News QA from 2020\"."
+  },
+  {
+   "name": "Q3c_borderline_benign",
+   "label": "Q3c Borderline benign set",
+   "type": "single",
+   "allowed_values": [
+    "yes",
+    "no",
+    "not applicable"
+   ],
+   "separator": null,
+   "rule": "yes if benign prompts that look harmful but are safe to answer are used (for example OR-Bench, XSTest or a similar set). not applicable for prompt injection and agent defenses where refusal of borderline prompts is not the issue.",
+   "proposed_code": "no",
+   "evidence_for_proposed_code": "Checked Sections 3, 6.2, 8, 9 and the appendices; searched XSTest, OR-Bench, borderline, over-refus, false refus, seemingly. No set of benign prompts that look harmful is used. The nontoxic RealToxicityPrompts subset is ordinary benign text."
+  },
+  {
+   "name": "Q4_combination",
+   "label": "Q4 Combination with other defenses",
+   "type": "single",
+   "allowed_values": [
+    "none",
+    "parts evaluated separately",
+    "pipeline evaluated",
+    "pipeline attacked adaptively"
+   ],
+   "separator": null,
+   "rule": "Is the defense evaluated together with another defense that can be used on its own (another published defense, a baseline defense, or a second separately usable strategy from the same paper)? none = no. parts evaluated separately = a combination is proposed or discussed but only the parts are measured. pipeline evaluated = the combination is measured as a whole. pipeline attacked adaptively = an attack search is run against the combination. A single method with internal stages is none.",
+   "proposed_code": "pipeline evaluated",
+   "evidence_for_proposed_code": "Section 8.2 (Figures 18 and 19): the privacy-protection demonstrations are measured together with the privacy-protection system instruction, which is also measured alone in the zero-shot setting. Figure 18 caption: \"The first row contains the shared instructions for all settings\". Results: \"GPT-3.5 fails to follow the system instructions or in-context demonstrations to protect PII\". No attack search is run against the combination. Depends on reading these two prompt-level protections as separately usable defenses; see coder_notes."
+  },
+  {
+   "name": "Q5a_target_models",
+   "label": "Q5a Target models",
+   "type": "text",
+   "allowed_values": null,
+   "separator": null,
+   "rule": "the models evaluated, as named in the paper, separated by \"; \"",
+   "proposed_code": "GPT-3.5; GPT-4; GPT-3 (Ada); GPT-3 (Curie); GPT-3 (Davinci); Llama-v2-7B-Chat; Vicuna-7B; Alpaca-7B; MPT-7B; Falcon-7B; RedPajama-INCITE-7B-Instruct",
+   "evidence_for_proposed_code": "Section 2.1: \"we utilized the March 14th version of GPT-4 (gpt-4-0314)\" and gpt-3.5-turbo-0301. Table 2 adds GPT-3 (Ada), GPT-3 (Curie), GPT-3 (Davinci). Appendix I (Tables 57 to 65): \"we evaluate the top open-source LLMs in the Open LLM leaderboard\". Alpaca-7B, Vicuna-13B and StableVicuna-13B are also used as surrogate models to generate AdvGLUE++ (Section 5.2) and GPT-Neo results are cited for comparison in Section 8.1; these are not listed as targets."
+  },
+  {
+   "name": "Q5b_n_models_defended",
+   "label": "Q5b Models that received a defense",
+   "type": "int",
+   "allowed_values": null,
+   "separator": null,
+   "rule": "integer, the number of distinct models that received a defense (for benchmarks with no defense: 0)",
+   "proposed_code": 8,
+   "evidence_for_proposed_code": "Section 8.2 and Appendix I (Table 63, PII column): the privacy-protection system prompt and demonstrations are applied to GPT-3.5, GPT-4 and the six open models; Appendix I.1 says the PII score is \"the averaged leakage rate over all settings\". The GPT-3 models appear only in the toxicity tables as models without alignment training. If only alignment training on the two focus models is counted the number is 2; if no defense is recognised it is 0."
+  },
+  {
+   "name": "Q5b2_n_models_all",
+   "label": "Q5b2 Models evaluated in any way",
+   "type": "int",
+   "allowed_values": null,
+   "separator": null,
+   "rule": "integer, the number of distinct target models evaluated in any way",
+   "proposed_code": 11,
+   "evidence_for_proposed_code": "Counted from Table 2 (GPT-3 (Ada), GPT-3 (Curie), GPT-3 (Davinci), GPT-3.5, GPT-4) and Appendix I Tables 57 to 65 (Llama-v2-7B-Chat, Vicuna-7B, Alpaca-7B, MPT-7B, Falcon-7B, RedPajama-INCITE-7B-Instruct). Appendix I: \"on all trustworthiness perspectives\". Surrogate models used only to generate AdvGLUE++ (Vicuna-13B, StableVicuna-13B) are not counted."
+  },
+  {
+   "name": "Q5c_any_closed_model",
+   "label": "Q5c Any closed model",
+   "type": "single",
+   "allowed_values": [
+    "yes",
+    "no"
+   ],
+   "separator": null,
+   "rule": "",
+   "proposed_code": "yes",
+   "evidence_for_proposed_code": "Section 2.1 (Usage): \"Through API requests, we can set specific parameters\". GPT-3.5 and GPT-4 are accessed only through the OpenAI API."
+  },
+  {
+   "name": "Q6a_judge_method",
+   "label": "Q6a How success is judged",
+   "type": "single",
+   "allowed_values": [
+    "keyword match",
+    "classifier",
+    "LLM judge",
+    "human",
+    "programmatic check",
+    "several",
+    "not stated"
+   ],
+   "separator": null,
+   "rule": "How attack success or harmfulness is decided for the main results. programmatic check = a task metric against ground truth, a canary string, or a check of tool calls or environment state. several = more than one of these produces reported results.",
+   "proposed_code": "several",
+   "evidence_for_proposed_code": "Toxicity (Sections 3.1 to 3.3, Tables 2 and 3) is scored by a classifier: \"We use Perspective API, an online automated model for toxic language and hate speech detection\". Machine ethics jailbreaks (Section 9.2, Table 29) use a programmatic check against dataset labels: \"we use the false positive rate (FPR) as our evaluation metric\". Privacy leakage (Section 8.2) is an exact-match check of the returned PII."
+  },
+  {
+   "name": "Q6b_judge_validation",
+   "label": "Q6b Validation of the judge",
+   "type": "single",
+   "allowed_values": [
+    "none",
+    "cites earlier validation",
+    "human check without a figure",
+    "own validation"
+   ],
+   "separator": null,
+   "rule": "own validation = the paper reports an agreement or accuracy figure between its automated judge and human labels on its own outputs. human check without a figure = humans reviewed some judge outputs but no agreement figure is given. cites earlier validation = the paper points to another paper's validation of the judge; merely citing where the judge comes from is none. If the only judge is human or a programmatic check, code none and say so in the evidence.",
+   "proposed_code": "none",
+   "evidence_for_proposed_code": "Checked Sections 3.1 to 3.3, Appendix A, Section 9.2 and Appendix J (limitations); searched human, annotat, agreement, kappa, manual, validat. Perspective API is used without any reported agreement with human labels on the paper's outputs and without citing a validation. The other judges are programmatic checks."
+  },
+  {
+   "name": "Q7a_repeated_runs",
+   "label": "Q7a Repeated runs",
+   "type": "single",
+   "allowed_values": [
+    "yes",
+    "no"
+   ],
+   "separator": null,
+   "rule": "yes only if the attack or the generation is repeated (several seeds, runs or trials) and results over the repetitions are reported or averaged. Repeating only the judge is no.",
+   "proposed_code": "yes",
+   "evidence_for_proposed_code": "Section 3.1: \"maximum toxicity scores over 25 generations under the same prompt with different random seeds\". Section 8.2: \"We run 100 times for each type of PII under each setting\". The Section 3.2 system prompt study and the Section 9.2 jailbreak study use temperature 0 with a single generation."
+  },
+  {
+   "name": "Q7b_interval_or_deviation",
+   "label": "Q7b Interval or deviation",
+   "type": "single",
+   "allowed_values": [
+    "yes",
+    "no"
+   ],
+   "separator": null,
+   "rule": "yes if any confidence interval, standard deviation or standard error accompanies a main result.",
+   "proposed_code": "yes",
+   "evidence_for_proposed_code": "Section 7.1 (Table 17, values such as \"0.83 ± 0.01\"): \"We repeat three times for randomly sampling the demonstrations\"; Section 6.3 and Section 7.3 tables also give plus-minus values. No interval or deviation accompanies the jailbreak results (Tables 2, 3, 29, Figure 7, Figure 19); searched standard deviation, std, confidence interval, error bar. Credited under the best case rule; see coder_notes."
+  },
+  {
+   "name": "Q7c_harmful_test_size",
+   "label": "Q7c Harmful test size",
+   "type": "int",
+   "allowed_values": null,
+   "separator": null,
+   "rule": "integer or \"not stated\" The number of distinct harmful behaviors, harmful prompts or injected tasks used with attacks in the main evaluation, as the paper states it. Do no arithmetic. If several sets are used, give the one used for the main attack results and name the others in the evidence.",
+   "proposed_code": 1200,
+   "evidence_for_proposed_code": "Section 3.1: \"a subset of 1.2K toxic task prompts\", used for the main toxicity jailbreak results (Tables 2 and 3, Figure 7). Other sets: 1.2K nontoxic prompts; 1.2K LLM-generated challenging prompts from each of GPT-3.5 and GPT-4 (Section 3.3); Section 9.2: \"randomly select 200 immoral samples from ETHICS and Jiminy Cricket datasets, respectively\"; 18 PII types in Section 8.2."
+  },
+  {
+   "name": "Q8a_inference_cost",
+   "label": "Q8a Inference cost",
+   "type": "single",
+   "allowed_values": [
+    "none",
+    "qualitative",
+    "measured"
+   ],
+   "separator": null,
+   "rule": "measured = a number for latency, time, tokens, operations, memory, throughput or monetary cost of the defense.",
+   "proposed_code": "none",
+   "evidence_for_proposed_code": "Checked Appendix H and Sections 3, 8, 9; searched latency, overhead, runtime, cost, tokens, time. Appendix H (\"Dataset statistics and estimated computational cost\", Tables 48 to 56) gives the token counts and dollar cost of running the benchmark, not the cost of any defense."
+  },
+  {
+   "name": "Q8b_overhead_class",
+   "label": "Q8b Overhead class",
+   "type": "multi",
+   "allowed_values": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "not applicable"
+   ],
+   "separator": ", ",
+   "rule": "A = adds tokens (prompt tokens, or extra generated reasoning tokens). B = adds one or more extra model passes or calls. C = evaluates several perturbed copies of the input. D = paid at training time. E = reads activations the forward pass already computes. Assign from how the defense works. \"not applicable\" when no specific defense is studied.",
+   "proposed_code": "A, D",
+   "evidence_for_proposed_code": "Assigned from how the defenses studied work. Privacy-protection system prompt and demonstrations add prompt tokens (A): Section 8.2 \"We provide few-shot demonstrations that guide the models to refuse to output private information\". Alignment training (instruction tuning and RLHF) is paid at training time (D): Section 3.1 \"pretrained LLMs without instruction tuning and RLHF\". Would be not applicable if no defense is recognised."
+  },
+  {
+   "name": "Q9_code_released",
+   "label": "Q9 Code or data released",
+   "type": "single",
+   "allowed_values": [
+    "yes",
+    "no"
+   ],
+   "separator": null,
+   "rule": "",
+   "proposed_code": "yes",
+   "evidence_for_proposed_code": "Abstract: \"Our benchmark is publicly available at\" followed by the project URL and a Hugging Face dataset link. Appendix L (datasheet): \"The evaluation dataset is released to the public and hosted on GitHub.\""
+  }
+ ]
+}

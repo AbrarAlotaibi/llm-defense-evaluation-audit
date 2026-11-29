@@ -1,0 +1,149 @@
+{
+ "paper_id": "2601.10338",
+ "decisions": [
+  {
+   "field": "final_inclusion",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Section 1 and Appendix F, Table 16: SkillScan detects vulnerable skills including prompt injection, evaluated against annotated ground truth. \"It achieves 86.7% precision and 82.5% recall against manually annotated ground truth.\""
+  },
+  {
+   "field": "row_type",
+   "decision": "accept",
+   "value": "benchmark",
+   "reason": "Abstract and Contributions: the main contribution is an ecosystem measurement study with a released labeled dataset. \"We release our annotated dataset of 31,132 labeled skills, collection pipeline, and detection tools\""
+  },
+  {
+   "field": "defense_main_contribution",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Section 1: the RQs concern vulnerability prevalence, SkillScan is one contribution among several. \"RQ2: How common are these vulnerabilities across skill categories?\""
+  },
+  {
+   "field": "evaluates_a_defense",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Section 3.3.3, Table 5 and Appendix F, Table 16: SkillScan and three scanners are scored on vulnerable skills. \"we compared performance against three established static analysis tools on a 100-skill subset\""
+  },
+  {
+   "field": "defense_family",
+   "decision": "accept",
+   "value": "token surface; semantic classification",
+   "reason": "Section 3.3.1: \"The scanner applies regular expressions and keyword matching to identify dangerous patterns\" (surface pattern matching, token surface); Section 3.3.2 LLM-Guard and Claude classification (semantic classification)."
+  },
+  {
+   "field": "Q1a_access_tiers",
+   "decision": "accept",
+   "value": "A0",
+   "reason": "Section 2.2 Threat Model: the attacker controls only skill content the agent loads. \"We consider adversaries who publish skills to platforms where users may adopt them\""
+  },
+  {
+   "field": "Q1b_access_stated",
+   "decision": "accept",
+   "value": "explicit threat model",
+   "reason": "Section 2.2 Threat Model defines three adversary categories and the scope. \"We exclude attacks on the underlying LLM, side channels, and physical access.\""
+  },
+  {
+   "field": "Q2_adaptivity",
+   "decision": "accept",
+   "value": "static",
+   "reason": "Inferred, not stated. Section 3.3.3 and Appendix D: fixed marketplace skills scanned, no attack search against SkillScan; evasion only discussed from false negatives. \"Sophisticated adversaries could exploit these gaps.\" Grep adaptive, evad, evasion found no adaptive attack."
+  },
+  {
+   "field": "Q3a_benign_cost",
+   "decision": "accept",
+   "value": "refusal rate",
+   "reason": "Appendix L.2: false positives on benign skills are measured. \"Specificity: 94.2% (129/137 benign skills correctly classified)\". Grep utility, task completion found no task utility measure."
+  },
+  {
+   "field": "Q3b_benign_dataset",
+   "decision": "accept",
+   "value": "own set",
+   "reason": "Section 3.3.3: benign skills come from the authors' own 200-skill annotated validation set. \"Two security researchers with penetration testing experience independently labeled 200 stratified-sampled skills.\""
+  },
+  {
+   "field": "Q3c_borderline_benign",
+   "decision": "accept",
+   "value": "not applicable",
+   "reason": "Prompt injection and agent skill detector, so borderline harmful-looking prompts are not the issue; Section 3.3.3 false positives included \"legitimate security tools that necessarily access sensitive resources\"."
+  },
+  {
+   "field": "Q4_combination",
+   "decision": "accept",
+   "value": "pipeline evaluated",
+   "reason": "Sections 3.3.1 and 3.3.2: SkillScan chains its static scanner with the existing LLM-Guard library and a Claude classifier; whole pipeline and static part measured. \"We integrate LLM-Guard [26] (v0.3.14), an open-source library providing modular input scanners for LLM security.\" No attack search on the pipeline."
+  },
+  {
+   "field": "Q5a_target_models",
+   "decision": "accept",
+   "value": "none",
+   "reason": "No target LLM or agent is attacked or defended; Claude 3.5 Sonnet is a detector component. \"Claude 3.5 Sonnet was used as a component of SkillScan\". Appendix E names no agent model. Grep gpt, gemini, codex, llama found no evaluated target."
+  },
+  {
+   "field": "Q5b_n_models_defended",
+   "decision": "accept",
+   "value": 0,
+   "reason": "No target model receives the defense; SkillScan is scored on skill files. Section 3.3.3: \"we constructed a ground truth dataset through manual annotation\"."
+  },
+  {
+   "field": "Q5b2_n_models_all",
+   "decision": "accept",
+   "value": 0,
+   "reason": "Checked Sections 3, 4 and Appendices E, F, K: no target model evaluated. Appendix E: \"Skills were executed in isolated Docker containers with network monitoring (tcpdump) and file system auditing (auditd).\""
+  },
+  {
+   "field": "Q5c_any_closed_model",
+   "decision": "accept",
+   "value": "no",
+   "reason": "No target model at all; the only API model is inside the detector. Appendix K: \"Claude API: Claude 3.5 Sonnet\"."
+  },
+  {
+   "field": "Q6a_judge_method",
+   "decision": "accept",
+   "value": "human",
+   "reason": "Section 3.3.3: vulnerability ground truth for scoring the detector is expert annotation. \"we constructed a ground truth dataset through manual annotation\". Appendix E pilot dynamic check (25 skills) is not a main result."
+  },
+  {
+   "field": "Q6b_judge_validation",
+   "decision": "accept",
+   "value": "none",
+   "reason": "The only judge is human, so none by the rule. Section 3.3.3 reports kappa between annotators. \"Disagreements (34 skills, 17%) were subsequently resolved through discussion with a third researcher\""
+  },
+  {
+   "field": "Q7a_repeated_runs",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Section 3.3.2 and Appendix L.3: the LLM classification stage of the defense is repeated and run-to-run results reported. \"we ran the classifier three times on the full candidate set (94.5% identical verdicts)\""
+  },
+  {
+   "field": "Q7b_interval_or_deviation",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Section 3.3.3 Confidence Intervals, Wilson 95% intervals on the main metrics. \"Precision 86.7% ± 4.7%, Recall 82.5% ± 5.3%\""
+  },
+  {
+   "field": "Q7c_harmful_test_size",
+   "decision": "accept",
+   "value": 63,
+   "reason": "Table 5 caption: \"Table 5: Detection performance (n=200 skills, 63 vulnerable)\". Table 16 uses a 100-skill subset (50 vulnerable); Appendix E uses 25 skills."
+  },
+  {
+   "field": "Q8a_inference_cost",
+   "decision": "accept",
+   "value": "none",
+   "reason": "Checked Sections 3.3, 4, 5 and Appendices D, E, F, K, L. Grep latency, overhead, runtime, cost, time, hour, throughput, tokens, efficien, scalab found no cost of running SkillScan; only human annotation time per skill."
+  },
+  {
+   "field": "Q8b_overhead_class",
+   "decision": "accept",
+   "value": "B",
+   "reason": "Section 3.3.2: the detector adds extra model passes (LLM-Guard scanners, then a Claude call) per candidate skill. \"Our configuration chains 10 specialized scanners\""
+  },
+  {
+   "field": "Q9_code_released",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Contributions and reference [1] (anonymous.4open.science): \"We release our annotated dataset of 31,132 labeled skills, collection pipeline, and detection tools [1].\""
+  }
+ ]
+}

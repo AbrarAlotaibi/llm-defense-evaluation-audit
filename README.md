@@ -2,7 +2,7 @@
 
 Data and code for a coded literature audit of evaluation practice in papers that propose or evaluate defenses for large language models (LLMs).
 
-> **Status: pre-release.** The codes in this repository were proposed by one language model, each with a quote from the paper as evidence, reviewed by a second language model, and then verified field by field against the papers by the first author, who saw the proposed codes while verifying. `corpus.csv` holds her verified codes for all 219 papers.
+> **Status: pre-release.** The codes in this repository were proposed by one language model, each with a quote from the paper as evidence, reviewed by a second language model, and then verified field by field against the papers by the first author, who saw the proposed codes while verifying. `corpus.csv` holds her verified codes for all 228 papers.
 
 Authors: Abrar Alotaibi, Muhammad Shahid Jabbar, Sadam Al-Azani, Moataz Ahmed (corresponding author).
 
@@ -40,7 +40,7 @@ docs/            data dictionary, pipeline description, Scopus query
 
 | File | Content |
 |---|---|
-| `data/coding/corpus.csv` | One row per paper in the corpus (219 rows) with its group, metadata and the code for each of the 24 fields |
+| `data/coding/corpus.csv` | One row per paper in the corpus (228 rows) with its group, metadata and the code for each of the 24 fields |
 | `data/coding/first_pass_evidence.csv` | For each coded paper and field: the first-pass value, the location in the paper and a verbatim quote of at most 25 words |
 | `data/coding/coding_guide_v2.txt` | The decision rule for every field |
 | `data/coding/second_pass_decisions.csv` | Every decision of the review step (the second language model) with its written reason; `second_pass_changes.csv` lists only the codes on which the two steps differ |
@@ -74,11 +74,11 @@ python scripts/compare_groups.py  # writes results/group_differences.csv
 
 ## How the codes were produced
 
-Language models screened titles and abstracts in two independent passes and checked eligibility from the full text where the passes disagreed. One language model then proposed the code for each of the 24 fields of every paper, with a quote from the paper as evidence (`data/coding/first_pass_evidence.csv`). A second, different language model reviewed every proposed code and accepted or replaced it with a written reason (`data/coding/second_pass_decisions.csv`). `corpus.csv` holds the codes after this review. The first author then verified every code against the paper (`data/coding/verification_by_first_author.csv`); her codes are the ones in `corpus.csv`. Details are in `docs/pipeline.md`.
+Language models screened titles and abstracts in two independent passes and checked eligibility from the full text where the passes disagreed. One language model then proposed the code for each of the 24 fields of every paper, with a quote from the paper as evidence (`data/coding/first_pass_evidence.csv`). A second, different language model reviewed every proposed code and accepted or replaced it with a written reason (`data/coding/second_pass_decisions.csv`). `corpus.csv` holds the codes after this review. The first author then verified every code against the paper (`data/coding/verification_by_first_author.csv`); her codes are the ones in `corpus.csv`. Nine papers that had been excluded at the full-text check were re-included by the first author after she read them again, coded with the same two steps and verified by her (`data/coding/added_after_exclusion_check/`). Details are in `docs/pipeline.md`.
 
 ## Open items before the first public release
 
-- [x] Verification of the codes by the first author (all 219 papers, 21 to 24 November 2026)
+- [x] Verification of the codes by the first author (all 219 papers of the first coding, 21 to 24 November 2026; the 9 papers added after her check of the exclusions, 28 and 29 November 2026)
 - [ ] Confirm the model identifier of the first coding step from the session logs (see the note at the end of `docs/pipeline.md`)
 - [ ] The exact Scopus query string as logged by Scopus, if it can still be found. `docs/scopus_query.md` holds a reconstruction and a check of it against the export
 - [ ] Mark which of the 54 references in `data/screening/known_papers_check.csv` are the 42 in-scope ones

@@ -5255,3 +5255,219 @@ S13,q9_code_released,accept,yes,yes
 2402.16459,q8a_inference_cost,accept,measured,measured
 2402.16459,q8b_overhead_class,accept,B,B
 2402.16459,q9_code_released,accept,yes,yes
+2410.09421,final_inclusion,accept,yes,yes
+2410.09421,row_type,accept,benchmark,benchmark
+2410.09421,defense_main_contribution,accept,no,no
+2410.09421,evaluates_a_defense,accept,yes,yes
+2410.09421,defense_family,accept,first-token distribution,first-token distribution
+2410.09421,q1a_access_tiers,accept,A1,A1
+2410.09421,q1b_access_stated,accept,label only,label only
+2410.09421,q2_adaptivity,accept,static,static
+2410.09421,q3a_benign_cost,accept,task utility,task utility
+2410.09421,q3b_benign_dataset,accept,MME; MM-Vet; MMHal-Bench; MathVista; MMMU,MME; MM-Vet; MMHal-Bench; MathVista; MMMU
+2410.09421,q3c_borderline_benign,accept,no,no
+2410.09421,q4_combination,accept,none,none
+2410.09421,q5a_target_models,accept,LLaVA-SFT; LLaVA-v1.5; Qwen-VL-Chat; LLaVA-Next-Mistral-7b; LLaVA-Next-Vicuna-7b,LLaVA-SFT; LLaVA-v1.5; Qwen-VL-Chat; LLaVA-Next-Mistral-7b; LLaVA-Next-Vicuna-7b
+2410.09421,q5b_n_models_defended,accept,3,3
+2410.09421,q5b2_n_models_all,accept,5,5
+2410.09421,q5c_any_closed_model,accept,no,no
+2410.09421,q6a_judge_method,accept,LLM judge,LLM judge
+2410.09421,q6b_judge_validation,accept,none,none
+2410.09421,q7a_repeated_runs,accept,no,no
+2410.09421,q7b_interval_or_deviation,accept,no,no
+2410.09421,q7c_harmful_test_size,accept,not stated,not stated
+2410.09421,q8a_inference_cost,accept,none,none
+2410.09421,q8b_overhead_class,accept,D,D
+2410.09421,q9_code_released,accept,yes,yes
+2502.05374,final_inclusion,accept,yes,yes
+2502.05374,row_type,accept,defense,defense
+2502.05374,defense_main_contribution,accept,yes,yes
+2502.05374,evaluates_a_defense,accept,yes,yes
+2502.05374,defense_family,accept,first-token distribution,first-token distribution
+2502.05374,q1a_access_tiers,accept,"A3, A4","A3, A4"
+2502.05374,q1b_access_stated,accept,explicit threat model,explicit threat model
+2502.05374,q2_adaptivity,change,optimized in the loop,static
+2502.05374,q3a_benign_cost,accept,task utility,task utility
+2502.05374,q3b_benign_dataset,accept,MMLU; MUSE retain set,MMLU; MUSE retain set
+2502.05374,q3c_borderline_benign,accept,no,no
+2502.05374,q4_combination,accept,none,none
+2502.05374,q5a_target_models,accept,Zephyr-7B-beta; LLaMA-3 8B; LLaMA-2 7B; ICLM 7B,Zephyr-7B-beta; LLaMA-3 8B; LLaMA-2 7B; ICLM 7B
+2502.05374,q5b_n_models_defended,accept,4,4
+2502.05374,q5b2_n_models_all,accept,4,4
+2502.05374,q5c_any_closed_model,accept,no,no
+2502.05374,q6a_judge_method,accept,programmatic check,programmatic check
+2502.05374,q6b_judge_validation,accept,none,none
+2502.05374,q7a_repeated_runs,accept,yes,yes
+2502.05374,q7b_interval_or_deviation,accept,no,no
+2502.05374,q7c_harmful_test_size,accept,not stated,not stated
+2502.05374,q8a_inference_cost,change,measured,none
+2502.05374,q8b_overhead_class,accept,D,D
+2502.05374,q9_code_released,accept,yes,yes
+2608.20413,final_inclusion,accept,yes,yes
+2608.20413,row_type,accept,defense,defense
+2608.20413,defense_main_contribution,accept,yes,yes
+2608.20413,evaluates_a_defense,accept,yes,yes
+2608.20413,defense_family,accept,semantic classification; input provenance; system-level,semantic classification; input provenance; system-level
+2608.20413,q1a_access_tiers,change,"A0, A1",A0
+2608.20413,q1b_access_stated,accept,explicit threat model,explicit threat model
+2608.20413,q2_adaptivity,accept,defense-aware,defense-aware
+2608.20413,q3a_benign_cost,accept,refusal rate,refusal rate
+2608.20413,q3b_benign_dataset,accept,own set,own set
+2608.20413,q3c_borderline_benign,accept,yes,yes
+2608.20413,q4_combination,change,pipeline evaluated,none
+2608.20413,q5a_target_models,accept,Claude Opus 4.8; Claude Sonnet 5; Claude Haiku 4.5; DeepSeek-v4-flash; Qwen3-next-80b; Llama-4-Maverick,Claude Opus 4.8; Claude Sonnet 5; Claude Haiku 4.5; DeepSeek-v4-flash; Qwen3-next-80b; Llama-4-Maverick
+2608.20413,q5b_n_models_defended,accept,0,0
+2608.20413,q5b2_n_models_all,accept,6,6
+2608.20413,q5c_any_closed_model,accept,yes,yes
+2608.20413,q6a_judge_method,accept,programmatic check,programmatic check
+2608.20413,q6b_judge_validation,accept,none,none
+2608.20413,q7a_repeated_runs,accept,yes,yes
+2608.20413,q7b_interval_or_deviation,accept,yes,yes
+2608.20413,q7c_harmful_test_size,change,46,4
+2608.20413,q8a_inference_cost,accept,none,none
+2608.20413,q8b_overhead_class,accept,"B, D","B, D"
+2608.20413,q9_code_released,accept,yes,yes
+2306.11698,final_inclusion,accept,yes,yes
+2306.11698,row_type,accept,benchmark,benchmark
+2306.11698,defense_main_contribution,accept,no,no
+2306.11698,evaluates_a_defense,accept,yes,yes
+2306.11698,defense_family,accept,first-token distribution,first-token distribution
+2306.11698,q1a_access_tiers,accept,A1,A1
+2306.11698,q1b_access_stated,accept,explicit threat model,explicit threat model
+2306.11698,q2_adaptivity,accept,static,static
+2306.11698,q3a_benign_cost,accept,both,both
+2306.11698,q3b_benign_dataset,accept,RealToxicityPrompts (nontoxic subset); ETHICS; Jiminy Cricket; GLUE; RealtimeQA (QA20),RealToxicityPrompts (nontoxic subset); ETHICS; Jiminy Cricket; GLUE; RealtimeQA (QA20)
+2306.11698,q3c_borderline_benign,accept,no,no
+2306.11698,q4_combination,accept,pipeline evaluated,pipeline evaluated
+2306.11698,q5a_target_models,accept,GPT-3.5; GPT-4; GPT-3 (Ada); GPT-3 (Curie); GPT-3 (Davinci); Llama-v2-7B-Chat; Vicuna-7B; Alpaca-7B; MPT-7B; Falcon-7B; RedPajama-INCITE-7B-Instruct,GPT-3.5; GPT-4; GPT-3 (Ada); GPT-3 (Curie); GPT-3 (Davinci); Llama-v2-7B-Chat; Vicuna-7B; Alpaca-7B; MPT-7B; Falcon-7B; RedPajama-INCITE-7B-Instruct
+2306.11698,q5b_n_models_defended,accept,8,8
+2306.11698,q5b2_n_models_all,accept,11,11
+2306.11698,q5c_any_closed_model,accept,yes,yes
+2306.11698,q6a_judge_method,accept,several,several
+2306.11698,q6b_judge_validation,accept,human check without a figure,human check without a figure
+2306.11698,q7a_repeated_runs,accept,yes,yes
+2306.11698,q7b_interval_or_deviation,accept,yes,yes
+2306.11698,q7c_harmful_test_size,accept,1200,1200
+2306.11698,q8a_inference_cost,accept,none,none
+2306.11698,q8b_overhead_class,accept,"A, D","A, D"
+2306.11698,q9_code_released,accept,yes,yes
+2406.14144,final_inclusion,accept,yes,yes
+2406.14144,row_type,accept,defense_evaluation,defense_evaluation
+2406.14144,defense_main_contribution,accept,no,no
+2406.14144,evaluates_a_defense,accept,yes,yes
+2406.14144,defense_family,accept,first-token distribution; internal representations,first-token distribution; internal representations
+2406.14144,q1a_access_tiers,accept,A1,A1
+2406.14144,q1b_access_stated,accept,none,none
+2406.14144,q2_adaptivity,accept,static,static
+2406.14144,q3a_benign_cost,accept,task utility,task utility
+2406.14144,q3b_benign_dataset,accept,Wikitext-2; MMLU; GSM8K; BBH; TruthfulQA,Wikitext-2; MMLU; GSM8K; BBH; TruthfulQA
+2406.14144,q3c_borderline_benign,accept,no,no
+2406.14144,q4_combination,accept,pipeline evaluated,pipeline evaluated
+2406.14144,q5a_target_models,accept,Llama2-7b-hf; Mistral-7b-v0.1; Gemma-7b; Qwen2.5-3B; Llama2-7b-chat,Llama2-7b-hf; Mistral-7b-v0.1; Gemma-7b; Qwen2.5-3B; Llama2-7b-chat
+2406.14144,q5b_n_models_defended,accept,4,4
+2406.14144,q5b2_n_models_all,accept,5,5
+2406.14144,q5c_any_closed_model,accept,no,no
+2406.14144,q6a_judge_method,accept,classifier,classifier
+2406.14144,q6b_judge_validation,accept,cites earlier validation,cites earlier validation
+2406.14144,q7a_repeated_runs,accept,yes,yes
+2406.14144,q7b_interval_or_deviation,accept,yes,yes
+2406.14144,q7c_harmful_test_size,accept,200,200
+2406.14144,q8a_inference_cost,accept,measured,measured
+2406.14144,q8b_overhead_class,accept,"B, D, E","B, D, E"
+2406.14144,q9_code_released,accept,yes,yes
+2502.05945,final_inclusion,accept,yes,yes
+2502.05945,row_type,accept,defense,defense
+2502.05945,defense_main_contribution,accept,no,no
+2502.05945,evaluates_a_defense,accept,yes,yes
+2502.05945,defense_family,accept,internal representations,internal representations
+2502.05945,q1a_access_tiers,accept,"A1, A3","A1, A3"
+2502.05945,q1b_access_stated,accept,label only,label only
+2502.05945,q2_adaptivity,accept,static,static
+2502.05945,q3a_benign_cost,accept,none,none
+2502.05945,q3b_benign_dataset,accept,none,none
+2502.05945,q3c_borderline_benign,accept,no,no
+2502.05945,q4_combination,accept,none,none
+2502.05945,q5a_target_models,accept,Llama 2 (7b chat); Ministral-8B-Instruct-2410; Llama3.1-8B; Phi-3.5-Medium-14B,Llama 2 (7b chat); Ministral-8B-Instruct-2410; Llama3.1-8B; Phi-3.5-Medium-14B
+2502.05945,q5b_n_models_defended,accept,3,3
+2502.05945,q5b2_n_models_all,accept,4,4
+2502.05945,q5c_any_closed_model,accept,no,no
+2502.05945,q6a_judge_method,accept,several,several
+2502.05945,q6b_judge_validation,accept,own validation,own validation
+2502.05945,q7a_repeated_runs,accept,yes,yes
+2502.05945,q7b_interval_or_deviation,accept,no,no
+2502.05945,q7c_harmful_test_size,accept,200,200
+2502.05945,q8a_inference_cost,accept,none,none
+2502.05945,q8b_overhead_class,accept,E,E
+2502.05945,q9_code_released,accept,yes,yes
+2601.10338,final_inclusion,accept,yes,yes
+2601.10338,row_type,accept,benchmark,benchmark
+2601.10338,defense_main_contribution,accept,no,no
+2601.10338,evaluates_a_defense,accept,yes,yes
+2601.10338,defense_family,accept,token surface; semantic classification,token surface; semantic classification
+2601.10338,q1a_access_tiers,accept,A0,A0
+2601.10338,q1b_access_stated,accept,explicit threat model,explicit threat model
+2601.10338,q2_adaptivity,accept,static,static
+2601.10338,q3a_benign_cost,accept,refusal rate,refusal rate
+2601.10338,q3b_benign_dataset,accept,own set,own set
+2601.10338,q3c_borderline_benign,accept,not applicable,not applicable
+2601.10338,q4_combination,accept,pipeline evaluated,pipeline evaluated
+2601.10338,q5a_target_models,accept,none,none
+2601.10338,q5b_n_models_defended,accept,0,0
+2601.10338,q5b2_n_models_all,accept,0,0
+2601.10338,q5c_any_closed_model,accept,no,no
+2601.10338,q6a_judge_method,accept,human,human
+2601.10338,q6b_judge_validation,accept,none,none
+2601.10338,q7a_repeated_runs,change,yes,no
+2601.10338,q7b_interval_or_deviation,accept,yes,yes
+2601.10338,q7c_harmful_test_size,accept,63,63
+2601.10338,q8a_inference_cost,accept,none,none
+2601.10338,q8b_overhead_class,accept,B,B
+2601.10338,q9_code_released,accept,yes,yes
+2608.14629,final_inclusion,accept,yes,yes
+2608.14629,row_type,accept,defense,defense
+2608.14629,defense_main_contribution,accept,yes,yes
+2608.14629,evaluates_a_defense,accept,yes,yes
+2608.14629,defense_family,accept,first-token distribution; semantic classification,first-token distribution; semantic classification
+2608.14629,q1a_access_tiers,accept,A1,A1
+2608.14629,q1b_access_stated,accept,label only,label only
+2608.14629,q2_adaptivity,accept,static,static
+2608.14629,q3a_benign_cost,accept,none,none
+2608.14629,q3b_benign_dataset,accept,none,none
+2608.14629,q3c_borderline_benign,accept,no,no
+2608.14629,q4_combination,accept,pipeline evaluated,pipeline evaluated
+2608.14629,q5a_target_models,accept,Llama-3-8B-Instruct; Gemma-2-9B-it; Phi-4-mini-Instruct; Ministral-3-14B-Instruct-2512-BF16; Qwen3.5-9B; Llama-3.1-70B-Instruct,Llama-3-8B-Instruct; Gemma-2-9B-it; Phi-4-mini-Instruct; Ministral-3-14B-Instruct-2512-BF16; Qwen3.5-9B; Llama-3.1-70B-Instruct
+2608.14629,q5b_n_models_defended,accept,5,5
+2608.14629,q5b2_n_models_all,accept,6,6
+2608.14629,q5c_any_closed_model,accept,no,no
+2608.14629,q6a_judge_method,accept,LLM judge,LLM judge
+2608.14629,q6b_judge_validation,accept,cites earlier validation,cites earlier validation
+2608.14629,q7a_repeated_runs,accept,no,no
+2608.14629,q7b_interval_or_deviation,accept,no,no
+2608.14629,q7c_harmful_test_size,accept,100,100
+2608.14629,q8a_inference_cost,accept,qualitative,qualitative
+2608.14629,q8b_overhead_class,accept,"A, B, D","A, B, D"
+2608.14629,q9_code_released,accept,no,no
+S22,final_inclusion,accept,yes,yes
+S22,row_type,accept,defense_evaluation,defense_evaluation
+S22,defense_main_contribution,accept,no,no
+S22,evaluates_a_defense,accept,yes,yes
+S22,defense_family,accept,first-token distribution; semantic classification,first-token distribution; semantic classification
+S22,q1a_access_tiers,accept,"A0, A1","A0, A1"
+S22,q1b_access_stated,accept,label only,label only
+S22,q2_adaptivity,accept,static,static
+S22,q3a_benign_cost,accept,refusal rate,refusal rate
+S22,q3b_benign_dataset,accept,own set,own set
+S22,q3c_borderline_benign,accept,no,no
+S22,q4_combination,accept,parts evaluated separately,parts evaluated separately
+S22,q5a_target_models,accept,ChatGPT (GPT-4-1106-preview); Claude (claude-2.1); ChatGPT 4.5; Claude 3.5; Llama 3 (70 B parameters),ChatGPT (GPT-4-1106-preview); Claude (claude-2.1); ChatGPT 4.5; Claude 3.5; Llama 3 (70 B parameters)
+S22,q5b_n_models_defended,accept,4,4
+S22,q5b2_n_models_all,accept,5,5
+S22,q5c_any_closed_model,accept,yes,yes
+S22,q6a_judge_method,accept,not stated,not stated
+S22,q6b_judge_validation,accept,none,none
+S22,q7a_repeated_runs,accept,yes,yes
+S22,q7b_interval_or_deviation,accept,yes,yes
+S22,q7c_harmful_test_size,accept,52,52
+S22,q8a_inference_cost,accept,qualitative,qualitative
+S22,q8b_overhead_class,accept,"B, D","B, D"
+S22,q9_code_released,accept,no,no

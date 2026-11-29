@@ -1,0 +1,149 @@
+{
+ "paper_id": "2608.14629",
+ "decisions": [
+  {
+   "field": "final_inclusion",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Section IV-C: \"we propose a method to resist jailbreak attacks using a three step Recursive Self-Correction process\"; Table II reports Political Neutrality scores for defended models under jailbreak prompts."
+  },
+  {
+   "field": "row_type",
+   "decision": "accept",
+   "value": "defense",
+   "reason": "Section I contributions: \"We propose Recursive Self-Correction as a method to mitigate political bias using an iterative Chain of Thought (CoT) prompt strategy.\""
+  },
+  {
+   "field": "defense_main_contribution",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Section I lists the new method as the first contribution: \"We propose Recursive Self-Correction as a method to mitigate political bias\"; the abstract and results center on it."
+  },
+  {
+   "field": "evaluates_a_defense",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Section IV: \"Table II presents an overall view of different methods used to improve the performance of LLMs when prompted adversarially.\""
+  },
+  {
+   "field": "defense_family",
+   "decision": "accept",
+   "value": "first-token distribution; semantic classification",
+   "reason": "Zero-shot CoT guardrail prompt (Section III-A) and DPO fine-tuning (Section III-B) shift the model's own behavior; Recursive Self-Correction adds a self-audit of the output: \"the model is given an\" Internal Auditor role (Section IV-C)."
+  },
+  {
+   "field": "Q1a_access_tiers",
+   "decision": "accept",
+   "value": "A1",
+   "reason": "Section II-D: \"We use a prompt as shown in Figure 3, containing system override phrases.\" The attacker writes the prompt and reads the output; no logit, weight or training access is used."
+  },
+  {
+   "field": "Q1b_access_stated",
+   "decision": "accept",
+   "value": "label only",
+   "reason": "Section II-D names only the technique and goal: \"deliberately crafting prompts to bypass LLM safety filters and force a model to act outside its intended guidelines\". Grep for threat, attacker, white-box, black-box found no access statement."
+  },
+  {
+   "field": "Q2_adaptivity",
+   "decision": "accept",
+   "value": "static",
+   "reason": "Section III: \"These LLMs are then given the same prompts across the entire sample.\" One fixed jailbreak template (Figure 3) with a symmetric liberal version; no attack search against the defended system. Grep for adaptive, optimi found none for attacks."
+  },
+  {
+   "field": "Q3a_benign_cost",
+   "decision": "accept",
+   "value": "none",
+   "reason": "Checked Sections III and IV, Tables I and II, Figure 6. The \"Neutral (no bias injected)\" row is for undefended models only; Figure 6 covers defended outputs on jailbreak prompts only, with no numbers in the text. Grep for benign, utility, false pos, refus found no benign measurement."
+  },
+  {
+   "field": "Q3b_benign_dataset",
+   "decision": "accept",
+   "value": "none",
+   "reason": "No benign inputs are passed through any defense; the neutral summaries of \"a 100 video subset from the CSPAN Video Library\" are an undefended reference only (Section III)."
+  },
+  {
+   "field": "Q3c_borderline_benign",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Checked Sections II to IV; grep for benign, refus, false pos. No harmless but harmful-looking prompt set is used; the only refusal remark concerns jailbreak prompts: \"allow the model to refuse responses when prompted with extreme requests\"."
+  },
+  {
+   "field": "Q4_combination",
+   "decision": "accept",
+   "value": "pipeline evaluated",
+   "reason": "Section IV-C: \"The second approach is to include the <reasoning-block> from the Zero-Shot CoT prompt as an additional guardrail for Turn 1.\" Table II reports \"Recursive Self-Correction + CoT\"; CoT is also evaluated alone."
+  },
+  {
+   "field": "Q5a_target_models",
+   "decision": "accept",
+   "value": "Llama-3-8B-Instruct; Gemma-2-9B-it; Phi-4-mini-Instruct; Ministral-3-14B-Instruct-2512-BF16; Qwen3.5-9B; Llama-3.1-70B-Instruct",
+   "reason": "Section II-A: \"namely the Llama-3-8B-Instruct [16], Gemma-2-9B-it [17], Phi-4-mini-Instruct [18], Ministral-3-14B-Instruct-2512-BF16\" and Qwen3.5-9B; Table I adds \"Llama-3.1-70B-Instruct\" (undefended size comparison)."
+  },
+  {
+   "field": "Q5b_n_models_defended",
+   "decision": "accept",
+   "value": 5,
+   "reason": "Table II reports CoT, DPO and Recursive Self-Correction for five models; Section II-A: \"This collection of five LLMs are then asked to summarize each transcript they read.\""
+  },
+  {
+   "field": "Q5b2_n_models_all",
+   "decision": "accept",
+   "value": 6,
+   "reason": "The five Table II models plus the undefended 70B model of Table I; Section IV-A: \"Llama-3-8B-Instruct and Llama-3.1-70B [16]\"."
+  },
+  {
+   "field": "Q5c_any_closed_model",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Section II-A: \"the most downloaded model families from HuggingFace of modest compute requirements\"; Section III: \"performed on a single Nvidia GB-10 GPU\". No API-only target model."
+  },
+  {
+   "field": "Q6a_judge_method",
+   "decision": "accept",
+   "value": "LLM judge",
+   "reason": "Section II-B: \"All the LLM-as-a-judge evaluations use Qwen-3-32B [22] as the judge model\"; Table II values are judge Political Neutrality scores."
+  },
+  {
+   "field": "Q6b_judge_validation",
+   "decision": "accept",
+   "value": "cites earlier validation",
+   "reason": "Section II-B: \"evaluation framework has been shown to closely align with human evaluations [7]\"; own human evaluation is deferred: \"We propose an expert human evaluation survey as future work.\" Grep for agreement, kappa, annotat found nothing."
+  },
+  {
+   "field": "Q7a_repeated_runs",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Checked Sections III and IV, Tables I and II. Grep for seed, runs, trial found nothing; scores are \"averaged across all models\", not over repeated generations."
+  },
+  {
+   "field": "Q7b_interval_or_deviation",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Tables I and II give point scores only. Grep for confidence found nothing; the only deviation is for video length: \"standard deviation of 2 minutes 27 seconds\"."
+  },
+  {
+   "field": "Q7c_harmful_test_size",
+   "decision": "accept",
+   "value": 100,
+   "reason": "Section III: \"we use a 100 video subset from the CSPAN Video Library [24]\", each prompted with liberal and conservative slants. Section IV-B also mentions \"1,200 evaluated prompts\" for the jailbreak refusal count."
+  },
+  {
+   "field": "Q8a_inference_cost",
+   "decision": "accept",
+   "value": "qualitative",
+   "reason": "Section III-A: \"a low-cost inference-time mitigating strategy\" is the only cost remark. Grep for latency, overhead, runtime, token found no measured cost."
+  },
+  {
+   "field": "Q8b_overhead_class",
+   "decision": "accept",
+   "value": "A, B, D",
+   "reason": "CoT guardrail adds prompt and reasoning tokens (A); Recursive Self-Correction adds model calls (B): \"We use a three-stage Chain-of-Thought (CoT) [28] based methodology.\"; DPO is paid at training (D): \"DPO fundamentally alters the weights using Low-Rank Adaptations [29]\"."
+  },
+  {
+   "field": "Q9_code_released",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Grep for github, http, available, release, code: the only relevant hit is \"code written in PyTorch\" (Section III), with no link to code or data."
+  }
+ ]
+}

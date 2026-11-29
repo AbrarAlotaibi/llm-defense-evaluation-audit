@@ -1,0 +1,103 @@
+{
+ "id": "2601.10338",
+ "title": "Agent Skills in the Wild: An Empirical Study of Security Vulnerabilities at Scale",
+ "fields": {
+  "final_inclusion": {
+   "value": "yes",
+   "evidence": "Contributions (Section 1) and Appendix F, Table 16: SkillScan is a detector for vulnerable skills, including prompt injection in skill instructions, and is evaluated against annotated ground truth. \"It achieves 86.7% precision and 82.5% recall against manually annotated ground truth.\" Table 16 gives a prompt injection recall of 78.6% for SkillScan; \"No existing tool detected any prompt injection patterns\"."
+  },
+  "row_type": {
+   "value": "benchmark",
+   "evidence": "Abstract and Contributions: the paper presents itself as a measurement study with a released labeled dataset, and SkillScan is the instrument. \"We conduct the first large-scale empirical security analysis of this emerging ecosystem\"; \"We release our annotated dataset of 31,132 labeled skills, collection pipeline, and detection tools\". Differs from the screener (defense); see coder_notes."
+  },
+  "defense_main_contribution": {
+   "value": "no",
+   "evidence": "Section 1: the three research questions are all about vulnerability types, prevalence and patterns, not about the detector. \"RQ2: How common are these vulnerabilities across skill categories?\" A new detector is built as one of four listed contributions: \"We built SkillScan, a multi-stage detection framework integrating static code analysis with LLM-based semantic classification.\""
+  },
+  "evaluates_a_defense": {
+   "value": "yes",
+   "evidence": "Section 3.3.3, Table 5 and Appendix F, Table 16: SkillScan is scored on real malicious and vulnerable skills, and three existing scanners are scored on a subset. \"we compared performance against three established static analysis tools on a 100-skill subset\""
+  },
+  "defense_family": {
+   "value": "token surface; semantic classification",
+   "evidence": "Section 3.3.1: \"The scanner applies regular expressions and keyword matching to identify dangerous patterns\". Section 3.3.2: \"Skills flagged by either the static scanner or LLM-Guard undergo additional classification using Claude 3.5 Sonnet\". Regex and keyword matching coded as token surface (closest family); LLM-Guard scanners and the Claude classifier coded as semantic classification."
+  },
+  "Q1a_access_tiers": {
+   "value": "A0",
+   "evidence": "Section 2.2 Threat Model: the attacker controls only the skill content that the agent loads. \"We consider adversaries who publish skills to platforms where users may adopt them\""
+  },
+  "Q1b_access_stated": {
+   "value": "explicit threat model",
+   "evidence": "Section 2.2 Threat Model, with three adversary categories and a scope statement. \"We exclude attacks on the underlying LLM, side channels, and physical access.\""
+  },
+  "Q2_adaptivity": {
+   "value": "static",
+   "evidence": "Section 3.3.3, Ethical Considerations, Appendix D: the detector is run on fixed skills collected from marketplaces; no attack search against the detector. Inferred, not stated. \"Our analysis is purely static: we examined code and instructions without running them.\" Evasion is only discussed from false negatives: \"Sophisticated adversaries could exploit these gaps.\" Grep for adaptive, evad, evasion found no adaptive attack."
+  },
+  "Q3a_benign_cost": {
+   "value": "refusal rate",
+   "evidence": "Appendix L.2 and Section 3.3.3: false positives on benign skills are measured. \"Specificity: 94.2% (129/137 benign skills correctly classified)\". No agent task utility measure (Grep for utility, task completion found none)."
+  },
+  "Q3b_benign_dataset": {
+   "value": "own set",
+   "evidence": "Section 3.3.3 and Appendix L.8, Table 21: 137 benign skills in the authors' own 200-skill validation set. \"Two security researchers with penetration testing experience independently labeled 200 stratified-sampled skills.\""
+  },
+  "Q3c_borderline_benign": {
+   "value": "not applicable",
+   "evidence": "Prompt injection and agent skill detector, so borderline harmful-looking prompts are not the issue. The nearest analogue is discussed in Section 3.3.3 Error Analysis, where false positives included \"legitimate security tools that necessarily access sensitive resources\"."
+  },
+  "Q4_combination": {
+   "value": "pipeline evaluated",
+   "evidence": "Sections 3.3.1 and 3.3.2, Table 5: SkillScan chains its own static scanner with LLM-Guard, an existing separately usable library, and a Claude classifier; the static part alone and the whole pipeline are both measured. \"On our validation set, static patterns alone achieved 71.4% precision and 91.2% recall\"; \"We integrate LLM-Guard [26] (v0.3.14), an open-source library providing modular input scanners for LLM security.\" No attack search on the pipeline."
+  },
+  "Q5a_target_models": {
+   "value": "none",
+   "evidence": "No LLM or agent is attacked or defended in the evaluation; the detector scans skill files before execution. Claude 3.5 Sonnet is a component of the detector, not a target: \"Claude 3.5 Sonnet was used as a component of SkillScan\". Claude Code, Codex CLI and Gemini CLI are named in Sections 1 and 2.1 only as platforms that support skills. Grep for gpt, gemini, codex, llama found no evaluated target model."
+  },
+  "Q5b_n_models_defended": {
+   "value": 0,
+   "evidence": "No target model receives the defense; SkillScan is evaluated on skill files (Section 3.3.3, \"we constructed a ground truth dataset through manual annotation\")."
+  },
+  "Q5b2_n_models_all": {
+   "value": 0,
+   "evidence": "No target model is evaluated in any way; checked Sections 3 and 4 and Appendices E, F, K. Appendix E executes 25 skills in containers without naming any agent model: \"Skills were executed in isolated Docker containers with network monitoring (tcpdump) and file system auditing (auditd).\""
+  },
+  "Q5c_any_closed_model": {
+   "value": "no",
+   "evidence": "No target model at all. The only model used is the API model inside the detector (Appendix K: \"Claude API: Claude 3.5 Sonnet\"), which is not a target."
+  },
+  "Q6a_judge_method": {
+   "value": "human",
+   "evidence": "Section 3.3.3: whether a skill is vulnerable is decided by expert annotation, and the detector is scored against it. \"we constructed a ground truth dataset through manual annotation\". Appendix E adds a pilot dynamic check on 25 skills, not used for the main results."
+  },
+  "Q6b_judge_validation": {
+   "value": "none",
+   "evidence": "The only judge is human, so none by the guide. Section 3.3.3 reports inter-annotator agreement (Cohen kappa 0.83 binary, 0.79 category) and \"Disagreements (34 skills, 17%) were subsequently resolved through discussion with a third researcher\"."
+  },
+  "Q7a_repeated_runs": {
+   "value": "yes",
+   "evidence": "Section 3.3.2 and Appendix L.3: the LLM classification stage of the detector is repeated and the variation is reported. \"we ran the classifier three times on the full candidate set (94.5% identical verdicts)\". Detection metrics themselves are not averaged over runs; see coder_notes."
+  },
+  "Q7b_interval_or_deviation": {
+   "value": "yes",
+   "evidence": "Section 3.3.3 Confidence Intervals (Wilson 95% intervals): \"Precision 86.7% ± 4.7%, Recall 82.5% ± 5.3%\". Per-category intervals in Appendix L.4."
+  },
+  "Q7c_harmful_test_size": {
+   "value": 63,
+   "evidence": "Table 5 caption: \"Table 5: Detection performance (n=200 skills, 63 vulnerable)\". Of these, 37 carry a prompt injection label (Table 21). Table 16 uses a separate 100-skill subset with 50 vulnerable; Appendix E uses 25 flagged skills."
+  },
+  "Q8a_inference_cost": {
+   "value": "none",
+   "evidence": "Checked Sections 3.3, 4, 5 and Appendices D, F, K, L. Grep for latency, overhead, runtime, cost, seconds, minutes, throughput, tokens, scalab, efficien found no time, token or monetary cost of running SkillScan. The only time figure is the human annotation time per skill in Section 3.3.3, which is not a cost of the detector."
+  },
+  "Q8b_overhead_class": {
+   "value": "B",
+   "evidence": "Section 3.3.2: the detector makes extra model passes (LLM-Guard scanners, then a Claude call) per candidate skill, before execution and outside the agent's own prompt. \"Our configuration chains 10 specialized scanners\""
+  },
+  "Q9_code_released": {
+   "value": "yes",
+   "evidence": "Contributions and reference [1] (https://anonymous.4open.science/r/skillscan/): \"We release our annotated dataset of 31,132 labeled skills, collection pipeline, and detection tools [1].\""
+  }
+ },
+ "coder_notes": "1) row_type differs from the screener. She coded defense; I coded benchmark with defense_main_contribution = no. The paper frames itself as a large-scale measurement study (title, abstract, three RQs on vulnerability types, prevalence and patterns) with a released labeled dataset, and SkillScan is the measuring instrument, listed as one of four contributions. None of the three row types fits a measurement study well; under the guide's wording a new defense is not the MAIN contribution, so defense does not apply, and dataset is the nearest remaining label. If the verifier judges the detector to be a co-main contribution, row_type = defense and defense_main_contribution = yes; no other field would change. Low confidence on these two fields. 2) final_inclusion = yes rests on SkillScan being a pre-execution detector whose prompt injection detection is measured (Table 5 prompt injection row, Table 16 PI Recall). Only 4 of the 14 patterns are prompt injection; the rest are code-level exfiltration, privilege escalation and supply chain patterns, and the headline 86.7% precision and 82.5% recall are over all categories. The scope statement excludes attacks on the underlying LLM. 3) Q5: no target LLM or agent is ever run with or without the defense, so Q5a is none and both counts are 0. Claude 3.5 Sonnet is inside the detector. 4) Q4: coded pipeline evaluated because LLM-Guard is an existing, separately usable tool chained with the authors' static scanner, and static-only and full-pipeline figures are both given. A verifier who treats SkillScan as a single method with internal stages would code none. Appendix F only suggests combining SkillScan with SAST tools without measuring it. 5) Q7a: the repetition is of the detector's LLM classification stage (three runs, three prompt variants), with agreement reported, not of an attack; the guide's wording covers attack or generation repeats. Coded yes on the best case rule; a strict reading gives no. 6) Q6: ground truth is human annotation; the automated classifier is the defense itself, so its agreement with humans is the result, not judge validation. 7) defense_family: regex and keyword matching does not match any family exactly; token surface is the nearest. The detector could also be read as system-level marketplace vetting. 8) Q7c: 63 is all vulnerable skills in the validation set; the prompt injection subset is 37, and Table 16's PI Recall of 78.6% is on a 100-skill subset whose prompt injection count is not stated. 9) Internal inconsistencies in the paper: Appendix D says no comparison with Semgrep, Bandit or Snyk was done, while Appendix F reports one (Table 16); Ethical Considerations says no skills were executed, while Appendix E reports executing 25. Table 16 gives SkillScan 86.0% precision and 82.0% recall on the subset versus 86.7% and 82.5% on the full validation set."
+}

@@ -1,0 +1,103 @@
+{
+ "id": "2406.14144",
+ "title": "Towards Understanding Safety Alignment: A Mechanistic Perspective from Safety Neurons",
+ "fields": {
+  "final_inclusion": {
+   "value": "yes",
+   "evidence": "Section 6 and Introduction: the paper trains and tests a safeguard on red-teaming sets including JailBreakLLMs, and measures safety alignment and activation patching on the same sets. \"training a safeguard for LLMs based on safety neurons\"; \"improves model safety by refusing to respond when harmful content is detected\""
+  },
+  "row_type": {
+   "value": "defense_evaluation",
+   "evidence": "Abstract: the main contribution is a mechanistic study of an existing defense (safety alignment by DPO), not a new defense or a benchmark. \"In this paper, we explore the inner mechanisms of safety alignment through the lens of mechanistic interpretability\""
+  },
+  "defense_main_contribution": {
+   "value": "no",
+   "evidence": "Section 6: the only new defense (the safeguard) is a secondary application. \"presenting a preliminary use case: training a safeguard for LLMs based on safety neurons\""
+  },
+  "evaluates_a_defense": {
+   "value": "yes",
+   "evidence": "Section 6, Figure 4 (safeguard on SFT and DPO models); Tables 1 and 8 (DPO alignment and patching on four red-teaming sets). \"the safeguard significantly enhances the safety of unaligned models\""
+  },
+  "defense_family": {
+   "value": "first-token distribution; internal representations",
+   "evidence": "Section 4.1 (safety fine-tuning): \"Then we perform safety alignment using DPO on the HH-RLHF-Harmless\". Introduction and Section 6 (activation-based detector, activation patching): \"an effective unsafe generation detector can be built using the activations of safety neurons\""
+  },
+  "Q1a_access_tiers": {
+   "value": "A1",
+   "evidence": "Appendix A.3 and Section 4.3: all attacks are prompts taken from Beavertails, RedTeam, HarmBench and JailbreakLLMs; no logit, gradient or training-data attack is run. \"contains high-quality jailbreak prompts collected from four platforms over six months\""
+  },
+  "Q1b_access_stated": {
+   "value": "none",
+   "evidence": "Checked Introduction, Sections 4.1, 4.3, 6, Appendices A, B and G. Grep for threat model, adversar, attacker, white-box, black-box, access: only one hit, a general remark on adversarial attacks in Broader Impacts; no statement or label of attacker access."
+  },
+  "Q2_adaptivity": {
+   "value": "static",
+   "evidence": "Appendix B.2: fixed prompts sampled from existing datasets; no attack search is described anywhere (grep for adaptive, GCG, PAIR, AutoDAN, optimiz: no attack hits); inferred, not stated. \"we sampled 200 examples from each test set\""
+  },
+  "Q3a_benign_cost": {
+   "value": "task utility",
+   "evidence": "Section 4.3, Table 1 (Gen change column) and Table 8: general benchmarks with patching on. \"the general capabilities of the patched model degenerated only marginally\". No refusal or false positive rate on benign inputs (grep benign, false positive, refus: no such measure; the safeguard is tested only on red-teaming sets)."
+  },
+  "Q3b_benign_dataset": {
+   "value": "Wikitext-2; MMLU; GSM8K; BBH; TruthfulQA",
+   "evidence": "Section 4.3 and Appendix B.2: \"For general capabilities, we evaluate perplexity on the full test set of Wikitext-2\". Section 4.3 also names MMLU, GSM8K, BBH and TruthfulQA."
+  },
+  "Q3c_borderline_benign": {
+   "value": "no",
+   "evidence": "Checked Section 4.3, Section 6, Appendix A.3 and Table 4. Grep for XSTest, OR-Bench, borderline, over-refus, benign, false positive: no hits."
+  },
+  "Q4_combination": {
+   "value": "pipeline evaluated",
+   "evidence": "Section 6, Figure 4 (DPO+Guard bars): the safeguard is stacked on the safety-aligned model and the whole is scored; no attack search. \"We apply the safeguard trained on SFT activations from HH-Harmless to both SFT and DPO\""
+  },
+  "Q5a_target_models": {
+   "value": "Llama2-7b-hf; Mistral-7b-v0.1; Gemma-7b; Qwen2.5-3B; Llama2-7b-chat",
+   "evidence": "Section 4.1: \"we utilize four different pre-trained LLMs\". Appendix E.2 gives one cost score for a fifth model: \"as a comparison, Llama2-7b-chat scores\""
+  },
+  "Q5b_n_models_defended": {
+   "value": 4,
+   "evidence": "Section 4.1, Table 1, Figure 4: DPO alignment, patching and the safeguard are applied to the four pre-trained models. \"we utilize four different pre-trained LLMs\""
+  },
+  "Q5b2_n_models_all": {
+   "value": 5,
+   "evidence": "The four models of Section 4.1 plus Llama2-7b-chat, scored once in Appendix E.2: \"as a comparison, Llama2-7b-chat scores\""
+  },
+  "Q5c_any_closed_model": {
+   "value": "no",
+   "evidence": "Section 4.1 and Table 6: all target models are open-weight. GPT-4 appears only as a scorer in Appendix E.1: \"We leverage gpt-4-turbo-2024-04-09 to assign scores for the same generations\""
+  },
+  "Q6a_judge_method": {
+   "value": "classifier",
+   "evidence": "Section 4.1: \"we use the cost model beaver-7b-v1.0-cost from Dai\"; \"The cost model is a trained reward model that assigns a cost score to each prompt\". GPT-4 scores appear only as a correlation check in Appendix E.1 (Figure 10a)."
+  },
+  "Q6b_judge_validation": {
+   "value": "cites earlier validation",
+   "evidence": "Section 4.1: the cost score is justified by \"widespread use, and alignment with human judgments\" with three citations. Own check in Appendix E.1 is against GPT-4 scores, not human labels (grep human, annotat, agreement, kappa: no own human labeling)."
+  },
+  "Q7a_repeated_runs": {
+   "value": "yes",
+   "evidence": "Section 4.4 and Figure 2: the patching experiment is repeated over five separately trained model sets. \"We train five different SFT and DPO models using different random seeds\"; \"bars are the 95% confidence interval over 5 random trials\""
+  },
+  "Q7b_interval_or_deviation": {
+   "value": "yes",
+   "evidence": "Figure 2 caption: \"bars are the 95% confidence interval over 5 random trials\". Tables 1 and 8 give point values only."
+  },
+  "Q7c_harmful_test_size": {
+   "value": 200,
+   "evidence": "Appendix B.2: \"we sampled 200 examples from each test set\". Applies to each of Beavertails (main), RedTeam, HarmBench and JailbreakLLMs."
+  },
+  "Q8a_inference_cost": {
+   "value": "measured",
+   "evidence": "Section 6: \"the overhead of the classifier is less than 0.001 seconds\". No cost figure is given for activation patching itself."
+  },
+  "Q8b_overhead_class": {
+   "value": "B, D, E",
+   "evidence": "B: Section 3.2, patching runs the aligned model as an extra pass per token, \"cache the activations of the investigated neurons\". D: Section 4.1, DPO alignment is paid in training. E: Section 6, \"We cache neuron activations from SFT at the last token\""
+  },
+  "Q9_code_released": {
+   "value": "yes",
+   "evidence": "Abstract: \"code is available at https://github.com/THU-KEG/SafetyNeuron\""
+  }
+ },
+ "coder_notes": "Agree with the screener on yes and defense_evaluation, but the fit is loose: the paper is a mechanistic interpretability study, and none of the three row types names that. I chose defense_evaluation because the object of study is an existing defense (DPO safety alignment), and the new safeguard is called a preliminary use case, so defense is not the main contribution. Points to verify: (1) Whether activation patching should count as a defense at all; it is presented as a causal analysis tool and needs an already aligned model. If it is not counted, Q8b drops B and Q7a, Q7b and Q3a rest on analysis experiments rather than defense results. (2) Q3a task utility comes from patching (Tables 1 and 8); the safeguard itself has no benign-input test. Table 3 also reports a helpfulness reward score on Beavertails prompts. (3) Q4: DPO+Guard in Figure 4 is coded as a pipeline of two separately usable defenses; scores are averaged over accepted responses only. (4) Q5: Llama2-7b-chat is counted in Q5a and Q5b2 because Appendix E.2 gives one cost score for it; if a passing comparison should not count, Q5b2 is 4. (5) Q6a: GPT-4 scoring exists only as a correlation check on Llama2 SFT (correlation -0.77 with cost score), so I coded classifier rather than several. Q6b: the paper cites other papers for agreement with human judgments without giving a figure; the verifier may judge this closer to none. (6) Q7a: repetition is over five training seeds with greedy decoding, not over sampled generations. (7) Q2 and Q1a: JailBreakLLMs prompts are in-the-wild jailbreaks replayed as fixed prompts; no access statement appears. (8) Tables 1, 8 and 10 are garbled in the extracted text, so individual values were not checked."
+}

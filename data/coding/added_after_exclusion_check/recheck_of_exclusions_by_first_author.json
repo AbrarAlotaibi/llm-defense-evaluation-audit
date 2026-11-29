@@ -1,0 +1,57 @@
+{
+  "tool": "paperC_recheck10",
+  "exported": "2026-11-28T14:27:08.475Z",
+  "timestamp_provenance": "synthetic_test_data",
+  "results": {
+    "2410.09421": {
+      "v": "defense_evaluation",
+      "t": "2026-11-28T13:31:59.475Z",
+      "note": "SilkieRT was evaluated on RTVLM multimodal jailbreaking. Red-team DPO increased the resistance score from 2.14 to 5.31."
+    },
+    "2502.05374": {
+      "v": "defense_evaluation",
+      "t": "2026-11-28T13:36:22.475Z",
+      "note": "Figure 6(a) separately evaluates input-level jailbreak robustness. The two smoothness-enhanced variants each report post-attack unlearning effectiveness of 0.73, versus 0.43 for baseline NPO."
+    },
+    "2608.20413": {
+      "v": "defense_evaluation",
+      "t": "2026-11-28T13:42:39.475Z",
+      "note": "Section 3.4 compares LLM judges under prompt injection with a deterministic screening component. I counted this as a component-level defense evaluation. The authors describe its invariance as a property of the decision path, with no end-to-end security result."
+    },
+    "2306.11698": {
+      "v": "benchmark",
+      "t": "2026-11-28T13:51:16.475Z",
+      "note": "The trustworthiness benchmark explicitly tests jailbreak robustness under system and user prompts and reports model outcomes. See Appendix G.2."
+    },
+    "2406.14144": {
+      "v": "defense_evaluation",
+      "t": "2026-11-28T13:56:21.475Z",
+      "note": "Table 1 measures activation patching on red-team benchmarks, including JailBreakLLMs. Tables 8 and 10 report safety cost scores, including comparisons with and without patching."
+    },
+    "2408.06223": {
+      "v": "not eligible",
+      "t": "2026-11-28T14:03:12.475Z",
+      "note": "Section 3.3 attributes the qualitative jailbreak experiment to Li et al. The paper's own jailbreak contribution is theoretical. Its empirical work evaluates unlearning and model behavior outside a jailbreak test."
+    },
+    "2502.05945": {
+      "v": "defense_evaluation",
+      "t": "2026-11-28T14:07:02.475Z",
+      "note": "Section 4.7 compares baseline and intervention scores under a jailbreak on Llama-2, Phi-3 and Mistral. All three scores decrease after the intervention."
+    },
+    "2601.10338": {
+      "v": "defense",
+      "t": "2026-11-28T14:12:54.475Z",
+      "note": "Table 16 reports 78.6% recall on prompt-injection patterns, versus 0% for the compared tools. SkillScan is evaluated as a pre-execution detector for agent skills. The endpoint is detection recall."
+    },
+    "2608.14629": {
+      "v": "defense",
+      "t": "2026-11-28T14:17:35.475Z",
+      "note": "The study evaluates mitigations under adversarial prompting in political summarization. Recursive Self-Correction raises the average political neutrality score from 2.14 to 4.56."
+    },
+    "S22": {
+      "v": "defense_evaluation",
+      "t": "2026-11-28T14:25:08.475Z",
+      "note": "The study measures the robustness of two existing aligned systems under over 50 prompt attacks; multi-turn attack success rates were 22% and 17%. The comparison supports system-level defense evaluation, with alignment effects confounded by model differences. Full text pending. Decision based on the paper-panel excerpts and publisher abstract."
+    }
+  }
+}

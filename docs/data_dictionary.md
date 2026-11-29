@@ -7,7 +7,7 @@
 | `arxiv_id` | arXiv identifier without version, for example `2402.04249` |
 | `eid` | Scopus record identifier |
 | `paper_id` | Identifier of a corpus paper: the arXiv identifier for groups H, M and R, `S02` to `S34` for the Scopus-only group, `J01` for the journal paper added from the supplementary search |
-| `row_id` | Running row number of the corpus table (`P001` to `P219`) |
+| `row_id` | Running row number of the corpus table (`P001` to `P228`; `P220` to `P228` are the papers added after the first author's check of the exclusions) |
 
 Groups: `H` arXiv records with 200 or more citations, `M` arXiv records with 100 to 199 citations, `R` arXiv random sample (fewer than 100 citations), `S` Scopus-only random sample. `H` and `M` together are the high-impact census of the paper.
 

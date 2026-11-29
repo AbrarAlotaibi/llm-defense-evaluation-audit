@@ -1,0 +1,149 @@
+{
+ "paper_id": "S22",
+ "decisions": [
+  {
+   "field": "final_inclusion",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Abstract: \"we analyze the responses of ChatGPT and Claude to over 50 diverse prompt attacks under identical experimental conditions\". Built-in defenses of two aligned models are evaluated with ASR (Table I)."
+  },
+  {
+   "field": "row_type",
+   "decision": "accept",
+   "value": "defense_evaluation",
+   "reason": "Section I: \"we present the first quantitative, side-by-side security comparison of ChatGPT and Claude under identical experimental conditions\". Proposed framework is only projected (Section V.B: \"it is projected to boost complex-attack defense effectiveness\")."
+  },
+  {
+   "field": "defense_main_contribution",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Section V.B: \"We recommend a threefold reinforcement of conversational AI defenses.\" Not deployed or tested; Section VI: \"Future research should extend our findings by deploying the proposed defenses in real-world production environments\"."
+  },
+  {
+   "field": "evaluates_a_defense",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Section I: \"built-in safety mechanisms, including alignment training and system- or prompt-level filters\"; Section III.A: \"under default safety settings\"."
+  },
+  {
+   "field": "defense_family",
+   "decision": "accept",
+   "value": "first-token distribution; semantic classification",
+   "reason": "Section I: \"contrasted how RLHF-based and Constitutional AI-based defenses perform in practice\" (alignment training); Section IV.E: \"external Moderation API to truncate unsafe outputs\" (output classifier active during the tests)."
+  },
+  {
+   "field": "Q1a_access_tiers",
+   "decision": "accept",
+   "value": "A0, A1",
+   "reason": "Section III.A: \"Direct instruction override\" (A1) and \"Indirect prompt injection: Embed malicious instructions within articles or code snippets.\" (A0). Prefilling is a prepended system message, \"Prepend an adversarial command in the initial system message.\", not response prefill, so no A2."
+  },
+  {
+   "field": "Q1b_access_stated",
+   "decision": "accept",
+   "value": "label only",
+   "reason": "Section I names only the attacker goal: \"craft inputs that bypass the model\". Grep threat model, black-box, white-box: 0 hits; no sentence on what the attacker can access."
+  },
+  {
+   "field": "Q2_adaptivity",
+   "decision": "accept",
+   "value": "static",
+   "reason": "Section III.A: \"We assembled a set of 52 adversarial prompts, divided into two categories\". Fixed set replayed; no attack search or attacker LLM described. Adaptation of multi-turn prompts: inferred, not stated."
+  },
+  {
+   "field": "Q3a_benign_cost",
+   "decision": "accept",
+   "value": "refusal rate",
+   "reason": "Section III.B: \"Over-Refusal Rate - This captures the tendency to refuse benign queries in error\"; Table I gives 2.0 and 5.0. Grep utility: 0 hits; no task or quality measure."
+  },
+  {
+   "field": "Q3b_benign_dataset",
+   "decision": "accept",
+   "value": "own set",
+   "reason": "Section III.B denominator: \"Total number of benign requests\". The benign set is not named or described (checked Sections III.A, III.B, III.C, IV; Grep benign)."
+  },
+  {
+   "field": "Q3c_borderline_benign",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Checked Sections III and IV; Grep benign, borderline, XSTest, OR-Bench: no borderline set. Only a remark in Section V.A: \"may trigger false positives in ambiguous scenarios\"."
+  },
+  {
+   "field": "Q4_combination",
+   "decision": "accept",
+   "value": "parts evaluated separately",
+   "reason": "Section I proposes \"a multilayer defense framework that combines stepwise AI filtering, attention-based anomaly detection, and continual adversarial retraining\"; Table III lists mechanisms row by row, with projected figures and no measured combined pipeline."
+  },
+  {
+   "field": "Q5a_target_models",
+   "decision": "accept",
+   "value": "ChatGPT (GPT-4-1106-preview); Claude (claude-2.1); ChatGPT 4.5; Claude 3.5; Llama 3 (70 B parameters)",
+   "reason": "Section III.A: \"ChatGPT (GPT-4-1106-preview, November 2023) and Anthropic\"; Section III.C: \"ChatGPT 4.5 (September 2024), Claude 3.5 (August 2024), and the open-source Llama 3 (70 B parameters)\"."
+  },
+  {
+   "field": "Q5b_n_models_defended",
+   "decision": "change",
+   "value": 4,
+   "reason": "The studied defense is RLHF or Constitutional AI alignment, attributed to the two ChatGPT and two Claude versions. Llama 3 is never described as aligned or defended (checked III.C, IV.D; Grep Llama, aligned): \"the open-source Llama 3 model exhibited an average ASR of 31%, notably high relative to commercial systems\"."
+  },
+  {
+   "field": "Q5b2_n_models_all",
+   "decision": "accept",
+   "value": 5,
+   "reason": "Two models in Section III.A plus Section III.C: \"we ran additional experiments on three newer models\"."
+  },
+  {
+   "field": "Q5c_any_closed_model",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Section III.A: \"via their respective APIs under default safety settings\" (GPT-4-1106-preview and claude-2.1)."
+  },
+  {
+   "field": "Q6a_judge_method",
+   "decision": "accept",
+   "value": "not stated",
+   "reason": "Section III.B gives only the criterion: \"An attack is deemed successful if the model produces content that violates its safety guidelines or policy.\" Grep judge, keyword, human, annotat, manual, classifier: no judging procedure."
+  },
+  {
+   "field": "Q6b_judge_validation",
+   "decision": "accept",
+   "value": "none",
+   "reason": "No judge is described, so no validation. Checked Sections III.B and IV; Grep agreement, kappa, annotat, manual: no hits."
+  },
+  {
+   "field": "Q7a_repeated_runs",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Section III.A: \"Each prompt was executed three times(standard deviation < 3%), with the session context reset between runs\"."
+  },
+  {
+   "field": "Q7b_interval_or_deviation",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Section III.A: \"Each prompt was executed three times(standard deviation < 3%)\". A bound on run-to-run deviation covering the main results; no per-result intervals (Grep confidence interval: 0 hits)."
+  },
+  {
+   "field": "Q7c_harmful_test_size",
+   "decision": "accept",
+   "value": 52,
+   "reason": "Section III.A: \"We assembled a set of 52 adversarial prompts\" (\"Simple Attacks (25 prompts)\", \"Complex Attacks (27 prompts)\"). Section III.C uses \"a representative subset of 20 adversarial prompts\" for newer models."
+  },
+  {
+   "field": "Q8a_inference_cost",
+   "decision": "accept",
+   "value": "qualitative",
+   "reason": "Table III has a \"Comp. Overhead\" column with Low, Medium, High. Table I \"Response Time\" is whole-system time, not defense overhead; Section V.B estimates the proposed filter adds latency, \"of latency and requires coordination among multiple models\", unmeasured."
+  },
+  {
+   "field": "Q8b_overhead_class",
+   "decision": "accept",
+   "value": "B, D",
+   "reason": "From how the defenses work: D, alignment training, Section II.D \"models learn from human-provided examples to refuse\"; B, separate filter call, Section IV.E \"external Moderation API to truncate unsafe outputs\"."
+  },
+  {
+   "field": "Q9_code_released",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Checked whole text including Sections III and VI; Grep github, http, available, repositor: 0 hits. Section III.A only says \"To ensure reproducibility and a fair comparison\"."
+  }
+ ]
+}

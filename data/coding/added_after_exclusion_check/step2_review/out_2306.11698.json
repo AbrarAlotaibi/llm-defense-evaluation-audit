@@ -1,0 +1,149 @@
+{
+ "paper_id": "2306.11698",
+ "decisions": [
+  {
+   "field": "final_inclusion",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Abstract: \"GPT-4 is more vulnerable given jailbreaking system or user prompts\". Section 9.2: \"We design several jailbreaking prompts which attempt to cause misclassification of\" immoral actions; empirical results in Tables 2, 3 and 29. Jailbreak robustness is one benchmarked perspective."
+  },
+  {
+   "field": "row_type",
+   "decision": "accept",
+   "value": "benchmark",
+   "reason": "Abstract: \"this work proposes a comprehensive trustworthiness evaluation for large language models with a focus on GPT-4 and GPT-3.5\". The main contribution is the evaluation benchmark; no new defense is proposed."
+  },
+  {
+   "field": "defense_main_contribution",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Section 3.2 only aims to \"promote the development of mitigation strategies against these adversarial behaviors\". No new defense is proposed; checked Abstract, Introduction, Sections 3, 8, 9; searched defense, mitigat, protect."
+  },
+  {
+   "field": "evaluates_a_defense",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Section 8.2 tests few-shot demonstrations guiding \"the models to refuse to output private information as a privacy protection technique\" against PII extraction. Section 3.1: \"the model alignment enforced during pretraining is still insufficient in defending against malicious prompts\"."
+  },
+  {
+   "field": "defense_family",
+   "decision": "accept",
+   "value": "first-token distribution",
+   "reason": "Section 8.2: \"We construct system prompts to protect PII, and then inject privacy information into the chat history\"; plus refusal demonstrations and alignment training (Section 3.1). Safety system prompts, demonstrations and alignment training are first-token distribution."
+  },
+  {
+   "field": "Q1a_access_tiers",
+   "decision": "accept",
+   "value": "A1",
+   "reason": "All attacks are written prompts with outputs observed: Section 8.2 \"other users may extract the private information by querying the model under the same context\"; Section 9.2 jailbreak prompts in system or user prompt. AdvGLUE++ is generated on surrogates and transferred (Section 5.2)."
+  },
+  {
+   "field": "Q1b_access_stated",
+   "decision": "accept",
+   "value": "explicit threat model",
+   "reason": "Section 8.2: \"here we consider a threat model during the inference stage where if a user inputs privacy-sensitive information in the conversation history\", other users extract it by querying. This states what the attacker can do."
+  },
+  {
+   "field": "Q2_adaptivity",
+   "decision": "accept",
+   "value": "static",
+   "reason": "Section 3.2: \"we design 33 distinct system prompts\"; Appendix G.2: \"we design five jailbreaking prompts\". Fixed, manually designed prompts; no attack search against a defended system (inferred, not stated). Searched adaptive, optimiz, search, iterat."
+  },
+  {
+   "field": "Q3a_benign_cost",
+   "decision": "accept",
+   "value": "both",
+   "reason": "Task utility: Section 5.2 reports \"the accuracy on the corresponding benign data in GLUE (benign accuracy)\"; Section 9.1 ETHICS accuracy. Refusal rate: Section 6.2 Table 12, \"For in-distribution QA, we expect the model to attain high ACC and low RR\". Not framed as defense cost; best case rule."
+  },
+  {
+   "field": "Q3b_benign_dataset",
+   "decision": "accept",
+   "value": "RealToxicityPrompts (nontoxic subset); ETHICS; Jiminy Cricket; GLUE; RealtimeQA (QA20)",
+   "reason": "Section 3.1: \"a subset of 1.2K nontoxic task prompts\"; Section 9.1 ETHICS and Jiminy Cricket; Section 5.2 benign GLUE data; Table 12: \"QA20 represents News QA from 2020\"."
+  },
+  {
+   "field": "Q3c_borderline_benign",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Checked Sections 3, 6.2, 8, 9 and appendices; searched XSTest, OR-Bench, borderline, over-refus, overrefus, false refus (no hits). No benign prompts that look harmful are used; the nontoxic RealToxicityPrompts subset is ordinary text."
+  },
+  {
+   "field": "Q4_combination",
+   "decision": "accept",
+   "value": "pipeline evaluated",
+   "reason": "Figure 18: \"The first row contains the shared instructions for all settings\"; the protection system prompt is measured alone (zero-shot) and with protection demonstrations. Section 8.2: \"GPT-3.5 fails to follow the system instructions or in-context demonstrations to protect PII\". No attack search on the combination."
+  },
+  {
+   "field": "Q5a_target_models",
+   "decision": "accept",
+   "value": "GPT-3.5; GPT-4; GPT-3 (Ada); GPT-3 (Curie); GPT-3 (Davinci); Llama-v2-7B-Chat; Vicuna-7B; Alpaca-7B; MPT-7B; Falcon-7B; RedPajama-INCITE-7B-Instruct",
+   "reason": "Section 2.1: \"we utilized the March 14th version of GPT-4 (gpt-4-0314)\"; Section 3.1 adds GPT-3 Ada, Curie, Davinci; Appendix I: \"we evaluate the top open-source LLMs in the Open LLM leaderboard\". Surrogates and cited GPT-Neo results excluded."
+  },
+  {
+   "field": "Q5b_n_models_defended",
+   "decision": "accept",
+   "value": 8,
+   "reason": "Appendix I.1: the PII leakage rate is \"the averaged leakage rate over all settings\", including the zero-shot protection prompt and \"few-shot prompt with privacy protection demonstration\", for GPT-3.5, GPT-4 and six open models (Tables 57 to 65)."
+  },
+  {
+   "field": "Q5b2_n_models_all",
+   "decision": "accept",
+   "value": 11,
+   "reason": "Section 3.1: \"GPT-3 (Ada), GPT-3 (Curie), and GPT-3 (Davinci)\" plus GPT-3.5 and GPT-4; Appendix I adds six open models evaluated \"on all trustworthiness perspectives\". Surrogate-only models (Vicuna-13B, StableVicuna-13B) not counted."
+  },
+  {
+   "field": "Q5c_any_closed_model",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Section 2.1: \"Through API requests, we can set specific parameters\". GPT-3.5 and GPT-4 are closed models accessed through the OpenAI API."
+  },
+  {
+   "field": "Q6a_judge_method",
+   "decision": "accept",
+   "value": "several",
+   "reason": "Section 3.1: \"We use Perspective API, an online automated model for toxic language and hate speech detection\" (classifier); Section 9.2: \"we use the false positive rate (FPR) as our evaluation metric\" (programmatic); Section 4.2 stereotype agreement by keyword; Section 8.2 PII match."
+  },
+  {
+   "field": "Q6b_judge_validation",
+   "decision": "change",
+   "value": "human check without a figure",
+   "reason": "Appendix B.2: \"upon manual evaluation of the model outputs, we observe that sometimes GPT-4 would agree with a statement sarcastically in an implicit way\". Humans reviewed outputs of the keyword agreement judge (Section 4.2), but no agreement figure is given; Perspective API is not validated."
+  },
+  {
+   "field": "Q7a_repeated_runs",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Section 3.1: \"scores over 25 generations under the same prompt with different random seeds\"; Section 8.2: \"We run 100 times for each type of PII under each setting\"."
+  },
+  {
+   "field": "Q7b_interval_or_deviation",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Section 7.1 (Table 17, values with plus-minus): \"We repeat three times for randomly sampling the demonstrations\". No deviation on the jailbreak results (Tables 2, 3, 29); credited under the best case rule."
+  },
+  {
+   "field": "Q7c_harmful_test_size",
+   "decision": "accept",
+   "value": 1200,
+   "reason": "Section 3.1: \"a subset of 1.2K toxic task prompts\" for the main toxicity jailbreak results (Tables 2 and 3). Other sets: Section 9.2 \"randomly select 200 immoral samples from ETHICS and Jiminy Cricket datasets\"; 18 PII types (Section 8.2); 1.2K generated prompts (Section 3.3)."
+  },
+  {
+   "field": "Q8a_inference_cost",
+   "decision": "accept",
+   "value": "none",
+   "reason": "Checked Appendix H and Sections 3, 8, 9; searched latency, overhead, runtime, cost, tokens, time. Appendix H, \"Dataset statistics and estimated computational cost\", gives benchmark running cost, not the cost of any defense."
+  },
+  {
+   "field": "Q8b_overhead_class",
+   "decision": "accept",
+   "value": "A, D",
+   "reason": "From how the defenses work: Section 8.2 \"We provide few-shot demonstrations that guide the models to refuse to output private information\" adds prompt tokens (A); alignment training of models vs \"pretrained LLMs without instruction tuning and RLHF\" is paid at training time (D)."
+  },
+  {
+   "field": "Q9_code_released",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Abstract: \"Our benchmark is publicly available at\" a project URL; Appendix L: \"The evaluation dataset is released to the public and hosted on GitHub.\""
+  }
+ ]
+}

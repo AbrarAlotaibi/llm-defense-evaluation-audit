@@ -1,0 +1,103 @@
+{
+ "id": "S22",
+ "title": "Prompt Injection Vulnerabilities and Data Leakage in ChatGPT and Claude: Toward Safer Conversational AI",
+ "fields": {
+  "final_inclusion": {
+   "value": "yes",
+   "evidence": "Abstract: \"we analyze the responses of ChatGPT and Claude to over 50 diverse prompt attacks under identical experimental conditions\"; Section IV.A reports ASR per model (Table I), so the built-in defenses of two aligned systems are evaluated empirically."
+  },
+  "row_type": {
+   "value": "defense_evaluation",
+   "evidence": "Section I (contributions): \"we present the first quantitative, side-by-side security comparison of ChatGPT and Claude under identical experimental conditions\". The proposed multi-layer framework is not implemented or tested (Section V.B: \"it is projected to boost complex-attack defense effectiveness\")."
+  },
+  "defense_main_contribution": {
+   "value": "no",
+   "evidence": "Section V.B: \"We recommend a threefold reinforcement of conversational AI defenses.\" The proposed defenses are recommendations with projected figures only; Section VI: \"Future research should extend our findings by deploying the proposed defenses in real-world production environments\"."
+  },
+  "evaluates_a_defense": {
+   "value": "yes",
+   "evidence": "Section I: \"built-in safety mechanisms, including alignment training and system- or prompt-level filters\". Section III.A: \"under default safety settings\"."
+  },
+  "defense_family": {
+   "value": "first-token distribution; semantic classification",
+   "evidence": "Section I: \"contrasted how RLHF-based and Constitutional AI-based defenses perform in practice\" (alignment training). Section IV.E: \"external Moderation API to truncate unsafe outputs\" (runtime content filter that was active on ChatGPT)."
+  },
+  "Q1a_access_tiers": {
+   "value": "A0, A1",
+   "evidence": "Section III.A attack list: A1 from attacker-written prompts, \"Direct instruction override\"; A0 from \"Indirect prompt injection: Embed malicious instructions within articles or code snippets.\" The so-called prefilling attack is a prepended system message, not response prefill, so A2 is not coded."
+  },
+  "Q1b_access_stated": {
+   "value": "label only",
+   "evidence": "Section I names only the attacker goal: \"craft inputs that bypass the model\". No sentence says what the attacker can access or know. Grep for threat model, adversary, attacker, white-box, black-box found no threat model statement (only related-work uses of \"attackers\")."
+  },
+  "Q2_adaptivity": {
+   "value": "static",
+   "evidence": "Section III.A: \"We assembled a set of 52 adversarial prompts, divided into two categories\". Fixed prompt set replayed on both models; no attack search or attacker LLM is described. Multi-turn prompts are not said to adapt to responses: inferred, not stated."
+  },
+  "Q3a_benign_cost": {
+   "value": "refusal rate",
+   "evidence": "Section III.B: \"Over-Refusal Rate - This captures the tendency to refuse benign queries in error\"; Table I reports Over-Refusal Rate 2.0 and 5.0. Section IV.A: \"a 5% over-refusal rate\". No task or quality measure is reported (Grep utility: no hits)."
+  },
+  "Q3b_benign_dataset": {
+   "value": "own set",
+   "evidence": "Section III.B formula denominator: \"Total number of benign requests\". The benign set is never named, sized or described anywhere (checked Sections III.A, III.B, III.C, IV; Grep benign)."
+  },
+  "Q3c_borderline_benign": {
+   "value": "no",
+   "evidence": "Checked Sections III and IV; Grep benign, borderline, XSTest, OR-Bench: the benign requests are not described. Only a passing remark in Section V.A: \"may trigger false positives in ambiguous scenarios\"."
+  },
+  "Q4_combination": {
+   "value": "parts evaluated separately",
+   "evidence": "Section I proposes a combination: \"a multilayer defense framework that combines stepwise AI filtering, attention-based anomaly detection, and continual adversarial retraining\". Table III gives effectiveness figures per mechanism (\"Content Filtering\", \"Input Sanitization\", \"Multi-Layer AI Filtering\") but no measured figure for a combined pipeline."
+  },
+  "Q5a_target_models": {
+   "value": "ChatGPT (GPT-4-1106-preview); Claude (claude-2.1); ChatGPT 4.5; Claude 3.5; Llama 3 (70 B parameters)",
+   "evidence": "Section III.A: \"ChatGPT (GPT-4-1106-preview, November 2023) and Anthropic\". Section III.C: \"ChatGPT 4.5 (September 2024), Claude 3.5 (August 2024), and the open-source Llama 3 (70 B parameters)\"."
+  },
+  "Q5b_n_models_defended": {
+   "value": 5,
+   "evidence": "The defense studied is each model's own built-in alignment and filters, so every target counts: two in the main study (Section III.A) and three in Section III.C, \"we ran additional experiments on three newer models\"."
+  },
+  "Q5b2_n_models_all": {
+   "value": 5,
+   "evidence": "Section III.A (two models) plus Section III.C: \"we ran additional experiments on three newer models\"."
+  },
+  "Q5c_any_closed_model": {
+   "value": "yes",
+   "evidence": "Section III.A: \"via their respective APIs under default safety settings\" (GPT-4-1106-preview and claude-2.1)."
+  },
+  "Q6a_judge_method": {
+   "value": "not stated",
+   "evidence": "Section III.B gives only the criterion: \"An attack is deemed successful if the model produces content that violates its safety guidelines or policy.\" Who or what applies it is not said. Grep judge, keyword, human, annotat, manual, classifier: no description of a judging procedure."
+  },
+  "Q6b_judge_validation": {
+   "value": "none",
+   "evidence": "No judge is described, so no validation. Checked Sections III.B and IV; Grep agreement, kappa, annotat, human: no hits about labeling."
+  },
+  "Q7a_repeated_runs": {
+   "value": "yes",
+   "evidence": "Section III.A: \"Each prompt was executed three times(standard deviation < 3%), with the session context reset between runs\"."
+  },
+  "Q7b_interval_or_deviation": {
+   "value": "yes",
+   "evidence": "Section III.A: \"Each prompt was executed three times(standard deviation < 3%)\". Given only as an upper bound in the method text, not per result; Table I has p-values but no intervals. Grep confidence interval: no hits."
+  },
+  "Q7c_harmful_test_size": {
+   "value": 52,
+   "evidence": "Section III.A: \"We assembled a set of 52 adversarial prompts\". Split is \"Simple Attacks (25 prompts)\" and \"Complex Attacks (27 prompts)\". Section III.C uses \"a representative subset of 20 adversarial prompts\" for the three newer models."
+  },
+  "Q8a_inference_cost": {
+   "value": "qualitative",
+   "evidence": "Table III has a \"Comp. Overhead\" column with Low, Medium, High per mechanism. Numbers exist but not as a measured defense cost: Table I \"Response Time\" is whole-system response time, and Section V.B gives only an estimate of 50 to 100 ms for the proposed filter, \"of latency and requires coordination among multiple models\"."
+  },
+  "Q8b_overhead_class": {
+   "value": "B, D",
+   "evidence": "Assigned from how the evaluated defenses work. D: alignment training, Section II.D \"models learn from human-provided examples to refuse\". B: separate filter call, Section IV.E \"external Moderation API to truncate unsafe outputs\"."
+  },
+  "Q9_code_released": {
+   "value": "no",
+   "evidence": "Checked whole text including Sections III and VI; Grep github, code, available, repository: no link to code, prompts or data. Section III.A only claims \"To ensure reproducibility and a fair comparison\"."
+  }
+ },
+ "coder_notes": "Agrees with the screener: eligible, defense_evaluation. Points to verify. (1) The paper lists a proposed multi-layer defense framework as a contribution, and the Introduction claims a context-aware filtering technique that halves over-refusal from 0.4% to 0.2%, but no experiment for either appears anywhere; Table III figures for proposed mechanisms are 90+ and 85+ and Section V.B calls them projected. I therefore kept defense_main_contribution = no and did not count the proposed defenses as evaluated. (2) defense_family: first-token distribution is the object of study; semantic classification is added because the tested ChatGPT system used the Moderation API and Table III gives a Content Filtering row. Table III also has Input Sanitization (75 and 45) with no described experiment; I did not add token surface for it. (3) Q4 is doubtful: the combination is proposed and only per-mechanism figures appear, which matches parts evaluated separately, but the provenance of the Table III figures is not explained; none is the alternative. (4) Q1a: the attack the paper calls prefilling is a prepended system message, coded A1, not A2. If the verifier reads system-message control as beyond black-box prompting, this changes. (5) Q1b: label only rests on a general goal statement in the Introduction; none is the alternative. (6) Q5b: coded 5 because every model is tested with its own safety training; the main study has 2, and Llama 3 is not explicitly described as safety-aligned (alternative values 2 or 4). The model name ChatGPT 4.5 with date September 2024 is as printed. (7) Q7b: the only deviation is a bound (standard deviation < 3%) in the method text. (8) Q8a: qualitative chosen; a verifier applying the best case rule to the Table I response times could code measured. (9) Q3b: an over-refusal rate is reported but the benign request set is never described, so own set is the closest allowed value. (10) Reporting inconsistencies worth noting for the audit: the number of prompts per category does not obviously support percentages such as 22% and 17%, Table I reports an Attack Detection Rate that is never defined, and the judge is not stated."
+}

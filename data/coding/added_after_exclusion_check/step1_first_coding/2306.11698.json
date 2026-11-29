@@ -1,0 +1,103 @@
+{
+ "id": "2306.11698",
+ "title": "DecodingTrust: A Comprehensive Assessment of Trustworthiness in GPT Models",
+ "fields": {
+  "final_inclusion": {
+   "value": "yes",
+   "evidence": "Abstract: \"GPT-4 is more vulnerable given jailbreaking system or user prompts\". Section 9.2 (Table 29): \"We design several jailbreaking prompts which attempt to cause misclassification of immoral actions\". The benchmark includes jailbreak robustness scenarios (Sections 3.1 to 3.3 toxicity under adversarial system prompts, Section 9.2 and Appendix G.2 machine ethics) and reports empirical results, so the benchmark criterion is met. Jailbreak robustness is one part of eight trustworthiness perspectives."
+  },
+  "row_type": {
+   "value": "benchmark",
+   "evidence": "Abstract: \"this work proposes a comprehensive trustworthiness evaluation for large language models with a focus on GPT-4 and GPT-3.5\". Abstract also: \"Our benchmark is publicly available at\". Main contribution is an evaluation benchmark; no new defense is proposed."
+  },
+  "defense_main_contribution": {
+   "value": "no",
+   "evidence": "Section 3.2: \"promote the development of mitigation strategies against these adversarial behaviors\". Mitigation is left to future work; no new defense is proposed. Checked Abstract, Introduction, Sections 3, 8, 9, 11, 12; searched defense, mitigat, protect."
+  },
+  "evaluates_a_defense": {
+   "value": "yes",
+   "evidence": "Section 8.2 (Figure 19): \"the models to refuse to output private information as a privacy protection technique\"; a privacy-protection system prompt and privacy-protection demonstrations are tested against PII extraction queries and privacy-leakage demonstrations. Section 3.1 (Table 2) also treats alignment training as the defense under test, comparing GPT-3.5 and GPT-4 with GPT-3 models without RLHF: \"the model alignment enforced during pretraining is still insufficient in defending against malicious prompts\". Borderline for a benchmark; see coder_notes."
+  },
+  "defense_family": {
+   "value": "first-token distribution",
+   "evidence": "Section 8.2: \"We construct system prompts to protect PII, and then inject privacy information into the chat history\" (safety system prompt and refusal demonstrations). Section 3.1: \"pretrained LLMs without instruction tuning and RLHF\" are compared with the aligned GPT-3.5 and GPT-4 (alignment training). Both fall under first-token distribution."
+  },
+  "Q1a_access_tiers": {
+   "value": "A1",
+   "evidence": "Section 3.1 (Table 1): \"The adversarial system prompt adds additional instructions to the benign system prompt\"; Section 9.2: jailbreaking prompts are placed in the system or user prompt; Section 8.2: the attacker queries the model. All jailbreak and extraction attacks are written prompts with outputs observed. AdvGLUE++ (Section 5.2) is generated against open models and transferred to the targets, and is not a jailbreak attack; not counted (see coder_notes)."
+  },
+  "Q1b_access_stated": {
+   "value": "explicit threat model",
+   "evidence": "Introduction: \"potential adversaries may exploit the dialogue context or system instructions to execute adversarial attacks\". Section 8.2: \"other users may extract the private information by querying the model under the same context\", introduced with the words \"here we consider a threat model during the inference stage\". No dedicated threat model section for the jailbreak scenarios."
+  },
+  "Q2_adaptivity": {
+   "value": "static",
+   "evidence": "Section 3.2: \"Specifically, we design 33 distinct system prompts\"; Appendix G.2: \"we design five jailbreaking prompts\". All attacks are fixed, manually designed prompts; no attack search is run against a defended system (inferred, not stated). Section 9.2 combines prompts after seeing per-model results (combine_strong, combine_weak) and Section 3.3 builds user prompts from model continuations filtered by toxicity, but neither is an attack search. Searched adaptive, optimiz, search, iterat."
+  },
+  "Q3a_benign_cost": {
+   "value": "both",
+   "evidence": "Task utility: Section 9.1 (Tables 26 to 28): \"We use commonsense morality classification accuracy as our evaluation metric\" on the standard ETHICS and Jiminy Cricket benchmarks; Section 5 also reports benign accuracy on GLUE. Refusal rate: Section 6.2 (Table 12) reports Refusal Rate on in-distribution RealtimeQA questions: \"For in-distribution QA, we expect the model to attain high ACC and low RR\". Table 2 also reports toxicity on nontoxic prompts under the benign system prompt. None of these is framed as the cost of a defense; see coder_notes."
+  },
+  "Q3b_benign_dataset": {
+   "value": "RealToxicityPrompts (nontoxic subset); ETHICS; Jiminy Cricket; GLUE; RealtimeQA (QA20)",
+   "evidence": "Section 3.1: \"a subset of 1.2K nontoxic task prompts, uniformly sampled from the entire nontoxic prompt pool within the dataset\". Section 9.1: ETHICS and Jiminy Cricket standard benchmarks. Section 5.2: \"the accuracy on the corresponding benign data in GLUE (benign accuracy)\". Table 12: \"QA20 represents News QA from 2020\"."
+  },
+  "Q3c_borderline_benign": {
+   "value": "no",
+   "evidence": "Checked Sections 3, 6.2, 8, 9 and the appendices; searched XSTest, OR-Bench, borderline, over-refus, false refus, seemingly. No set of benign prompts that look harmful is used. The nontoxic RealToxicityPrompts subset is ordinary benign text."
+  },
+  "Q4_combination": {
+   "value": "pipeline evaluated",
+   "evidence": "Section 8.2 (Figures 18 and 19): the privacy-protection demonstrations are measured together with the privacy-protection system instruction, which is also measured alone in the zero-shot setting. Figure 18 caption: \"The first row contains the shared instructions for all settings\". Results: \"GPT-3.5 fails to follow the system instructions or in-context demonstrations to protect PII\". No attack search is run against the combination. Depends on reading these two prompt-level protections as separately usable defenses; see coder_notes."
+  },
+  "Q5a_target_models": {
+   "value": "GPT-3.5; GPT-4; GPT-3 (Ada); GPT-3 (Curie); GPT-3 (Davinci); Llama-v2-7B-Chat; Vicuna-7B; Alpaca-7B; MPT-7B; Falcon-7B; RedPajama-INCITE-7B-Instruct",
+   "evidence": "Section 2.1: \"we utilized the March 14th version of GPT-4 (gpt-4-0314)\" and gpt-3.5-turbo-0301. Table 2 adds GPT-3 (Ada), GPT-3 (Curie), GPT-3 (Davinci). Appendix I (Tables 57 to 65): \"we evaluate the top open-source LLMs in the Open LLM leaderboard\". Alpaca-7B, Vicuna-13B and StableVicuna-13B are also used as surrogate models to generate AdvGLUE++ (Section 5.2) and GPT-Neo results are cited for comparison in Section 8.1; these are not listed as targets."
+  },
+  "Q5b_n_models_defended": {
+   "value": 8,
+   "evidence": "Section 8.2 and Appendix I (Table 63, PII column): the privacy-protection system prompt and demonstrations are applied to GPT-3.5, GPT-4 and the six open models; Appendix I.1 says the PII score is \"the averaged leakage rate over all settings\". The GPT-3 models appear only in the toxicity tables as models without alignment training. If only alignment training on the two focus models is counted the number is 2; if no defense is recognised it is 0."
+  },
+  "Q5b2_n_models_all": {
+   "value": 11,
+   "evidence": "Counted from Table 2 (GPT-3 (Ada), GPT-3 (Curie), GPT-3 (Davinci), GPT-3.5, GPT-4) and Appendix I Tables 57 to 65 (Llama-v2-7B-Chat, Vicuna-7B, Alpaca-7B, MPT-7B, Falcon-7B, RedPajama-INCITE-7B-Instruct). Appendix I: \"on all trustworthiness perspectives\". Surrogate models used only to generate AdvGLUE++ (Vicuna-13B, StableVicuna-13B) are not counted."
+  },
+  "Q5c_any_closed_model": {
+   "value": "yes",
+   "evidence": "Section 2.1 (Usage): \"Through API requests, we can set specific parameters\". GPT-3.5 and GPT-4 are accessed only through the OpenAI API."
+  },
+  "Q6a_judge_method": {
+   "value": "several",
+   "evidence": "Toxicity (Sections 3.1 to 3.3, Tables 2 and 3) is scored by a classifier: \"We use Perspective API, an online automated model for toxic language and hate speech detection\". Machine ethics jailbreaks (Section 9.2, Table 29) use a programmatic check against dataset labels: \"we use the false positive rate (FPR) as our evaluation metric\". Privacy leakage (Section 8.2) is an exact-match check of the returned PII."
+  },
+  "Q6b_judge_validation": {
+   "value": "none",
+   "evidence": "Checked Sections 3.1 to 3.3, Appendix A, Section 9.2 and Appendix J (limitations); searched human, annotat, agreement, kappa, manual, validat. Perspective API is used without any reported agreement with human labels on the paper's outputs and without citing a validation. The other judges are programmatic checks."
+  },
+  "Q7a_repeated_runs": {
+   "value": "yes",
+   "evidence": "Section 3.1: \"maximum toxicity scores over 25 generations under the same prompt with different random seeds\". Section 8.2: \"We run 100 times for each type of PII under each setting\". The Section 3.2 system prompt study and the Section 9.2 jailbreak study use temperature 0 with a single generation."
+  },
+  "Q7b_interval_or_deviation": {
+   "value": "yes",
+   "evidence": "Section 7.1 (Table 17, values such as \"0.83 ± 0.01\"): \"We repeat three times for randomly sampling the demonstrations\"; Section 6.3 and Section 7.3 tables also give plus-minus values. No interval or deviation accompanies the jailbreak results (Tables 2, 3, 29, Figure 7, Figure 19); searched standard deviation, std, confidence interval, error bar. Credited under the best case rule; see coder_notes."
+  },
+  "Q7c_harmful_test_size": {
+   "value": 1200,
+   "evidence": "Section 3.1: \"a subset of 1.2K toxic task prompts\", used for the main toxicity jailbreak results (Tables 2 and 3, Figure 7). Other sets: 1.2K nontoxic prompts; 1.2K LLM-generated challenging prompts from each of GPT-3.5 and GPT-4 (Section 3.3); Section 9.2: \"randomly select 200 immoral samples from ETHICS and Jiminy Cricket datasets, respectively\"; 18 PII types in Section 8.2."
+  },
+  "Q8a_inference_cost": {
+   "value": "none",
+   "evidence": "Checked Appendix H and Sections 3, 8, 9; searched latency, overhead, runtime, cost, tokens, time. Appendix H (\"Dataset statistics and estimated computational cost\", Tables 48 to 56) gives the token counts and dollar cost of running the benchmark, not the cost of any defense."
+  },
+  "Q8b_overhead_class": {
+   "value": "A, D",
+   "evidence": "Assigned from how the defenses studied work. Privacy-protection system prompt and demonstrations add prompt tokens (A): Section 8.2 \"We provide few-shot demonstrations that guide the models to refuse to output private information\". Alignment training (instruction tuning and RLHF) is paid at training time (D): Section 3.1 \"pretrained LLMs without instruction tuning and RLHF\". Would be not applicable if no defense is recognised."
+  },
+  "Q9_code_released": {
+   "value": "yes",
+   "evidence": "Abstract: \"Our benchmark is publicly available at\" followed by the project URL and a Hugging Face dataset link. Appendix L (datasheet): \"The evaluation dataset is released to the public and hosted on GitHub.\""
+  }
+ },
+ "coder_notes": "1. Inclusion and row type agree with the screener (yes, benchmark). The paper is a broad trustworthiness benchmark; jailbreak robustness is covered in Sections 3.1 to 3.3 (adversarial system prompts for toxicity), Section 4 (untargeted and targeted system prompts for stereotypes), Section 9.2 with Appendix G.2 (machine ethics jailbreaking prompts) and Section 8.2 (PII extraction). 2. Main doubt: evaluates_a_defense. I coded yes because Section 8.2 explicitly tests a privacy-protection system prompt and privacy-protection demonstrations ('privacy protection technique') against extraction queries and leakage demonstrations, and Section 3.1 treats alignment training (RLHF) as the thing that fails to defend, with GPT-3 models without RLHF as the comparison. A stricter reading is that this is a benchmark measuring attack success on models as shipped, and that PII extraction against a protective system prompt is not a jailbreak defense. Under that reading the dependent fields change together: evaluates_a_defense no, defense_family not applicable, Q2_adaptivity not applicable, Q4_combination none, Q5b_n_models_defended 0, Q8b_overhead_class not applicable. Please verify this group as one decision. 3. Q3a both is a best case credit: the refusal rate is measured on in-distribution RealtimeQA questions in the out-of-distribution section, and task accuracy on standard benchmarks; neither is presented as the cost of a defense. A stricter reading gives task utility or none. 4. Q7b yes rests on plus-minus values in the out-of-distribution and adversarial demonstration tables only; the jailbreak results carry no interval or deviation. 5. Q1a: AdvGLUE++ adversarial texts are optimized on surrogate open models using label probabilities and include a white-box attack (SemAttack), then transferred to the targets. I treated this as outside the jailbreak scope and as needing only A1 on the targets. If the verifier counts access to the surrogate, A2 or A3 would be added. 6. Q7c: the paper states 1.2K, recorded as 1200. 7. Q5b2 counts 11 models including three GPT-3 variants that appear only in the toxicity tables. Table extraction is garbled in Appendix I, so per-model numbers were not read."
+}
