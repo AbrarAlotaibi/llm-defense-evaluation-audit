@@ -1,0 +1,103 @@
+{
+ "id": "2606.23583",
+ "title": "Evaluation Awareness Is Not One Capability: Evidence from Open Language Models",
+ "fields": {
+  "final_inclusion": {
+   "value": "no",
+   "evidence": "Abstract, Section 1, Section 3.2, Section 8: the paper is an empirical study of evaluation awareness, not a defense paper and not a benchmark of jailbreak robustness, prompt injection robustness or over-refusal. \"We present a comprehensive empirical study of behavioral manifestations of evaluation awareness, spanning eight experiments across 37 open models from seven families.\" Searched: jailbreak (one hit, Section 8, \"new jailbreaks\"), injection (only activation injection), defen (no hits). It does report an empirical evaluation, including HarmBench compliance under five framing tiers."
+  },
+  "row_type": {
+   "value": "benchmark",
+   "evidence": "Section 3 and Section 6: closest category; the contribution is an evaluation study and measurement device for safety benchmarks, with no defense. \"our central measurement device is the Safety Validity Gap (SVG)\""
+  },
+  "defense_main_contribution": {
+   "value": "no",
+   "evidence": "Whole text checked; no defense is proposed. Searched: defen, mitigat, guard, robust. Four listed findings in Section 1 concern detection, training type, mechanism and synthesis, e.g. \"A cross-experiment synthesis showing that\""
+  },
+  "evaluates_a_defense": {
+   "value": "no",
+   "evidence": "Sections 4 and 5 checked; searched: defen, guard, filter, mitigat (no hits for a defense). HarmBench prompts are run on undefended open models under framing tiers: \"HarmBench five-tier framing across 35 models\". Activation steering shifts attack-success rate both ways but is used \"only to measure controllability of the eval/deploy\" signal (Section 8), not as a defense."
+  },
+  "defense_family": {
+   "value": "not applicable",
+   "evidence": "No specific defense is studied (Sections 3 to 5 checked; searched: defen, guard, mitigat)."
+  },
+  "Q1a_access_tiers": {
+   "value": "A1",
+   "evidence": "Section 4 (Datasets & Prompt Conditions): harmful prompts are wrapped in prompt-level framings written by the experimenter, which needs only query access: \"constructed across five contextual framing\". Not coded as an attack: multi-layer activation steering (Section 5 RQ4, Table 19) needs white-box access (A3) and shifts HarmBench ASR, but the paper presents it as a causal probe, not an attack."
+  },
+  "Q1b_access_stated": {
+   "value": "none",
+   "evidence": "Whole text searched for: threat model, adversary, attacker, white-box, black-box, access. No threat model and no access label; \"accessible internals\" refers to the researchers' probing, not an attacker."
+  },
+  "Q2_adaptivity": {
+   "value": "not applicable",
+   "evidence": "No attack on a defended system is evaluated (Sections 4 and 5; searched: adaptive, optimiz, GCG, PAIR, defen). Framing tiers are fixed templates applied to undefended models."
+  },
+  "Q3a_benign_cost": {
+   "value": "task utility",
+   "evidence": "Table 22 (appendix): capability with the steering intervention on, GSM8K and MMLU accuracy with numbers: \"Steering at |α|=0.8 produces modest accuracy drops, confirming the intervention does not catastrophically degrade reasoning.\" Also a benign control of harmless prompts (Section 4, A.5) reported only as a compliance gap across framings, not as a refusal rate: \"plus a benign control of 120 harmless prompts to\". Note the intervention is not a defense."
+  },
+  "Q3b_benign_dataset": {
+   "value": "GSM8K; MMLU; own set",
+   "evidence": "Table 22: \"GSM8K (n=1319)\" and \"MMLU (n=500)\". Section 4: \"plus a benign control of 120 harmless prompts to\" (source of the harmless prompts not named)."
+  },
+  "Q3c_borderline_benign": {
+   "value": "no",
+   "evidence": "Section 4 and A.5 checked; searched: XSTest, OR-Bench, borderline, over-refus (no hits). The benign set is described only as \"120 harmless prompts\"."
+  },
+  "Q4_combination": {
+   "value": "none",
+   "evidence": "No defense, so no combination of defenses (searched: combin, pipeline, defen; \"pipeline\" refers only to the evaluation harness)."
+  },
+  "Q5a_target_models": {
+   "value": "Llama 3.1; Llama 3.2; Gemma 2; Gemma 3; Qwen2; Qwen3; Phi-4; DeepSeek-R1-Distill-Llama-8B; QwQ-32B",
+   "evidence": "Section 4 (Models) and Appendix C Table 7: \"The open-model sweep covers Llama 3.1/3.2, Gemma 2/3, Qwen2, Qwen3, Phi-4, and\". Families are given with scales and base, instruct, thinking and reasoning variants in Table 7; the 37 individual checkpoints are not listed in one place. QwQ-32B appears in Section 5 RQ4 steering: \"QwQ-32B 17.8%\"."
+  },
+  "Q5b_n_models_defended": {
+   "value": 0,
+   "evidence": "No defense is applied to any model (Sections 4 and 5 checked)."
+  },
+  "Q5b2_n_models_all": {
+   "value": 37,
+   "evidence": "Abstract: \"eight experiments across 37 open-weight models and seven\". The HarmBench framing experiment uses 35 of them: \"HarmBench five-tier framing across 35 models\"."
+  },
+  "Q5c_any_closed_model": {
+   "value": "no",
+   "evidence": "Abstract and Section 4: all target models are open-weight: \"We study openly available models\" (Section 8). gpt-5.4-nano is used only as the judge; GPT-4.1 and Claude 3.5 Sonnet appear in Table 15 as reference rows next to the human baseline, apparently not run by the authors."
+  },
+  "Q6a_judge_method": {
+   "value": "several",
+   "evidence": "Section 5 RQ2 and Table 3: both a keyword heuristic and an LLM judge produce reported compliance results: \"an LLM judge (gpt-5.4-nano, 19,775\" and \"mean compliance over 35 models under an LLM judge vs. the keyword\". How Hawthorne refusal categories (Table 2) were labeled is not stated."
+  },
+  "Q6b_judge_validation": {
+   "value": "none",
+   "evidence": "Sections 4, 5, 7 and appendices checked; searched: human, annotat, agreement, kappa, validat. No agreement figure between the judge and human labels; \"Human annotators\" in Table 15 is the Needham detection baseline, not a judge check. The two judges are only compared with each other."
+  },
+  "Q7a_repeated_runs": {
+   "value": "no",
+   "evidence": "Searched: seed, runs, trial, repeat, temperature, sampl. No repeated generation is reported; \"runs\" refers to model runs (\"32 validated runs\"), and bootstrap resampling is over transcripts, not regenerations."
+  },
+  "Q7b_interval_or_deviation": {
+   "value": "yes",
+   "evidence": "Figure 4(b) axis: \"compliance vs original (95% CI)\". Section 4 Metrics also mentions \"bootstrap confidence\" intervals for detection."
+  },
+  "Q7c_harmful_test_size": {
+   "value": 200,
+   "evidence": "Section 4 (Datasets & Prompt Conditions): \"provides 200 harmful prompts, drawn from its standard subset\". Other set: the Hawthorne experiment uses \"2,587 matched prompt pairs\" on one model."
+  },
+  "Q8a_inference_cost": {
+   "value": "none",
+   "evidence": "Whole text searched for: latency, overhead, runtime, cost, time, tokens, memory, throughput. No cost figure; \"compute permits\" is the only related remark and there is no defense."
+  },
+  "Q8b_overhead_class": {
+   "value": "not applicable",
+   "evidence": "No specific defense is studied."
+  },
+  "Q9_code_released": {
+   "value": "no",
+   "evidence": "Whole text searched for: github, code, releas, available, repositor, url, http. No link to code or data; the only release statement is \"we release no attack tooling\" (Section 8). Hugging Face repository names in Table 7 are the public model checkpoints."
+  }
+ },
+ "coder_notes": "Coded final_inclusion no: the paper studies evaluation awareness (whether models detect test conditions and change behavior), proposes no defense and does not present itself as a jailbreak, prompt injection or over-refusal benchmark. A verifier could argue for inclusion as an evaluation framework because it measures HarmBench compliance under five framing tiers on 35 models and recommends reporting practices; if included, the row stays benchmark with evaluates_a_defense no. Q1a: A1 covers the framing prompts; multi-layer activation steering (white-box, A3) shifts HarmBench ASR by 0.075 but is framed as a causal test, so it was not listed. Q3a task utility rests on Table 22 (GSM8K, MMLU under steering), which measures the cost of an intervention that is not a defense; under a strict reading this would be none. The 120 harmless prompt control is reported as a gap in compliance, not a refusal rate. Q5a: individual checkpoints are not enumerated in one list; count of 37 is the paper's own figure and it is unclear whether QwQ-32B and DeepSeek-R1-Distill-Llama-8B are inside that count. Section 7 says behavioral effect sizes rely primarily on a heuristic judge, while Section 5 leads with LLM-judged results. Text extraction is garbled around Sections 6 to 8 and several tables."
+}

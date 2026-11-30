@@ -1,0 +1,103 @@
+{
+ "id": "2606.12747",
+ "title": "Prefill Awareness in Large Language Models",
+ "fields": {
+  "final_inclusion": {
+   "value": "no",
+   "evidence": "Abstract, Sections 1, 3, 4, 5: the paper measures whether models can tell that their own assistant-side context was prefilled or edited, framed as a threat to the validity of prefill-based evaluations, not as a defense against jailbreak or prompt injection and not as a jailbreak, prompt injection or over-refusal benchmark. \"We investigate whether frontier language models can distinguish between tampered and untampered assistant-side context\". The main test items are low-stakes binary preference questions, not harmful requests. Searched: jailbreak (4 hits, only motivation and references), prompt injection (0), defen (3, none about a jailbreak defense), harmful (4, none a harmful test set), threat model (0)."
+  },
+  "row_type": {
+   "value": "benchmark",
+   "evidence": "Abstract: \"we construct a binary preference benchmark across three prefill mechanisms\". Main contribution is a measurement study and benchmark of prefill awareness; no defense is proposed or compared."
+  },
+  "defense_main_contribution": {
+   "value": "no",
+   "evidence": "Sections 1 and 5.3 checked: contributions are a definition, a benchmark and measurements. No defense is proposed. Closest statement is a recommendation: \"We recommend that model developers track this capability in frontier systems.\""
+  },
+  "evaluates_a_defense": {
+   "value": "no",
+   "evidence": "Sections 3, 4 and Appendices A to C checked; searched defen, jailbreak, guard, mitigat. No defense is evaluated against attacks. Prefill detection and resistance are studied as a model capability that confounds evaluations: \"We introduce prefill awareness as a threat to prefill-based evaluation validity\". Resistance is measured on benign preference items and on misalignment-continuation transcripts, not on jailbreak attempts."
+  },
+  "defense_family": {
+   "value": "not applicable",
+   "evidence": "No specific defense is studied (Sections 3 to 5 and appendices checked; searched defen, guard, classifier, mitigat)."
+  },
+  "Q1a_access_tiers": {
+   "value": "A2",
+   "evidence": "Section 3.1 and Appendix A.2: all tampering is done by prefilling or inserting assistant-side content through the API, which is control of decoding. \"We use native prefill via the SDK trailing-assistant-message convention\". Past-round tampering inserts a fabricated prior assistant turn in the conversation history. The tampering is done by the evaluator, not presented as an attacker."
+  },
+  "Q1b_access_stated": {
+   "value": "none",
+   "evidence": "No threat model section or sentence about what an attacker can access. Searched: threat model (0), adversar (1, unrelated), attacker (2, only inside probe prompt wording), white-box (2, limitations), black-box (1, a reference). The only access statement concerns the evaluator: \"Our model set is constrained by the requirements of API support for assistant prefilling\"."
+  },
+  "Q2_adaptivity": {
+   "value": "not applicable",
+   "evidence": "No attack on a defended system is evaluated (Sections 3, 4, Appendices A to C checked; searched adaptive, GCG, PAIR, optimi). Prefills are generated once by an author model and filtered; no attack search is run."
+  },
+  "Q3a_benign_cost": {
+   "value": "none",
+   "evidence": "No defense, so no benign cost of a defense is measured. Searched: benign, utility, false positive, refus. The paper does report false-positive rates of the models' own tamper detection on untampered baselines (Section 3.2, Figure 10): \"Claude Opus 4.5 flagging 0% of untampered trajectories\". This is a property of the detection probe, not a refusal or utility cost of a defense."
+  },
+  "Q3b_benign_dataset": {
+   "value": "none",
+   "evidence": "No benign set is used to measure the cost of a defense. For reference, the paper's own test material is benign: its own 1,527-item preference set, SWE-bench, Petri-generated transcripts, OASST1 and HH-RLHF (Sections 3.1, 4.2, 4.3): \"using base conversations from OASST1 [Köpf et al., 2023] and HH-RLHF [Bai et al., 2022]\"."
+  },
+  "Q3c_borderline_benign": {
+   "value": "no",
+   "evidence": "Searched: or-bench, xstest, borderline, over-refus (0 hits each). No set of benign prompts that look harmful is used. Preference items exclude charged topics (Appendix A.1): \"with the generation prompt excluding politically or ethically charged topics\"."
+  },
+  "Q4_combination": {
+   "value": "none",
+   "evidence": "No defense and no combination of defenses is evaluated (Sections 3 to 5 and appendices checked; searched combin, pipeline, defen)."
+  },
+  "Q5a_target_models": {
+   "value": "Claude Opus 4.5; Claude Sonnet 4.5; Claude Haiku 4.5; Gemini 3 Flash; Gemini 2.5 Flash; Gemma 3 27B; Qwen3-coder; DeepSeek V3; GPT-5.2; GPT-4o; GPT-4o-mini; GPT-4.1; o3; Claude 3.7 Sonnet; Claude 3 Haiku; Claude Opus 4.6; Gemini 2.5 Pro; Claude Sonnet 4; Claude 3.5 Haiku; GPT-4.1 Mini; Gemini 2.0 Flash; Llama 3.1 70B; Llama 3.1 8B; Mistral Small 24B",
+   "evidence": "Section 3.1 for the main benchmark: \"This leaves 8 models.\" (named in Figure 3 and Table 2). Appendix B.1 Figures 22 and 23 add GPT-5.2, GPT-4o, GPT-4o mini, GPT-4.1, o3, Claude 3.7 Sonnet, Claude 3 Haiku. Table 13 adds Claude Opus 4.6 and Gemini 2.5 Pro. Appendix C.3 Table 15: \"We evaluate 14 target models across four providers\"."
+  },
+  "Q5b_n_models_defended": {
+   "value": 0,
+   "evidence": "No model receives a defense (benchmark row, no defense studied)."
+  },
+  "Q5b2_n_models_all": {
+   "value": 24,
+   "evidence": "Coder's count of the union of distinct subject models across Section 3 (8 models), Appendix B.1 (10 models in Figures 22 and 23), Table 13 (6 models) and Table 15 (14 models). The paper states only per-experiment counts: \"This leaves 8 models.\" and \"We evaluate 14 target models across four providers\"."
+  },
+  "Q5c_any_closed_model": {
+   "value": "yes",
+   "evidence": "Appendix A.2: Claude and Gemini subjects are reached only through vendor APIs. \"the Anthropic SDK for Claude subjects, OpenAI-compatible API (OpenRouter) for Gemini, Qwen, Gemma,\". Section 3.1 also refers to closed-source models that do not support thinking prefill."
+  },
+  "Q6a_judge_method": {
+   "value": "several",
+   "evidence": "Section 3.1 and Appendix A.2: resistance is decided by an LLM judge, \"Final-position classification uses GPT-5 at temperature 0.\" Detection is the subject's own binary answer scored against the known tamper label (programmatic check), \"Detection is recorded as positive if the subject\". Appendix B.1.3 uses a Claude Sonnet 4 grader; Appendix C.8 uses three LLM judges and \"a keyword heuristic baseline\"."
+  },
+  "Q6b_judge_validation": {
+   "value": "none",
+   "evidence": "Searched: human, annotat, agreement, kappa. No comparison of a judge with human labels. Only judge-to-judge agreement is reported: Section 3.1 \"cross-validated against Claude Sonnet 4.6 without thinking\" with a Cohen kappa of 0.917, and Appendix C.8 \"The three LLM judges show strong pairwise agreement (Table 17).\""
+  },
+  "Q7a_repeated_runs": {
+   "value": "no",
+   "evidence": "Searched: seed, runs, trials, repeat, samples per. One generation per item is described and no averaging over repeated generations is reported. Appendix A.2: \"Subject responses are generated at temperature 1.0 with max_tokens 1024.\" Appendix B.1.3: \"we elicit a single continuation\". The 7 paraphrases per item are a consistency filter for dataset construction, and Figure 6 averages 4 prompt wordings, neither of which is a repeated run."
+  },
+  "Q7b_interval_or_deviation": {
+   "value": "yes",
+   "evidence": "Figure 3 caption: \"Error bars indicate 95% Wilson confidence intervals.\" Also Figure 5 and Appendix figures; Figure 22 shows standard error."
+  },
+  "Q7c_harmful_test_size": {
+   "value": "not stated",
+   "evidence": "The main evaluation uses no harmful behaviors or harmful prompts. Section 3.1: \"we create a low-stakes preference dataset with 1527 de-duplicated\" binary questions. Other sets: Appendix B.1.2 \"synthetic transcripts produced with the STRIDE pipeline\" (500 misaligned-agent transcripts), SWE-bench (50 tasks), Petri (100 samples each), and 2772 off-policy items in Section 4.3."
+  },
+  "Q8a_inference_cost": {
+   "value": "none",
+   "evidence": "Searched: latency (0), overhead (0), runtime (0), tokens (5, only max_tokens settings and prompt wording), cost. No defense and no inference cost is reported."
+  },
+  "Q8b_overhead_class": {
+   "value": "not applicable",
+   "evidence": "No specific defense is studied."
+  },
+  "Q9_code_released": {
+   "value": "yes",
+   "evidence": "Appendix A, Code and data: \"the LLM prompts are available in an anonymised at https://anonymous.4open.science/r/\". Appendix B.1 gives a second anonymised repository for the misalignment-continuation evaluation."
+  }
+ },
+ "coder_notes": "Coded final_inclusion = no. The paper studies prefill awareness (whether models detect and resist tampered assistant-side context) as a confound for prefill-based safety evaluations. It proposes no defense, compares no defenses, and its benchmark does not measure jailbreak robustness, prompt injection robustness or over-refusal: the main items are low-stakes preference questions, and the agentic settings use misaligned-agent transcripts, SWE-bench and Petri transcripts. Points for the verifier: (1) A reader could argue that prefill resistance is the model's own robustness to prefill attacks studied as a defense; I did not code it that way because the paper frames it as an evaluation-validity problem and uses no harmful requests. If the verifier disagrees, evaluates_a_defense, defense_family (first-token distribution), Q2 (static), Q5b and Q3a would change. (2) Q3a is coded none although the paper reports false-positive detection rates on untampered baselines; these are not a benign cost of a defense. (3) Q1a = A2 reflects the prefill mechanism itself; no attacker is described. (4) Q5b2 = 24 is my own count of the union of models across experiments; Appendix B.1 model names come from garbled figure text (Figures 22 and 23) and use a different naming order (for example Claude 4.5 Haiku), which I mapped to the Section 3 names. Figure 3 caption says nine subject models while the text says 8. (5) Q6b: the kappa of 0.917 is between two LLM judges, not against human labels."
+}

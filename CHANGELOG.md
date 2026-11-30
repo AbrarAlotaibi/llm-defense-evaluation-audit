@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0-prerelease, 2026-11-30
+
+- The six rejected arXiv screening records that the first author judged eligible in her check of a random 50 are added as rows P229 to P234 of `corpus.csv` (234 papers, 217 included, 198 that evaluate a defense). On a full reading 2 of the 6 met the inclusion rule. Their files are in `data/coding/added_from_screening_check/`: the first coding step, the review step and her verification.
+- `first_pass_evidence.csv`, `model_release_dates.csv` (two models) and `verification_by_first_author.csv` (5,616 codes) are updated, and `docs/online_resource_1.pdf` is the version of the revised manuscript.
+- `results/summary_by_group.csv` and `results/group_differences.csv` were computed again.
+
 ## 0.7.0-prerelease, 2026-11-29
 
 - Nine papers that the first author re-included after her second reading of the full-text exclusions (28 Nov 2026) are added as rows P220 to P228 of `corpus.csv` (228 papers, 215 included, 196 that evaluate a defense). Their files are in `data/coding/added_after_exclusion_check/`: her recheck decisions, the first coding step, the review step (not completed for 2608.20413) and her verification.

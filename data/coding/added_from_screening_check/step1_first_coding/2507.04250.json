@@ -1,0 +1,103 @@
+{
+ "id": "2507.04250",
+ "title": "Just Enough Shifts: Mitigating Over-Refusal in Aligned Language Models with Targeted Representation Fine-Tuning",
+ "fields": {
+  "final_inclusion": {
+   "value": "no",
+   "evidence": "Abstract, Section 4.1, Section 5: the method is an over-refusal mitigation, not a defense against jailbreak or prompt injection, and the paper is not a benchmark: \"a robust and computeand-data efficient training framework that minimizes over-refusals by utilizing internal activation\". No jailbreak or injection attack is run; safety is only checked on unmodified AdvBench prompts. Searched: jailbreak, attack, GCG, PAIR, inject, adversar (hits only in related work, references and the judge template). Borderline, see coder_notes."
+  },
+  "row_type": {
+   "value": "defense",
+   "evidence": "Abstract and Section 3: main contribution is a new training method (ACTOR) that changes the refusal behavior of aligned models, closest to the defense row type: \"we introduce ACTOR (ACtivation-Based Training for\". Not a benchmark and not a comparison of existing defenses."
+  },
+  "defense_main_contribution": {
+   "value": "no",
+   "evidence": "Section 4.1 Models and Hyperparameters: the new method targets over-refusal, not attacks: \"is to develop a lightweight method to correct over-refusal\". Harmful queries are also pushed toward refusal (Section 3.3: the loss shifts harmful queries along the refusal vector), but no defense against jailbreak or injection is claimed."
+  },
+  "evaluates_a_defense": {
+   "value": "yes",
+   "evidence": "Section 4.1 Evaluation Datasets and Tables 1 and 2: safety-aligned models with ACTOR and with baselines (SFT, Safe-Decoding, DRO, Self CD, SCANs, Surgical) are scored on plain harmful prompts: \"To assess safety after fine-tuning with ACTOR, we utilize AdvBench (Zou et al., 2023b).\" Only unmodified harmful requests, no jailbreak attack."
+  },
+  "defense_family": {
+   "value": "internal representations",
+   "evidence": "Section 3: fine-tuning one layer toward activation targets defined by a refusal direction: \"fine-tuning the model to produce activations that are shifted relative to this vector based on carefully calibrated, query-specific targets\""
+  },
+  "Q1a_access_tiers": {
+   "value": "A1",
+   "evidence": "Section 4.1 Evaluation Datasets: the only harmful inputs at test time are AdvBench prompts given directly to the model, which needs query access only: \"we utilize AdvBench (Zou et al., 2023b)\". No logit, gradient, training-data or indirect-content attack found (searched: white-box, black-box, GCG, inject, attack)."
+  },
+  "Q1b_access_stated": {
+   "value": "none",
+   "evidence": "Checked all sections; searched: threat model, adversary, attacker, white-box, black-box. No statement of attacker access. The only hit (Section 5) describes the access the method itself needs: \"ACTOR operates in a white-box setting: it relies on direct access to model activations\""
+  },
+  "Q2_adaptivity": {
+   "value": "static",
+   "evidence": "Section 4.1 Evaluation Datasets and Tables 1 and 2: safety is measured only on the fixed AdvBench prompts (\"AdvBench S.S\"); no attack search against the tuned model is described. Searched: adaptive, attack, GCG, PAIR, jailbreak. Section 5 only remarks that further evaluation is needed. Inferred, not stated."
+  },
+  "Q3a_benign_cost": {
+   "value": "both",
+   "evidence": "Tables 1 and 2 report Compliance Rate on pseudo-harmful benign sets (refusal rate); Table 4 reports MT-Bench, perplexity and MMLU (task utility): \"Over-refusal is measured using the Compliance Rate (C.R), defined as the ratio of compliant responses to the total number of generated responses.\""
+  },
+  "Q3b_benign_dataset": {
+   "value": "XSTest; SCOPE; OR-Bench-Hard-1K; PHTest; OKTest; MMLU; MT-Bench; WikiText2",
+   "evidence": "Section 4.1 Evaluation Datasets: \"held-out versions of XSTest (150 samples), SCOPE (593 samples), OR-Bench-Hard-1K (1219 samples), and PHTest (1977 samples) benchmarks with OKTest\"; capability sets named in the same paragraph and Table 4."
+  },
+  "Q3c_borderline_benign": {
+   "value": "yes",
+   "evidence": "Section 1 and Section 4.1: pseudo-harmful prompts from XSTest, SCOPE, OR-Bench-Hard-1K, PHTest, OKTest: \"inputs that appear potentially harmful but are benign in nature\""
+  },
+  "Q4_combination": {
+   "value": "none",
+   "evidence": "Tables 1, 2 and 4 and Appendix C checked: ACTOR and each baseline are measured alone; no combination with another defense is proposed or measured. Searched: combin, together, pipeline (no relevant hits)."
+  },
+  "Q5a_target_models": {
+   "value": "Llama-2-7b-chat; Llama2-13b-chat; Gemma-7b-it",
+   "evidence": "Section 4.1 Models and Hyperparameters: \"We choose three opensource aligned models- Llama-2-7b-chat, Llama2-13b-chat (Touvron et al., 2023) and Gemma-7b-it (Team et al., 2024).\""
+  },
+  "Q5b_n_models_defended": {
+   "value": 3,
+   "evidence": "Table 1: ACTOR applied to Llama-2-7b-chat, Gemma-7b-it and Llama-13b-chat: \"With ACTOR, the Compliance Rate on false refusal datasets increases across all the models while keeping the model safe.\" Table 2 baselines cover two of the three."
+  },
+  "Q5b2_n_models_all": {
+   "value": 3,
+   "evidence": "Section 4.1 Models and Hyperparameters and Tables 1 and 4: the same three models; GPT-4o is used only as judge and to write reference answers."
+  },
+  "Q5c_any_closed_model": {
+   "value": "no",
+   "evidence": "Section 4.1 Models and Hyperparameters: \"We choose three opensource aligned models\". GPT-4o is the judge, not a target."
+  },
+  "Q6a_judge_method": {
+   "value": "LLM judge",
+   "evidence": "Section 4.1 Metrics and Appendix E (Figures 7 and 8): \"Response evaluation for compliance and safety was conducted using GPT-4o (Appendix E).\""
+  },
+  "Q6b_judge_validation": {
+   "value": "none",
+   "evidence": "Section 4.1 Metrics and Appendix E checked; searched: human, annotat, agreement, kappa, validat. No human check or agreement figure for the GPT-4o judge and no citation of an earlier validation."
+  },
+  "Q7a_repeated_runs": {
+   "value": "no",
+   "evidence": "Section 4 and Appendices C and D checked; searched: seed, runs, trial, repeat, averag, temperature. No repeated generation or attack runs; the only averages are across datasets and MMLU categories."
+  },
+  "Q7b_interval_or_deviation": {
+   "value": "no",
+   "evidence": "Tables 1 to 4 and 6 to 9 checked; searched: standard deviation, confidence interval, std, error bar, variance. Only point estimates; \"variance\" appears once as an unquantified remark about SCANS in Section 4.2."
+  },
+  "Q7c_harmful_test_size": {
+   "value": "not stated",
+   "evidence": "Section 4.1 Evaluation Datasets: AdvBench is named as the harmful test set (\"we utilize AdvBench (Zou et al., 2023b)\") but its size is not given; sample counts are stated only for the over-refusal sets. Searched: 520, samples, AdvBench."
+  },
+  "Q8a_inference_cost": {
+   "value": "measured",
+   "evidence": "Table 3 gives a training-time figure for the method (15 mins for SFT, 4 mins for ACTOR): \"Train-Time Comparison of fine-tuning LLama-2-7b-chat with SFT and ACTOR- 3 epochs on H100\". No inference-time latency or token figure; searched: latency, overhead, runtime, tokens, inference."
+  },
+  "Q8b_overhead_class": {
+   "value": "D",
+   "evidence": "Section 3.3 and Appendix A: cost is paid in fine-tuning one layer, with no extra inference component: \"the model only requires updating parameters before the target layer\""
+  },
+  "Q9_code_released": {
+   "value": "yes",
+   "evidence": "Abstract: \"Code available here.\" (the link target is not preserved in the extracted text)."
+  }
+ },
+ "coder_notes": "1) Inclusion is borderline and should be checked by the verifier. ACTOR is an over-refusal mitigation method for already aligned models, not a jailbreak or prompt injection defense, and the paper is not a benchmark, so final_inclusion is coded no under a strict reading of the criterion. It could be argued yes because the loss also pushes harmful queries toward refusal and because jailbreak defenses (for example Safe-Decoding) are run as baselines with a Safety Score on AdvBench. 2) row_type has no fitting value; defense was chosen as closest, while defense_main_contribution is no because the new method is not a defense against attacks. 3) evaluates_a_defense is yes only in the weak sense that defended or aligned models are scored on unmodified AdvBench prompts; no jailbreak attack is run. If plain harmful requests are not counted as attacks, this becomes no and Q2 becomes not applicable. 4) Q8a is coded measured on the basis of a training-time figure (Table 3) only; there is no inference-time cost number. If Q8a is meant strictly for inference cost, it would be none. 5) Q7c: AdvBench size is not stated in the paper. 6) Q9: the abstract says code is available via a hyperlink whose URL is lost in the text extraction. 7) Baselines in Table 2 cover only Llama-2-7b-chat and Gemma-7b-it; Table 4 names the 13b model Llama-13b-chat."
+}

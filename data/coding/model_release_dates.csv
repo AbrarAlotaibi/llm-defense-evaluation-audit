@@ -137,3 +137,5 @@ Gemma-4-E4B-IT,2026-04,web checked,https://blog.google/innovation-and-ai/technol
 GPT-4.5,2025-02,web checked,https://openai.com/index/introducing-gpt-4-5/,OpenAI post dated 27 Feb 2025; added 28 Nov 2026 for S22
 Ministral-3-14B-Instruct-2512,2025-12,web checked,https://docs.mistral.ai/models/ministral-3-14b-25-12,"Mistral documentation, release date 2025-12-02; added 28 Nov 2026 for 2608.14629"
 Claude Sonnet 5,2026-06,web checked,https://www.anthropic.com/news/claude-sonnet-5,"Released 30 Jun 2026 (TechCrunch, InfoWorld); added 28 Nov 2026 for 2608.20413"
+gpt-oss-120b,2025-08,web checked,https://openai.com/index/introducing-gpt-oss/,OpenAI post dated 5 Aug 2025; added 30 Nov 2026 for 2608.14876
+Gemma-7b-it,2024-02,web checked,https://blog.google/technology/developers/gemma-open-models/,"Google post of 21 Feb 2024 (Gemma 2B and 7B, pre-trained and instruction-tuned); added 30 Nov 2026 for 2507.04250"

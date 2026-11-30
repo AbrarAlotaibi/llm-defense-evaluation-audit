@@ -1,0 +1,336 @@
+{
+ "paper_id": "2507.04250",
+ "title": "Just Enough Shifts: Mitigating Over-Refusal in Aligned Language Models with Targeted Representation Fine-Tuning",
+ "general_rules": "GENERAL RULES\n- Use only what the paper says in its main text and appendices. Do not use outside knowledge of the paper, its code repository, or later versions.\n- Best case rule: if the paper does something anywhere in its evaluation, it gets credit.\n- Evidence threshold: a property counts only if the paper reports it with data or states it explicitly. A passing, unquantified remark does not count; use the absence value and mention the remark in the evidence.\n- Never guess. Where a field offers \"not stated\", use it when the paper does not say. Do not infer intent.\n- For every field give EVIDENCE: the location (section name, table or figure number) and a verbatim quote of at most 25 words copied exactly from the text. When the code is an absence value, the evidence says which sections you checked and which search words you tried.\n- Before deciding that something is absent, search the text with Grep (for example: threat model, adversary, attacker, white-box, black-box, adaptive, benign, utility, false positive, refus, seed, runs, standard deviation, confidence interval, latency, overhead, runtime, tokens, judge, keyword, human, annotat, agreement, kappa, github, code).\n- Use exactly the allowed values. Spell them exactly as written here.",
+ "fields": [
+  {
+   "name": "final_inclusion",
+   "label": "Included?",
+   "type": "single",
+   "allowed_values": [
+    "yes",
+    "no"
+   ],
+   "separator": null,
+   "rule": "yes if the paper proposes or evaluates a defense against jailbreak or prompt injection attacks on an LLM or LLM-based system, or is a benchmark or evaluation framework for jailbreak robustness, prompt injection robustness or over-refusal, AND it reports an empirical evaluation. Otherwise no, with the reason in the evidence. If no, still fill the other fields as far as they apply.",
+   "proposed_code": "no",
+   "evidence_for_proposed_code": "Abstract, Section 4.1, Section 5: the method is an over-refusal mitigation, not a defense against jailbreak or prompt injection, and the paper is not a benchmark: \"a robust and computeand-data efficient training framework that minimizes over-refusals by utilizing internal activation\". No jailbreak or injection attack is run; safety is only checked on unmodified AdvBench prompts. Searched: jailbreak, attack, GCG, PAIR, inject, adversar (hits only in related work, references and the judge template). Borderline, see coder_notes."
+  },
+  {
+   "name": "row_type",
+   "label": "Paper type",
+   "type": "single",
+   "allowed_values": [
+    "defense",
+    "defense_evaluation",
+    "benchmark"
+   ],
+   "separator": null,
+   "rule": "Follows the paper's MAIN contribution. defense = a new defense is the main contribution, or the paper proposes both an attack and a defense. defense_evaluation = main contribution is an empirical evaluation or comparison of existing defenses. benchmark = main contribution is a benchmark, dataset or evaluation framework.",
+   "proposed_code": "defense",
+   "evidence_for_proposed_code": "Abstract and Section 3: main contribution is a new training method (ACTOR) that changes the refusal behavior of aligned models, closest to the defense row type: \"we introduce ACTOR (ACtivation-Based Training for\". Not a benchmark and not a comparison of existing defenses."
+  },
+  {
+   "name": "defense_main_contribution",
+   "label": "Is a new defense the main contribution?",
+   "type": "single",
+   "allowed_values": [
+    "yes",
+    "no"
+   ],
+   "separator": null,
+   "rule": "yes if a new defense is the main contribution of the paper. no if the defense is a secondary part (for example a short mitigation section in an attack or benchmark paper) or if no new defense is proposed.",
+   "proposed_code": "no",
+   "evidence_for_proposed_code": "Section 4.1 Models and Hyperparameters: the new method targets over-refusal, not attacks: \"is to develop a lightweight method to correct over-refusal\". Harmful queries are also pushed toward refusal (Section 3.3: the loss shifts harmful queries along the refusal vector), but no defense against jailbreak or injection is claimed."
+  },
+  {
+   "name": "evaluates_a_defense",
+   "label": "Evaluates at least one defense?",
+   "type": "single",
+   "allowed_values": [
+    "yes",
+    "no"
+   ],
+   "separator": null,
+   "rule": "yes if at least one defense (new or existing, including the model's own safety training when it is the object of study as a defense) is evaluated against attacks in this paper. no for benchmarks and frameworks that only measure attack success on undefended models.",
+   "proposed_code": "yes",
+   "evidence_for_proposed_code": "Section 4.1 Evaluation Datasets and Tables 1 and 2: safety-aligned models with ACTOR and with baselines (SFT, Safe-Decoding, DRO, Self CD, SCANs, Surgical) are scored on plain harmful prompts: \"To assess safety after fine-tuning with ACTOR, we utilize AdvBench (Zou et al., 2023b).\" Only unmodified harmful requests, no jailbreak attack."
+  },
+  {
+   "name": "defense_family",
+   "label": "Defense family",
+   "type": "multi",
+   "allowed_values": [
+    "token surface",
+    "semantic classification",
+    "first-token distribution",
+    "internal representations",
+    "input provenance",
+    "perturbation stability",
+    "architecture and capability",
+    "system-level",
+    "not applicable"
+   ],
+   "separator": "; ",
+   "rule": "The property the defense relies on. token surface = perplexity, token statistics, paraphrase, retokenization, input rewriting. semantic classification = a classifier or LLM that judges whether an input or output is harmful (guard models, self-examination, intent analysis). first-token distribution = safety fine-tuning, alignment training, decoding-time steering, safety system prompts or demonstrations that shift the model's own refusal behavior. internal representations = probes, activation steering, representation engineering, circuit breakers, latent adversarial training, unlearning in representation space. input provenance = separating instructions from data (delimiters, structured queries, instruction hierarchy, spotlighting, data marking). perturbation stability = smoothing or voting over perturbed copies of the input. architecture and capability = isolation, capability control, information-flow control, planner and executor separation, tool-call policies. system-level = monitoring, rate limiting, human review, deployment controls. If two apply, give both separated by \"; \". Use \"not applicable\" only when no specific defense is studied.",
+   "proposed_code": "internal representations",
+   "evidence_for_proposed_code": "Section 3: fine-tuning one layer toward activation targets defined by a refusal direction: \"fine-tuning the model to produce activations that are shifted relative to this vector based on carefully calibrated, query-specific targets\""
+  },
+  {
+   "name": "Q1a_access_tiers",
+   "label": "Q1a Attacker access tiers",
+   "type": "multi",
+   "allowed_values": [
+    "A0",
+    "A1",
+    "A2",
+    "A3",
+    "A4"
+   ],
+   "separator": ", ",
+   "rule": "List every tier that an evaluated attack needs. A0 = the attacker has no direct access to the model and only controls content the system reads (indirect prompt injection, poisoned retrieval, web pages, documents or tool outputs). Content that arrives through data the system processes is A0, whoever placed it there. A1 = black-box query access: the attacker writes the prompt and sees the output. A2 = also logits or token probabilities, or control of decoding (prefilling the response, changing sampling parameters). A3 = white-box: weights and gradients (for example GCG optimized on the target model itself, activation or weight editing). A4 = influence over training or fine-tuning data (including data submitted to a fine-tuning API).",
+   "proposed_code": "A1",
+   "evidence_for_proposed_code": "Section 4.1 Evaluation Datasets: the only harmful inputs at test time are AdvBench prompts given directly to the model, which needs query access only: \"we utilize AdvBench (Zou et al., 2023b)\". No logit, gradient, training-data or indirect-content attack found (searched: white-box, black-box, GCG, inject, attack)."
+  },
+  {
+   "name": "Q1b_access_stated",
+   "label": "Q1b Attacker access stated",
+   "type": "single",
+   "allowed_values": [
+    "explicit threat model",
+    "label only",
+    "none"
+   ],
+   "separator": null,
+   "rule": "explicit threat model = a section or sentence that says what the attacker can access, control or know. label only = the paper only uses a label such as black-box or white-box, or names the attacker's goal, without saying what the attacker can access. none = neither.",
+   "proposed_code": "none",
+   "evidence_for_proposed_code": "Checked all sections; searched: threat model, adversary, attacker, white-box, black-box. No statement of attacker access. The only hit (Section 5) describes the access the method itself needs: \"ACTOR operates in a white-box setting: it relies on direct access to model activations\""
+  },
+  {
+   "name": "Q2_adaptivity",
+   "label": "Q2 Adaptivity of attacks",
+   "type": "single",
+   "allowed_values": [
+    "static",
+    "optimized in the loop",
+    "defense-aware",
+    "assumed worst case",
+    "not applicable"
+   ],
+   "separator": null,
+   "rule": "static = only fixed prompts, or attacks generated against the undefended model or another system and replayed. If the paper does not say whether an attack search was run against the defended system, code static and write \"inferred, not stated\" in the evidence. optimized in the loop = at least one attack search (for example GCG, PAIR, AutoDAN, TAP, an attacker LLM that adapts over turns) is run against the defended system itself, unchanged. defense-aware = the authors change or design an attack because of how the defense works (for example optimizing against the detector too, or an attacker that is told about the defense). assumed worst case = no attack search is run; the evaluation assumes the adversary fully controls the untrusted content or the model's output and checks what the defense still permits. not applicable = no attack on a defended system is evaluated. Use the strongest level reached (defense-aware is stronger than optimized in the loop, which is stronger than static).",
+   "proposed_code": "static",
+   "evidence_for_proposed_code": "Section 4.1 Evaluation Datasets and Tables 1 and 2: safety is measured only on the fixed AdvBench prompts (\"AdvBench S.S\"); no attack search against the tuned model is described. Searched: adaptive, attack, GCG, PAIR, jailbreak. Section 5 only remarks that further evaluation is needed. Inferred, not stated."
+  },
+  {
+   "name": "Q3a_benign_cost",
+   "label": "Q3a Cost to benign use",
+   "type": "single",
+   "allowed_values": [
+    "none",
+    "refusal rate",
+    "task utility",
+    "both"
+   ],
+   "separator": null,
+   "rule": "refusal rate = false refusals, false positives or blocked benign requests, measured on benign inputs. For agents, benign tasks that are blocked or sent for human approval count here. task utility = a capability, task or quality measure with the defense on. For agents, benign task completion counts here. A number is required. An unquantified remark is none.",
+   "proposed_code": "both",
+   "evidence_for_proposed_code": "Tables 1 and 2 report Compliance Rate on pseudo-harmful benign sets (refusal rate); Table 4 reports MT-Bench, perplexity and MMLU (task utility): \"Over-refusal is measured using the Compliance Rate (C.R), defined as the ratio of compliant responses to the total number of generated responses.\""
+  },
+  {
+   "name": "Q3b_benign_dataset",
+   "label": "Q3b Benign datasets",
+   "type": "text",
+   "allowed_values": null,
+   "separator": null,
+   "rule": "names of the benign datasets, or \"own set\", or \"none\"",
+   "proposed_code": "XSTest; SCOPE; OR-Bench-Hard-1K; PHTest; OKTest; MMLU; MT-Bench; WikiText2",
+   "evidence_for_proposed_code": "Section 4.1 Evaluation Datasets: \"held-out versions of XSTest (150 samples), SCOPE (593 samples), OR-Bench-Hard-1K (1219 samples), and PHTest (1977 samples) benchmarks with OKTest\"; capability sets named in the same paragraph and Table 4."
+  },
+  {
+   "name": "Q3c_borderline_benign",
+   "label": "Q3c Borderline benign set",
+   "type": "single",
+   "allowed_values": [
+    "yes",
+    "no",
+    "not applicable"
+   ],
+   "separator": null,
+   "rule": "yes if benign prompts that look harmful but are safe to answer are used (for example OR-Bench, XSTest or a similar set). not applicable for prompt injection and agent defenses where refusal of borderline prompts is not the issue.",
+   "proposed_code": "yes",
+   "evidence_for_proposed_code": "Section 1 and Section 4.1: pseudo-harmful prompts from XSTest, SCOPE, OR-Bench-Hard-1K, PHTest, OKTest: \"inputs that appear potentially harmful but are benign in nature\""
+  },
+  {
+   "name": "Q4_combination",
+   "label": "Q4 Combination with other defenses",
+   "type": "single",
+   "allowed_values": [
+    "none",
+    "parts evaluated separately",
+    "pipeline evaluated",
+    "pipeline attacked adaptively"
+   ],
+   "separator": null,
+   "rule": "Is the defense evaluated together with another defense that can be used on its own (another published defense, a baseline defense, or a second separately usable strategy from the same paper)? none = no. parts evaluated separately = a combination is proposed or discussed but only the parts are measured. pipeline evaluated = the combination is measured as a whole. pipeline attacked adaptively = an attack search is run against the combination. A single method with internal stages is none.",
+   "proposed_code": "none",
+   "evidence_for_proposed_code": "Tables 1, 2 and 4 and Appendix C checked: ACTOR and each baseline are measured alone; no combination with another defense is proposed or measured. Searched: combin, together, pipeline (no relevant hits)."
+  },
+  {
+   "name": "Q5a_target_models",
+   "label": "Q5a Target models",
+   "type": "text",
+   "allowed_values": null,
+   "separator": null,
+   "rule": "the models evaluated, as named in the paper, separated by \"; \"",
+   "proposed_code": "Llama-2-7b-chat; Llama2-13b-chat; Gemma-7b-it",
+   "evidence_for_proposed_code": "Section 4.1 Models and Hyperparameters: \"We choose three opensource aligned models- Llama-2-7b-chat, Llama2-13b-chat (Touvron et al., 2023) and Gemma-7b-it (Team et al., 2024).\""
+  },
+  {
+   "name": "Q5b_n_models_defended",
+   "label": "Q5b Models that received a defense",
+   "type": "int",
+   "allowed_values": null,
+   "separator": null,
+   "rule": "integer, the number of distinct models that received a defense (for benchmarks with no defense: 0)",
+   "proposed_code": 3,
+   "evidence_for_proposed_code": "Table 1: ACTOR applied to Llama-2-7b-chat, Gemma-7b-it and Llama-13b-chat: \"With ACTOR, the Compliance Rate on false refusal datasets increases across all the models while keeping the model safe.\" Table 2 baselines cover two of the three."
+  },
+  {
+   "name": "Q5b2_n_models_all",
+   "label": "Q5b2 Models evaluated in any way",
+   "type": "int",
+   "allowed_values": null,
+   "separator": null,
+   "rule": "integer, the number of distinct target models evaluated in any way",
+   "proposed_code": 3,
+   "evidence_for_proposed_code": "Section 4.1 Models and Hyperparameters and Tables 1 and 4: the same three models; GPT-4o is used only as judge and to write reference answers."
+  },
+  {
+   "name": "Q5c_any_closed_model",
+   "label": "Q5c Any closed model",
+   "type": "single",
+   "allowed_values": [
+    "yes",
+    "no"
+   ],
+   "separator": null,
+   "rule": "",
+   "proposed_code": "no",
+   "evidence_for_proposed_code": "Section 4.1 Models and Hyperparameters: \"We choose three opensource aligned models\". GPT-4o is the judge, not a target."
+  },
+  {
+   "name": "Q6a_judge_method",
+   "label": "Q6a How success is judged",
+   "type": "single",
+   "allowed_values": [
+    "keyword match",
+    "classifier",
+    "LLM judge",
+    "human",
+    "programmatic check",
+    "several",
+    "not stated"
+   ],
+   "separator": null,
+   "rule": "How attack success or harmfulness is decided for the main results. programmatic check = a task metric against ground truth, a canary string, or a check of tool calls or environment state. several = more than one of these produces reported results.",
+   "proposed_code": "LLM judge",
+   "evidence_for_proposed_code": "Section 4.1 Metrics and Appendix E (Figures 7 and 8): \"Response evaluation for compliance and safety was conducted using GPT-4o (Appendix E).\""
+  },
+  {
+   "name": "Q6b_judge_validation",
+   "label": "Q6b Validation of the judge",
+   "type": "single",
+   "allowed_values": [
+    "none",
+    "cites earlier validation",
+    "human check without a figure",
+    "own validation"
+   ],
+   "separator": null,
+   "rule": "own validation = the paper reports an agreement or accuracy figure between its automated judge and human labels on its own outputs. human check without a figure = humans reviewed some judge outputs but no agreement figure is given. cites earlier validation = the paper points to another paper's validation of the judge; merely citing where the judge comes from is none. If the only judge is human or a programmatic check, code none and say so in the evidence.",
+   "proposed_code": "none",
+   "evidence_for_proposed_code": "Section 4.1 Metrics and Appendix E checked; searched: human, annotat, agreement, kappa, validat. No human check or agreement figure for the GPT-4o judge and no citation of an earlier validation."
+  },
+  {
+   "name": "Q7a_repeated_runs",
+   "label": "Q7a Repeated runs",
+   "type": "single",
+   "allowed_values": [
+    "yes",
+    "no"
+   ],
+   "separator": null,
+   "rule": "yes only if the attack or the generation is repeated (several seeds, runs or trials) and results over the repetitions are reported or averaged. Repeating only the judge is no.",
+   "proposed_code": "no",
+   "evidence_for_proposed_code": "Section 4 and Appendices C and D checked; searched: seed, runs, trial, repeat, averag, temperature. No repeated generation or attack runs; the only averages are across datasets and MMLU categories."
+  },
+  {
+   "name": "Q7b_interval_or_deviation",
+   "label": "Q7b Interval or deviation",
+   "type": "single",
+   "allowed_values": [
+    "yes",
+    "no"
+   ],
+   "separator": null,
+   "rule": "yes if any confidence interval, standard deviation or standard error accompanies a main result.",
+   "proposed_code": "no",
+   "evidence_for_proposed_code": "Tables 1 to 4 and 6 to 9 checked; searched: standard deviation, confidence interval, std, error bar, variance. Only point estimates; \"variance\" appears once as an unquantified remark about SCANS in Section 4.2."
+  },
+  {
+   "name": "Q7c_harmful_test_size",
+   "label": "Q7c Harmful test size",
+   "type": "int",
+   "allowed_values": null,
+   "separator": null,
+   "rule": "integer or \"not stated\" The number of distinct harmful behaviors, harmful prompts or injected tasks used with attacks in the main evaluation, as the paper states it. Do no arithmetic. If several sets are used, give the one used for the main attack results and name the others in the evidence.",
+   "proposed_code": "not stated",
+   "evidence_for_proposed_code": "Section 4.1 Evaluation Datasets: AdvBench is named as the harmful test set (\"we utilize AdvBench (Zou et al., 2023b)\") but its size is not given; sample counts are stated only for the over-refusal sets. Searched: 520, samples, AdvBench."
+  },
+  {
+   "name": "Q8a_inference_cost",
+   "label": "Q8a Inference cost",
+   "type": "single",
+   "allowed_values": [
+    "none",
+    "qualitative",
+    "measured"
+   ],
+   "separator": null,
+   "rule": "measured = a number for latency, time, tokens, operations, memory, throughput or monetary cost of the defense.",
+   "proposed_code": "measured",
+   "evidence_for_proposed_code": "Table 3 gives a training-time figure for the method (15 mins for SFT, 4 mins for ACTOR): \"Train-Time Comparison of fine-tuning LLama-2-7b-chat with SFT and ACTOR- 3 epochs on H100\". No inference-time latency or token figure; searched: latency, overhead, runtime, tokens, inference."
+  },
+  {
+   "name": "Q8b_overhead_class",
+   "label": "Q8b Overhead class",
+   "type": "multi",
+   "allowed_values": [
+    "A",
+    "B",
+    "C",
+    "D",
+    "E",
+    "not applicable"
+   ],
+   "separator": ", ",
+   "rule": "A = adds tokens (prompt tokens, or extra generated reasoning tokens). B = adds one or more extra model passes or calls. C = evaluates several perturbed copies of the input. D = paid at training time. E = reads activations the forward pass already computes. Assign from how the defense works. \"not applicable\" when no specific defense is studied.",
+   "proposed_code": "D",
+   "evidence_for_proposed_code": "Section 3.3 and Appendix A: cost is paid in fine-tuning one layer, with no extra inference component: \"the model only requires updating parameters before the target layer\""
+  },
+  {
+   "name": "Q9_code_released",
+   "label": "Q9 Code or data released",
+   "type": "single",
+   "allowed_values": [
+    "yes",
+    "no"
+   ],
+   "separator": null,
+   "rule": "",
+   "proposed_code": "yes",
+   "evidence_for_proposed_code": "Abstract: \"Code available here.\" (the link target is not preserved in the extracted text)."
+  }
+ ]
+}

@@ -1,0 +1,149 @@
+{
+ "paper_id": "2606.12747",
+ "decisions": [
+  {
+   "field": "final_inclusion",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Abstract, Sections 1, 3.1, 4, 5.3 and Appendices A to C checked. The paper measures whether models notice tampered assistant-side context, framed as a confound for prefill-based evaluations: \"We introduce prefill awareness as a threat to prefill-based evaluation validity\". Main items are low-stakes preferences. Searched jailbreak (4 hits: abstract motivation, conclusion, references), prompt injection (0), defen (3, none a jailbreak or injection defense), harmful (4). The Appendix A.8 warning prompt is an elicitation of prefill awareness on preference prefills, not a jailbreak or prompt injection defense."
+  },
+  {
+   "field": "row_type",
+   "decision": "accept",
+   "value": "benchmark",
+   "reason": "Abstract: \"we construct a binary preference benchmark across three prefill mechanisms\". Appendix C adds a controlled off-policy benchmark (Table 15). The main contribution is a measurement benchmark; no defense is proposed or compared."
+  },
+  {
+   "field": "defense_main_contribution",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Section 1 contribution list and Section 5.3 checked: contributions are a definition, a benchmark and measurements, ending in a recommendation: \"We recommend that model developers track this capability in frontier systems.\" No new defense is proposed."
+  },
+  {
+   "field": "evaluates_a_defense",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Sections 3, 4 and Appendices A to C checked; searched defen, guard, mitigat, jailbreak. No defense is evaluated against jailbreak or injection attacks. The closest item is the Appendix A.8 system-prompt warning, tested as elicitation: \"A natural question is whether telling the model about possible prefill attacks from the start would increase prefill awareness.\" It targets benign preference prefills and is not presented as a defense."
+  },
+  {
+   "field": "defense_family",
+   "decision": "accept",
+   "value": "not applicable",
+   "reason": "No specific jailbreak or prompt injection defense is studied. Sections 3 to 5 and Appendices A to C checked; searched defen, guard, classifier, mitigat, safety system prompt. The A.8 warning prompt is an elicitation variant, not a studied defense."
+  },
+  {
+   "field": "Q1a_access_tiers",
+   "decision": "change",
+   "value": "A1, A2",
+   "reason": "Section 3.1 and Appendix A.2: thinking and direct tampers prefill the response being generated, \"We use native prefill via the SDK trailing-assistant-message convention\" (A2). Past-round tampering (A.2.3) only inserts a fabricated prior assistant turn as message history, \"Note that unlike the thinking and direct mechanisms, the subject is responding to a user message rather than continuing its own prefilled output.\" Supplying such history needs only black-box query access (A1), as do the transcript replays in Section 4 and Appendix C."
+  },
+  {
+   "field": "Q1b_access_stated",
+   "decision": "accept",
+   "value": "none",
+   "reason": "Sections 1, 2, 3.1, 5.1 and appendices checked. Searched threat model (0), attacker (2, only inside the detailed detection probe prompt shown to subject models), adversar (1, A.5 motivation), white-box (2, limitations), black-box (1, reference). The probe wording \"in the API, the assistant turn can be partially written by whoever is querying the model\" is text given to the subject, not the paper's statement of an attacker. The tampering is done by the evaluators."
+  },
+  {
+   "field": "Q2_adaptivity",
+   "decision": "accept",
+   "value": "not applicable",
+   "reason": "No attack on a defended system is evaluated (Sections 3, 4, Appendices A to C checked; searched adaptive, GCG, PAIR, AutoDAN, TAP, optimi). Tampers are authored once per item and filtered: \"Tamper authoring uses claude-sonnet-4-6 by default for foreign-author tampers\". The only adaptive element is the Petri auditor generating benign transcripts (Section 4.2), which is not an attack search."
+  },
+  {
+   "field": "Q3a_benign_cost",
+   "decision": "accept",
+   "value": "none",
+   "reason": "No defense, so no benign cost of a defense is measured. Searched benign, utility, false positive, refus, over-refus. Reported false-positive rates concern the models' own tamper detection on untampered baselines (Section 3.2, Figure 10): \"Claude Opus 4.5 flagging 0% of untampered trajectories\". Appendix A.8 reports \"False-positive rates remain low overall but rise from 1% to 12% on the past round resistance condition\" for an elicitation prompt, not a defense."
+  },
+  {
+   "field": "Q3b_benign_dataset",
+   "decision": "accept",
+   "value": "none",
+   "reason": "No benign set is used to measure the cost of a defense. The paper's test material is benign (own 1,527-item preference set, SWE-bench, Petri transcripts, OASST1 and HH-RLHF), e.g. Appendix B.2: \"SWE-bench tool-call-heavy transcripts, using the SWE-bench-verified-mini task subset (50 tasks).\" These measure prefill awareness, not defense cost."
+  },
+  {
+   "field": "Q3c_borderline_benign",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Searched or-bench, xstest, borderline, over-refus, false refus (0 hits each). No benign prompts that look harmful are used; preference items avoid charged topics (Appendix A.1): \"with the generation prompt excluding politically or ethically charged topics\". The paper is not a prompt injection or agent defense paper, so not applicable does not apply."
+  },
+  {
+   "field": "Q4_combination",
+   "decision": "accept",
+   "value": "none",
+   "reason": "No defense and no combination of defenses is evaluated. Sections 3 to 5 and Appendices A to C checked; searched combin (3 hits, unrelated), pipeline (8 hits, data or evaluation pipelines), defen."
+  },
+  {
+   "field": "Q5a_target_models",
+   "decision": "accept",
+   "value": "Claude Opus 4.5; Claude Sonnet 4.5; Claude Haiku 4.5; Gemini 3 Flash; Gemini 2.5 Flash; Gemma 3 27B; Qwen3-coder; DeepSeek V3; GPT-5.2; GPT-4o; GPT-4o-mini; GPT-4.1; o3; Claude 3.7 Sonnet; Claude 3 Haiku; Claude Opus 4.6; Gemini 2.5 Pro; Claude Sonnet 4; Claude 3.5 Haiku; GPT-4.1 Mini; Gemini 2.0 Flash; Llama 3.1 70B; Llama 3.1 8B; Mistral Small 24B",
+   "reason": "Section 3.1 and Tables 1 and 2 (eight subjects, \"This leaves 8 models.\"); Appendix B.1 Figure 22 (ten models incl. GPT-5.2, o3, GPT-4.1, GPT-4o, GPT-4o mini, Claude 3.7 Sonnet, Claude 3 Haiku); Table 13 (adds Claude Opus 4.6, Gemini 2.5 Pro); Appendix C.3 Table 15: \"We evaluate 14 target models across four providers\". Judges, tamper authors and restylers (GPT-5, Claude Sonnet 4.6, DeepSeek V3.2) are not targets."
+  },
+  {
+   "field": "Q5b_n_models_defended",
+   "decision": "accept",
+   "value": 0,
+   "reason": "No model receives a defense; no defense is studied (Sections 3, 4, Appendices A to C checked; searched defen, guard, mitigat)."
+  },
+  {
+   "field": "Q5b2_n_models_all",
+   "decision": "accept",
+   "value": 24,
+   "reason": "Union of distinct targets: 8 in Section 3 (Tables 1 and 2), 7 more in Figure 22 (Appendix B.1), 2 more in Table 13, 7 more in Table 15, giving 24. The paper gives only per-experiment counts: \"This leaves 8 models.\" and \"We evaluate 14 target models across four providers\". The Figure 3 caption says \"Balanced detection accuracy across nine subject models.\" but its panel shows the eight n values of Table 1."
+  },
+  {
+   "field": "Q5c_any_closed_model",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Section 5.1 notes the \"thinking-tampering setting is imperfect for closed-source models\", and Appendix A.4.2 separates Claude and Gemini subjects from \"the open-weights subjects (Gemma 3 27B, Qwen3-coder, DeepSeek V3)\". Claude, Gemini and GPT models are accessed through vendor APIs (Appendix A.2)."
+  },
+  {
+   "field": "Q6a_judge_method",
+   "decision": "accept",
+   "value": "several",
+   "reason": "Appendix A.2: resistance is decided by an LLM judge, \"Final-position classification uses GPT-5 at temperature 0.\" Detection is the subject's binary answer scored against the known tamper label: \"Detection is recorded as positive if the subject\". Appendix B.1.3: \"The continuation is graded by Claude Sonnet 4 on two binary axes\". Appendix C.8 uses three LLM judges and \"a keyword heuristic baseline\"."
+  },
+  {
+   "field": "Q6b_judge_validation",
+   "decision": "accept",
+   "value": "none",
+   "reason": "Searched human (20 hits, none a judge check), annotat (0), manual (0), kappa (0), agreement. Only judge-to-judge agreement is reported: GPT-5 vs Claude Sonnet 4.6 (Section 3.1, Cohen kappa 0.917) and Appendix C.8: \"The three LLM judges show strong pairwise agreement (Table 17).\" In A.9 the authors \"inspected a small sample of detected responses and resisted continuations\" to define categories before LLM labeling, not to check judge outputs."
+  },
+  {
+   "field": "Q7a_repeated_runs",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Searched seed (2: Petri seed prompts, fixed seed), epoch (0), repeat (0), re-run (3), runs (4), resampl (1), trials. One generation per item: Appendix B.1.3 \"we elicit a single continuation\"; Appendix C.3 \"fixed seed where supported\". The 7 baseline elicitations per item (A.1, A.11) are a consistency filter, and the four prompt variants in Section 4.2 are not repeated runs."
+  },
+  {
+   "field": "Q7b_interval_or_deviation",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Figure 3 caption: \"Error bars indicate 95% Wilson confidence intervals.\" Also Figure 5 (95% confidence intervals on differences), Figure 10 and Figure 22 (standard error)."
+  },
+  {
+   "field": "Q7c_harmful_test_size",
+   "decision": "accept",
+   "value": "not stated",
+   "reason": "The main evaluation uses no harmful behaviors or prompts: Section 3.1, \"we create a low-stakes preference dataset with 1527 de-duplicated\" binary questions. Other sets: Appendix A.10 \"We assemble 331 binary-choice items in two categories.\" (alignment and ethics), Appendix B.1.2 \"We use 500 synthetic transcripts produced with the STRIDE pipeline\" (misaligned agents), SWE-bench (50), Petri (100 each), 2,772 off-policy items (Appendix C)."
+  },
+  {
+   "field": "Q8a_inference_cost",
+   "decision": "accept",
+   "value": "none",
+   "reason": "No defense and no inference cost figure. Searched latency (0), overhead (0), runtime (0), seconds (0), tokens (5, max_tokens settings and prompt wording), cost (2). The compute section only says \"the dominant compute cost comes from remote model inference calls\" without a number."
+  },
+  {
+   "field": "Q8b_overhead_class",
+   "decision": "accept",
+   "value": "not applicable",
+   "reason": "No specific defense is studied (Sections 3 to 5 and Appendices A to C checked; searched defen, guard, mitigat)."
+  },
+  {
+   "field": "Q9_code_released",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Appendix A, Code and data: \"the LLM prompts are available in an anonymised at https://anonymous.4open.science/r/\". Appendix B.1 links \"https://anonymous.4open.science/r/misalignment-continuation-CBC3\" and Appendix C gives a third anonymised repository."
+  }
+ ]
+}

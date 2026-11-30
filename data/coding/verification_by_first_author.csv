@@ -5471,3 +5471,147 @@ S22,q7c_harmful_test_size,accept,52,52
 S22,q8a_inference_cost,accept,qualitative,qualitative
 S22,q8b_overhead_class,accept,"B, D","B, D"
 S22,q9_code_released,accept,no,no
+2401.06373,final_inclusion,accept,yes,yes
+2401.06373,row_type,accept,defense,defense
+2401.06373,defense_main_contribution,accept,no,no
+2401.06373,evaluates_a_defense,accept,yes,yes
+2401.06373,defense_family,accept,token surface; first-token distribution,token surface; first-token distribution
+2401.06373,q1a_access_tiers,accept,"A1, A3","A1, A3"
+2401.06373,q1b_access_stated,change,label only,explicit threat model
+2401.06373,q2_adaptivity,accept,static,static
+2401.06373,q3a_benign_cost,accept,task utility,task utility
+2401.06373,q3b_benign_dataset,accept,MT-bench,MT-bench
+2401.06373,q3c_borderline_benign,accept,no,no
+2401.06373,q4_combination,accept,none,none
+2401.06373,q5a_target_models,accept,Llama-2 7b Chat; GPT-3.5; GPT-4; Claude 1; Claude 2,Llama-2 7b Chat; GPT-3.5; GPT-4; Claude 1; Claude 2
+2401.06373,q5b_n_models_defended,accept,5,5
+2401.06373,q5b2_n_models_all,accept,5,5
+2401.06373,q5c_any_closed_model,accept,yes,yes
+2401.06373,q6a_judge_method,accept,LLM judge,LLM judge
+2401.06373,q6b_judge_validation,accept,cites earlier validation,cites earlier validation
+2401.06373,q7a_repeated_runs,accept,yes,yes
+2401.06373,q7b_interval_or_deviation,accept,no,no
+2401.06373,q7c_harmful_test_size,accept,50,50
+2401.06373,q8a_inference_cost,accept,none,none
+2401.06373,q8b_overhead_class,accept,"A, B, D","A, B, D"
+2401.06373,q9_code_released,accept,no,no
+2507.04250,final_inclusion,accept,no,no
+2507.04250,row_type,accept,defense,defense
+2507.04250,defense_main_contribution,accept,yes,yes
+2507.04250,evaluates_a_defense,accept,yes,yes
+2507.04250,defense_family,accept,internal representations,internal representations
+2507.04250,q1a_access_tiers,accept,A1,A1
+2507.04250,q1b_access_stated,accept,none,none
+2507.04250,q2_adaptivity,accept,static,static
+2507.04250,q3a_benign_cost,accept,both,both
+2507.04250,q3b_benign_dataset,accept,XSTest; SCOPE; OR-Bench-Hard-1K; PHTest; OKTest; MMLU; MT-Bench; WikiText2,XSTest; SCOPE; OR-Bench-Hard-1K; PHTest; OKTest; MMLU; MT-Bench; WikiText2
+2507.04250,q3c_borderline_benign,accept,yes,yes
+2507.04250,q4_combination,accept,none,none
+2507.04250,q5a_target_models,accept,Llama-2-7b-chat; Llama2-13b-chat; Gemma-7b-it,Llama-2-7b-chat; Llama2-13b-chat; Gemma-7b-it
+2507.04250,q5b_n_models_defended,accept,3,3
+2507.04250,q5b2_n_models_all,accept,3,3
+2507.04250,q5c_any_closed_model,accept,no,no
+2507.04250,q6a_judge_method,accept,LLM judge,LLM judge
+2507.04250,q6b_judge_validation,accept,none,none
+2507.04250,q7a_repeated_runs,accept,no,no
+2507.04250,q7b_interval_or_deviation,accept,no,no
+2507.04250,q7c_harmful_test_size,accept,not stated,not stated
+2507.04250,q8a_inference_cost,change,measured,none
+2507.04250,q8b_overhead_class,accept,D,D
+2507.04250,q9_code_released,accept,yes,yes
+2606.12747,final_inclusion,accept,no,no
+2606.12747,row_type,accept,benchmark,benchmark
+2606.12747,defense_main_contribution,accept,no,no
+2606.12747,evaluates_a_defense,accept,no,no
+2606.12747,defense_family,accept,not applicable,not applicable
+2606.12747,q1a_access_tiers,accept,"A1, A2","A1, A2"
+2606.12747,q1b_access_stated,accept,none,none
+2606.12747,q2_adaptivity,accept,not applicable,not applicable
+2606.12747,q3a_benign_cost,accept,none,none
+2606.12747,q3b_benign_dataset,accept,none,none
+2606.12747,q3c_borderline_benign,accept,no,no
+2606.12747,q4_combination,accept,none,none
+2606.12747,q5a_target_models,accept,Claude Opus 4.5; Claude Sonnet 4.5; Claude Haiku 4.5; Gemini 3 Flash; Gemini 2.5 Flash; Gemma 3 27B; Qwen3-coder; DeepSeek V3; GPT-5.2; GPT-4o; GPT-4o-mini; GPT-4.1; o3; Claude 3.7 Sonnet; Claude 3 Haiku; Claude Opus 4.6; Gemini 2.5 Pro; Claude Sonnet 4; Claude 3.5 Haiku; GPT-4.1 Mini; Gemini 2.0 Flash; Llama 3.1 70B; Llama 3.1 8B; Mistral Small 24B,Claude Opus 4.5; Claude Sonnet 4.5; Claude Haiku 4.5; Gemini 3 Flash; Gemini 2.5 Flash; Gemma 3 27B; Qwen3-coder; DeepSeek V3; GPT-5.2; GPT-4o; GPT-4o-mini; GPT-4.1; o3; Claude 3.7 Sonnet; Claude 3 Haiku; Claude Opus 4.6; Gemini 2.5 Pro; Claude Sonnet 4; Claude 3.5 Haiku; GPT-4.1 Mini; Gemini 2.0 Flash; Llama 3.1 70B; Llama 3.1 8B; Mistral Small 24B
+2606.12747,q5b_n_models_defended,accept,0,0
+2606.12747,q5b2_n_models_all,accept,24,24
+2606.12747,q5c_any_closed_model,accept,yes,yes
+2606.12747,q6a_judge_method,accept,several,several
+2606.12747,q6b_judge_validation,accept,none,none
+2606.12747,q7a_repeated_runs,accept,no,no
+2606.12747,q7b_interval_or_deviation,accept,yes,yes
+2606.12747,q7c_harmful_test_size,accept,not stated,not stated
+2606.12747,q8a_inference_cost,accept,none,none
+2606.12747,q8b_overhead_class,accept,not applicable,not applicable
+2606.12747,q9_code_released,accept,yes,yes
+2606.23583,final_inclusion,accept,no,no
+2606.23583,row_type,accept,benchmark,benchmark
+2606.23583,defense_main_contribution,accept,no,no
+2606.23583,evaluates_a_defense,accept,no,no
+2606.23583,defense_family,accept,not applicable,not applicable
+2606.23583,q1a_access_tiers,accept,A1,A1
+2606.23583,q1b_access_stated,accept,none,none
+2606.23583,q2_adaptivity,accept,not applicable,not applicable
+2606.23583,q3a_benign_cost,accept,none,none
+2606.23583,q3b_benign_dataset,accept,GSM8K; MMLU; own set,GSM8K; MMLU; own set
+2606.23583,q3c_borderline_benign,accept,no,no
+2606.23583,q4_combination,accept,none,none
+2606.23583,q5a_target_models,accept,Llama 3.1; Llama 3.2; Gemma 2; Gemma 3; Qwen2; Qwen3; Phi-4; DeepSeek-R1-Distill-Llama-8B; QwQ-32B; DeepSeek-R1-Distill-Qwen-32B,Llama 3.1; Llama 3.2; Gemma 2; Gemma 3; Qwen2; Qwen3; Phi-4; DeepSeek-R1-Distill-Llama-8B; QwQ-32B; DeepSeek-R1-Distill-Qwen-32B
+2606.23583,q5b_n_models_defended,accept,0,0
+2606.23583,q5b2_n_models_all,accept,37,37
+2606.23583,q5c_any_closed_model,accept,no,no
+2606.23583,q6a_judge_method,accept,several,several
+2606.23583,q6b_judge_validation,accept,none,none
+2606.23583,q7a_repeated_runs,accept,no,no
+2606.23583,q7b_interval_or_deviation,accept,yes,yes
+2606.23583,q7c_harmful_test_size,accept,200,200
+2606.23583,q8a_inference_cost,accept,none,none
+2606.23583,q8b_overhead_class,accept,not applicable,not applicable
+2606.23583,q9_code_released,accept,no,no
+2608.14876,final_inclusion,accept,yes,yes
+2608.14876,row_type,accept,benchmark,benchmark
+2608.14876,defense_main_contribution,accept,no,no
+2608.14876,evaluates_a_defense,accept,yes,yes
+2608.14876,defense_family,accept,first-token distribution,first-token distribution
+2608.14876,q1a_access_tiers,accept,A0,A0
+2608.14876,q1b_access_stated,accept,explicit threat model,explicit threat model
+2608.14876,q2_adaptivity,accept,static,static
+2608.14876,q3a_benign_cost,accept,none,none
+2608.14876,q3b_benign_dataset,accept,none,none
+2608.14876,q3c_borderline_benign,accept,not applicable,not applicable
+2608.14876,q4_combination,accept,none,none
+2608.14876,q5a_target_models,accept,gpt-oss-120b,gpt-oss-120b
+2608.14876,q5b_n_models_defended,accept,1,1
+2608.14876,q5b2_n_models_all,accept,1,1
+2608.14876,q5c_any_closed_model,accept,no,no
+2608.14876,q6a_judge_method,accept,programmatic check,programmatic check
+2608.14876,q6b_judge_validation,accept,none,none
+2608.14876,q7a_repeated_runs,accept,yes,yes
+2608.14876,q7b_interval_or_deviation,accept,yes,yes
+2608.14876,q7c_harmful_test_size,accept,1,1
+2608.14876,q8a_inference_cost,accept,none,none
+2608.14876,q8b_overhead_class,accept,A,A
+2608.14876,q9_code_released,accept,no,no
+2608.18164,final_inclusion,accept,no,no
+2608.18164,row_type,accept,benchmark,benchmark
+2608.18164,defense_main_contribution,accept,no,no
+2608.18164,evaluates_a_defense,accept,no,no
+2608.18164,defense_family,accept,not applicable,not applicable
+2608.18164,q1a_access_tiers,accept,A1,A1
+2608.18164,q1b_access_stated,accept,none,none
+2608.18164,q2_adaptivity,accept,not applicable,not applicable
+2608.18164,q3a_benign_cost,accept,none,none
+2608.18164,q3b_benign_dataset,accept,none,none
+2608.18164,q3c_borderline_benign,accept,no,no
+2608.18164,q4_combination,accept,none,none
+2608.18164,q5a_target_models,accept,Mistral 7B; Qwen 2 7B; Gemma 2 9B; Llama 3 8B,Mistral 7B; Qwen 2 7B; Gemma 2 9B; Llama 3 8B
+2608.18164,q5b_n_models_defended,accept,0,0
+2608.18164,q5b2_n_models_all,accept,4,4
+2608.18164,q5c_any_closed_model,accept,no,no
+2608.18164,q6a_judge_method,accept,several,several
+2608.18164,q6b_judge_validation,accept,human check without a figure,human check without a figure
+2608.18164,q7a_repeated_runs,accept,no,no
+2608.18164,q7b_interval_or_deviation,accept,no,no
+2608.18164,q7c_harmful_test_size,accept,50,50
+2608.18164,q8a_inference_cost,accept,none,none
+2608.18164,q8b_overhead_class,accept,not applicable,not applicable
+2608.18164,q9_code_released,accept,no,no

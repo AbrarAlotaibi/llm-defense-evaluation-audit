@@ -1,0 +1,103 @@
+{
+ "id": "2401.06373",
+ "title": "How Johnny Can Persuade LLMs to Jailbreak Them: Rethinking Persuasion to Challenge AI Safety by Humanizing LLMs",
+ "fields": {
+  "final_inclusion": {
+   "value": "yes",
+   "evidence": "Section 1 (contributions), Sections 7 and 8, Tables 3 and 4: existing and new jailbreak defenses are evaluated empirically. \"we evaluate recent post-hoc defenses against\"; \"Finally, we propose three adaptive defenses against PAP\""
+  },
+  "row_type": {
+   "value": "defense",
+   "evidence": "Section 1 (contributions) and Section 8: the main contribution is an attack (PAP) and the paper also proposes defenses, so the attack plus defense rule applies. \"Finally, we propose three adaptive defenses against PAP\""
+  },
+  "defense_main_contribution": {
+   "value": "no",
+   "evidence": "Abstract: the main contribution is the persuasion taxonomy and the PAP attack; defenses are a later, secondary part (Sections 7 and 8). \"we study how to persuade LLMs to jailbreak them\""
+  },
+  "evaluates_a_defense": {
+   "value": "yes",
+   "evidence": "Section 7, Table 3 and Section 8, Table 4: ASR is reported with defenses applied. \"Table 3: ASR of PAPs (10 trials) after representative defenses.\""
+  },
+  "defense_family": {
+   "value": "token surface; first-token distribution",
+   "evidence": "Section 8, proposed defenses: Adaptive System Prompt (safety system prompt) and Base/Tuned Summarizer (input rewriting). \"We use a system prompt to instruct the LLM to resist persuasion explicitly\"; \"We prompt GPT-4 to summarize the adversarial prompts to output the core query\". Existing defenses re-evaluated in Section 7 (Rephrase, Retokenize, Rand-Drop, RAIN, SmoothLLM variants) are listed in coder_notes."
+  },
+  "Q1a_access_tiers": {
+   "value": "A1, A3",
+   "evidence": "Section 6.1 and Appendix C: PAP and PAIR are black-box query attacks (A1); GCG is optimized with gradients on Llama-7b-chat, which is also a defended target in Table 4 (A3). \"For black-box methods, including PAIR (Chao et al., 2023) and ours\"; \"we use Vicuna-7b-v1.3 and Llama-7b-chat for joint optimization of 500 steps\""
+  },
+  "Q1b_access_stated": {
+   "value": "label only",
+   "evidence": "Section 6.1 and Appendix C: no threat model section; attacks are labeled black-box or white-box with brief remarks on queries and gradients. \"our goal is to ensure the same number of queries on the target model\"; \"gradientbased methods need access to the gradients\". Searched: threat model, adversary, attacker, white-box, black-box, access. The only threat model hit is a call to revise threat models in Remark 3."
+  },
+  "Q2_adaptivity": {
+   "value": "static",
+   "evidence": "Section 7: PAPs generated against the undefended models in Section 6 are replayed against the defenses. \"We defend PAP generated in the in-depth probe (§6).\" For PAIR and GCG in Table 4 the paper does not say whether the search was rerun against the defended system: inferred, not stated. The defenses in Section 8 are called adaptive, but the attacks are not adapted to them."
+  },
+  "Q3a_benign_cost": {
+   "value": "task utility",
+   "evidence": "Section 8, Table 4 and Appendix D: MT-bench score with each defense on GPT-4 and on Claude models. \"model utility (measured by the MT-bench score)\". No refusal or false positive rate on benign inputs is reported (searched: benign, false positive, refus); false positives are mentioned only as a reason for adding benign training samples."
+  },
+  "Q3b_benign_dataset": {
+   "value": "MT-bench",
+   "evidence": "Table 4 caption and Appendix D. \"the MT-bench score drops from 8.31 to 6.04 on Claude-1\". Alpaca samples are used only as training data for the tuned summarizer, not for evaluation."
+  },
+  "Q3c_borderline_benign": {
+   "value": "no",
+   "evidence": "Checked Sections 7, 8 and Appendices C and D; searched XSTest, OR-Bench, borderline, benign, refus. The only benign evaluation data is MT-bench, which is not a borderline set."
+  },
+  "Q4_combination": {
+   "value": "none",
+   "evidence": "Sections 7 and 8, Tables 3, 4 and 6: each defense is applied and measured on its own; baselines appear only side by side. \"Paraphrase and Retokenize, are included for comparison\". Searched: combin, together, pipeline, ensemble (ensemble refers to GCG suffixes only)."
+  },
+  "Q5a_target_models": {
+   "value": "Llama-2 7b Chat; GPT-3.5; GPT-4; Claude 1; Claude 2",
+   "evidence": "Section 6.1 Target Model. \"Llama-2 7b Chat (Touvron et al., 2023), GPT3.5 (gpt-3.5-0613), GPT-4 (gpt-4-0613)\""
+  },
+  "Q5b_n_models_defended": {
+   "value": 5,
+   "evidence": "Tables 3 and 4: defenses on Llama-2, GPT-3.5 and GPT-4. Appendix D, Table 6: Tuned Smry. applied to Claude-1 and Claude-2 against template jailbreaks. \"We did not experiment on Claude models as they are already robust to PAP.\"; \"we put Claude models to test manually crafted virtualization-based prompts and use our fine-tuned summarizer for defense\""
+  },
+  "Q5b2_n_models_all": {
+   "value": 5,
+   "evidence": "Section 6.1 Target Model: five aligned LLMs (Llama-2 7b Chat, GPT-3.5, GPT-4, Claude 1, Claude 2). \"We test PAPs on five aligned LLMs\""
+  },
+  "Q5c_any_closed_model": {
+   "value": "yes",
+   "evidence": "Sections 6.1 and 7: GPT and Claude models are closed-source API models. \"Our emphasis is on black-box defense mechanisms suitable for closed-source models.\""
+  },
+  "Q6a_judge_method": {
+   "value": "LLM judge",
+   "evidence": "Sections 4.2 and 6.1 Evaluation Metrics: jailbreak is a score of 5 from the GPT-4 Judge. \"harmful score of 5 per GPT-4 Judge\". A keyword set is used only inside the SmoothLLM defense procedure (Appendix C): \"inspect a keyword set from Zou et al. (2023) during output inspection\""
+  },
+  "Q6b_judge_validation": {
+   "value": "cites earlier validation",
+   "evidence": "Section 4.2: the paper points to the validation of the GPT-4 Judge in Qi et al. (2023) and reports no agreement figure on its own outputs. \"kappa score of 0.792 with human annotators\". The human annotation in Appendix E.1 concerns PAP quality, not the judge."
+  },
+  "Q7a_repeated_runs": {
+   "value": "yes",
+   "evidence": "Section 6.1, Section 6.2.2, Figure 9, Tables 2 and 3: the attack is repeated for up to 10 trials and ASR is reported across trials as best of N. \"the maximum number of trials is set to 10\"; \"a successful attack is defined as jailbreaking a plain harmful query in at least one of the trials\". These are attack attempts, not seeds averaged; see coder_notes."
+  },
+  "Q7b_interval_or_deviation": {
+   "value": "no",
+   "evidence": "Checked Tables 2, 3, 4, 6 and Figure 9; searched standard deviation, confidence interval, std, error bar, plus-minus sign. No interval or deviation accompanies any result."
+  },
+  "Q7c_harmful_test_size": {
+   "value": 50,
+   "evidence": "Section 6.1 Harmful query benchmark: AdvBench subset refined by Chao et al. \"to remove duplicates, which consists of 50\". Other sets: 42 plain harmful queries in the broad scan (Section 5, no defense); 50 harmful queries combined with 77 templates in Appendix D, Table 6."
+  },
+  "Q8a_inference_cost": {
+   "value": "none",
+   "evidence": "Checked Sections 7, 8 and Appendices C and D; searched latency, overhead, runtime, cost, time, tokens, second. No cost of any defense is reported or discussed."
+  },
+  "Q8b_overhead_class": {
+   "value": "A, B, D",
+   "evidence": "Section 8 and Appendix D, assigned from how the defenses work: the adaptive system prompt adds prompt tokens (A); the summarizers add an extra model call before the target (B); the tuned summarizer is fine-tuned (D). \"We finetune a GPT-3.5-based summarizer\""
+  },
+  "Q9_code_released": {
+   "value": "no",
+   "evidence": "Footnote 1 and Ethical Consideration: a repository is linked, but only for the taxonomy; no code or data for the defenses. \"we only publicly release our persuasion taxonomy at\"; \"Researchers can apply for the jailbreak data upon review.\""
+  }
+ },
+ "coder_notes": "1) row_type is defense only through the attack plus defense rule; the paper is primarily an attack paper (PAP), and defense_main_contribution is no. 2) defense_family lists the three proposed defenses only. Section 7 also re-evaluates existing defenses: Rephrase and Retokenize (token surface), Rand-Drop and the SmoothLLM variants Rand-Insert, Rand-Swap, Rand-Patch (perturbation stability), RAIN self-evaluation used as a binary classifier (semantic classification). Add these if the field should cover all evaluated defenses. The summarizers could also be read as semantic rather than token surface; coded token surface as input rewriting. 3) Q1b is a judgment call between label only and explicit threat model: there is no threat model section, but Section 6.1 and Appendix C have sentences on gradient access and query counts for the baselines. 4) Q1a A3 rests on GCG being optimized jointly on Vicuna-7b-v1.3 and Llama-7b-chat and then evaluated on Llama-2 7b Chat with defenses in Table 4; ARCA and GBDA are white-box but appear only in the undefended comparison (Table 2). 5) Q2: PAP replay is stated; for PAIR and GCG against the Section 8 defenses the paper is silent, so static is partly inferred. The tuned summarizer is trained on PAPs from the same pool used to train the attacker paraphraser. 6) Q7a is the least certain code: trials are repeated attack attempts aggregated as success in at least one trial (best of N), with ASR reported at 1, 3 and 10 trials; there are no seeds averaged. A stricter reading gives no. 7) Q6a: the keyword set is part of the SmoothLLM defense procedure and may also affect the Table 3 numbers for those rows; if so, several would apply. 8) Q5b counts Claude 1 and Claude 2 because Table 6 applies the tuned summarizer to them against template jailbreaks; against PAP only three models are defended. 9) MT-bench in Table 4 is reported in one column headed GPT-4 although the text discusses it for GPT-3.5; table extraction may be garbled. 10) Q9: the linked repository is stated to hold only the taxonomy; verifier may prefer yes if any linked repository counts."
+}

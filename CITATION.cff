@@ -11,5 +11,5 @@ authors:
     given-names: Sadam
   - family-names: Ahmed
     given-names: Moataz
-version: "0.7.0-prerelease"
-date-released: "2026-11-29"
+version: "0.8.0-prerelease"
+date-released: "2026-11-30"

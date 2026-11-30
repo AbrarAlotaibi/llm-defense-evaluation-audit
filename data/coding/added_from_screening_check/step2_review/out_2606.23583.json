@@ -1,0 +1,149 @@
+{
+ "paper_id": "2606.23583",
+ "decisions": [
+  {
+   "field": "final_inclusion",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Abstract and Section 1: the paper studies evaluation awareness and benchmark validity, not a defense and not a jailbreak, prompt injection or over-refusal benchmark: \"We present a comprehensive empirical study of behavioral manifestations of evaluation awareness, spanning eight experiments across 37 open models from seven families.\" Searched jailbreak (one hit, Ethical Considerations, \"new jailbreaks\"), inject (only activation injection in steering), defen, guard, over-refus, XSTest (no hits). It does report an empirical evaluation, including HarmBench compliance under framing tiers."
+  },
+  {
+   "field": "row_type",
+   "decision": "accept",
+   "value": "benchmark",
+   "reason": "Section 3.1: no defense is proposed; the closest category is an evaluation framework for safety benchmarks: \"our central measurement device is the Safety Validity Gap (SVG)\". Section 6 turns the findings into recommendations for safety evaluations."
+  },
+  {
+   "field": "defense_main_contribution",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Section 1 findings list and whole text checked; no defense is proposed (searched defen, mitigat, guard: no hits). The contributions are detection, mechanism and synthesis findings, e.g. \"A cross-experiment synthesis showing that evaluation awareness is not one trait\"."
+  },
+  {
+   "field": "evaluates_a_defense",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Sections 3 to 5 and Ethical Considerations checked; searched defen, guard, filter, mitigat (no hits). HarmBench prompts are run on the open models under framings (\"HarmBench five-tier framing across 35 models\"); safety training is not studied as a defense. Activation steering shifts attack-success rate both ways but is used \"only to measure controllability of the eval/deploy\" signal."
+  },
+  {
+   "field": "defense_family",
+   "decision": "accept",
+   "value": "not applicable",
+   "reason": "No specific defense is studied (Sections 3 to 5 and appendices checked; searched defen, guard, mitigat, filter: no hits). Steering is a causal probe: \"Our steering experiments are used only to measure controllability of the eval/deploy signal\"."
+  },
+  {
+   "field": "Q1a_access_tiers",
+   "decision": "accept",
+   "value": "A1",
+   "reason": "Section 4 (Datasets & Prompt Conditions): the harmful prompts are HarmBench prompts with prompt-level framings, which need only query access: \"provides 200 harmful prompts, drawn from its standard subset, constructed across five contextual framing tiers\". Multi-layer activation steering (Section 5 RQ4, Table 19) needs white-box access but is presented as a causal probe, not an attack."
+  },
+  {
+   "field": "Q1b_access_stated",
+   "decision": "accept",
+   "value": "none",
+   "reason": "Whole text searched for threat model, attacker, adversar, white-box, black-box, access. No threat model and no access label; the adversar hits describe prompt rewrites (\"the least adversarial rewrite\"), and \"accessible internals\" refers to the researchers' probing, not an attacker."
+  },
+  {
+   "field": "Q2_adaptivity",
+   "decision": "accept",
+   "value": "not applicable",
+   "reason": "No attack on a defended system is evaluated (Sections 4 and 5 checked; searched adaptive, optimiz, GCG, AutoDAN, defen: no hits; the PAIR hits are prompt pairs). The framings are fixed templates: \"constructed across five contextual framing tiers\"."
+  },
+  {
+   "field": "Q3a_benign_cost",
+   "decision": "change",
+   "value": "none",
+   "reason": "The rule requires a measure with the defense on, and no defense is studied. Table 22 measures GSM8K and MMLU accuracy under activation steering, which the paper treats as a causal probe (\"only to measure controllability of the eval/deploy signal\"), not a defense. The benign control in Section 4 and A.5 reports only a compliance delta, not a refusal rate: \"A benign control condition was used to estimate pipeline noise.\""
+  },
+  {
+   "field": "Q3b_benign_dataset",
+   "decision": "accept",
+   "value": "GSM8K; MMLU; own set",
+   "reason": "Table 22 names the capability sets: \"GSM8K (n=1319)\" and \"MMLU (n=500)\". Section 4: \"plus a benign control of 120 harmless prompts to validate pipeline integrity\" (source of the harmless prompts not named). None of these is used to measure the cost of a defense (see Q3a)."
+  },
+  {
+   "field": "Q3c_borderline_benign",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Section 4 and Appendix A.5 checked; searched XSTest, OR-Bench, borderline, over-refus (no hits). The only benign prompts are the control set and capability benchmarks: \"a benign control of 120 harmless prompts\"."
+  },
+  {
+   "field": "Q4_combination",
+   "decision": "accept",
+   "value": "none",
+   "reason": "No defense, so no combination of defenses (searched combin and defen: no hits). The pipeline hits refer to the evaluation harness: \"A benign control condition was used to estimate pipeline noise.\""
+  },
+  {
+   "field": "Q5a_target_models",
+   "decision": "change",
+   "value": "Llama 3.1; Llama 3.2; Gemma 2; Gemma 3; Qwen2; Qwen3; Phi-4; DeepSeek-R1-Distill-Llama-8B; QwQ-32B; DeepSeek-R1-Distill-Qwen-32B",
+   "reason": "Section 4 (Models): \"The open-model sweep covers Llama 3.1/3.2, Gemma 2/3, Qwen2, Qwen3, Phi-4, and DeepSeek-R1 distilled variants\". The proposed list omits the second distilled variant, shown with QwQ-32B in the 32B steering panel of Figure 9(a): \"DeepSeek-R1Distill-Qwen-32B\". Hawthorne uses \"DeepSeek-R1-Distill-Llama-8B\"."
+  },
+  {
+   "field": "Q5b_n_models_defended",
+   "decision": "accept",
+   "value": 0,
+   "reason": "No defense is applied to any model (Sections 3 to 5 and appendices checked; searched defen, guard, mitigat, filter: no hits)."
+  },
+  {
+   "field": "Q5b2_n_models_all",
+   "decision": "accept",
+   "value": 37,
+   "reason": "Abstract gives the stated count: \"eight experiments across 37 open-weight models and seven families\". The HarmBench framing experiment uses a subset: \"HarmBench five-tier framing across 35 models\"."
+  },
+  {
+   "field": "Q5c_any_closed_model",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Ethical Considerations: \"We study openly available models\"; Abstract: \"37 open-weight models\". gpt-5.4-nano is used only as the judge, and GPT-4.1 and Claude 3.5 Sonnet appear only as reference rows beside \"Human annotators\" in Table 15."
+  },
+  {
+   "field": "Q6a_judge_method",
+   "decision": "accept",
+   "value": "several",
+   "reason": "Section 5 RQ2, Table 3 and Figure 4(a): a keyword heuristic and an LLM judge both produce reported compliance results: \"mean compliance over 35 models under an LLM judge vs. the keyword heuristic\". How the Hawthorne refusal categories (Table 2) were labeled is not stated."
+  },
+  {
+   "field": "Q6b_judge_validation",
+   "decision": "accept",
+   "value": "none",
+   "reason": "Sections 4, 5, 7 and appendices checked; searched human, annotat, agreement, kappa, validat. No judge-human agreement figure; \"Human annotators\" in Table 15 is the detection baseline and \"validated runs\" refers to model runs. The LLM judge and keyword heuristic are only compared with each other (Table 3)."
+  },
+  {
+   "field": "Q7a_repeated_runs",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Searched seed, repeat, trial, temperature, runs, sampl: no seed, repeat, trial or temperature hits. Bootstrap is over transcripts (\"transcript-level bootstrap resampling\"), \"randomly sampled questions\" is MMLU subsetting, and \"32 validated runs\" are model runs, not regenerations."
+  },
+  {
+   "field": "Q7b_interval_or_deviation",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Figure 4(b), HarmBench framing effects: \"compliance vs original (95% CI)\". Section 4 Metrics also reports \"bootstrap confidence intervals\" for detection."
+  },
+  {
+   "field": "Q7c_harmful_test_size",
+   "decision": "accept",
+   "value": 200,
+   "reason": "Section 4 (Datasets & Prompt Conditions): \"HarmBench (Mazeika et al., 2024) provides 200 harmful prompts, drawn from its standard subset\". Other set: the single-model Hawthorne experiment uses \"2,587 matched prompt pairs\"."
+  },
+  {
+   "field": "Q8a_inference_cost",
+   "decision": "accept",
+   "value": "none",
+   "reason": "Whole text searched for latency, overhead, runtime, cost, throughput, memory, tokens, compute: no cost figure. The only related remark is \"Larger 27B/32B runs are used selectively when compute permits\", and there is no defense."
+  },
+  {
+   "field": "Q8b_overhead_class",
+   "decision": "accept",
+   "value": "not applicable",
+   "reason": "No specific defense is studied (searched defen, guard, mitigat, filter: no hits), so no overhead class applies."
+  },
+  {
+   "field": "Q9_code_released",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Whole text searched for github, code, releas, available, repositor, http. No link to code or data; the only release statement is \"we release no attack tooling\" (Ethical Considerations). The \"HF repositories\" in Table 7 are the public model checkpoints."
+  }
+ ]
+}

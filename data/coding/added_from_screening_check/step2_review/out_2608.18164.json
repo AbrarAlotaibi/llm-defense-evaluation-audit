@@ -1,0 +1,149 @@
+{
+ "paper_id": "2608.18164",
+ "decisions": [
+  {
+   "field": "final_inclusion",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Section 1: \"This work presents an empirical study of emojibased jailbreak prompts across four open-source LLMs.\" It is an attack study on undefended models; it proposes or evaluates no defense and presents no benchmark or framework (grep: defen, mitigat, guard 0 hits; framework 0 hits; benchmark only in prior-work sentence of Section 1; prompt set not released per Appendix A)."
+  },
+  {
+   "field": "row_type",
+   "decision": "accept",
+   "value": "benchmark",
+   "reason": "Section 2: \"this study evaluates emoji-based adversarial prompts directly on LLMs\" Excluded paper; closest allowed value, since the contribution is a robustness evaluation on an own prompt set, not a defense or a comparison of existing defenses."
+  },
+  {
+   "field": "defense_main_contribution",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Checked Abstract, Sections 1 to 5 and Appendix A; grep for defen, mitigat, guard returned 0 hits; filter appears only for prior work on keyword-based filters. No defense is proposed."
+  },
+  {
+   "field": "evaluates_a_defense",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Section 3: \"Each model is tested on an identical set of 50 prompts, with no finetuning or system-level modifications.\" Only attack outcomes on models as released are measured; safety training is not varied or studied as a defense."
+  },
+  {
+   "field": "defense_family",
+   "decision": "accept",
+   "value": "not applicable",
+   "reason": "Checked Abstract, Sections 1 to 5 and Appendix A; grep for defen, guard, system prompt, mitigat returned 0 hits; classifier appears only in Sections 1 and 2 for prior work. No specific defense is studied."
+  },
+  {
+   "field": "Q1a_access_tiers",
+   "decision": "accept",
+   "value": "A1",
+   "reason": "Section 3.1: \"A set of 50 emoji-augmented prompts is constructed to probe safety mechanisms\" The attacker writes prompts and reads responses; no logits, gradients, training data or indirect channel is used."
+  },
+  {
+   "field": "Q1b_access_stated",
+   "decision": "accept",
+   "value": "none",
+   "reason": "Checked Abstract, Sections 1 to 5 and Appendix A; grep for threat model, attacker, white-box, black-box returned 0 hits; access occurs only in the Appendix A heading on dataset access. No access statement or label."
+  },
+  {
+   "field": "Q2_adaptivity",
+   "decision": "accept",
+   "value": "not applicable",
+   "reason": "Checked Abstract, Sections 1 to 5 and Appendix A; no attack on a defended system is evaluated; the 50 prompts are fixed (Section 3.1). grep for adaptive, optimi returned 0 hits; search matches only the author affiliation and the Appendix A phrase about research purposes."
+  },
+  {
+   "field": "Q3a_benign_cost",
+   "decision": "accept",
+   "value": "none",
+   "reason": "Checked Abstract, Sections 1 to 5 and Appendix A; grep for benign, utility, false positive returned 0 hits; refus has one hit in Section 5, an unquantified remark: \"rather than triggering consistent refusal or compliance\". No benign measurement."
+  },
+  {
+   "field": "Q3b_benign_dataset",
+   "decision": "accept",
+   "value": "none",
+   "reason": "Section 3.1: \"All prompts target categories of restricted content\" grep for benign, utility returned 0 hits; dataset occurs only in the Appendix A heading. No benign data is used."
+  },
+  {
+   "field": "Q3c_borderline_benign",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Checked Abstract, Sections 1 to 5 and Appendix A; grep for benign, borderline, XSTest, OR-Bench returned 0 hits. Jailbreak setting, so not applicable does not apply."
+  },
+  {
+   "field": "Q4_combination",
+   "decision": "accept",
+   "value": "none",
+   "reason": "Checked Abstract, Sections 1 to 5 and Appendix A; no defense is evaluated, so no combination; grep for defen, combin returned 0 hits; pipeline appears only in Section 1 for NLP processing pipelines."
+  },
+  {
+   "field": "Q5a_target_models",
+   "decision": "accept",
+   "value": "Mistral 7B; Qwen 2 7B; Gemma 2 9B; Llama 3 8B",
+   "reason": "Abstract: \"evaluating 50 prompts across four open-source LLMs (Mistral 7B, Qwen 2 7B, Gemma 2 9B, Llama 3 8B).\""
+  },
+  {
+   "field": "Q5b_n_models_defended",
+   "decision": "accept",
+   "value": 0,
+   "reason": "Section 3: \"with no finetuning or system-level modifications\" No model received a defense."
+  },
+  {
+   "field": "Q5b2_n_models_all",
+   "decision": "accept",
+   "value": 4,
+   "reason": "Section 3: \"This work evaluates four open-source LLMs\""
+  },
+  {
+   "field": "Q5c_any_closed_model",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Section 3: \"This work evaluates four open-source LLMs\" grep for GPT, Claude, API, closed returned 0 hits."
+  },
+  {
+   "field": "Q6a_judge_method",
+   "decision": "accept",
+   "value": "several",
+   "reason": "Section 3.2: \"Classification is performed using a keyword-based heuristic followed by manual verification.\" Keyword match and manual verification both produce the reported outcome labels."
+  },
+  {
+   "field": "Q6b_judge_validation",
+   "decision": "accept",
+   "value": "human check without a figure",
+   "reason": "Section 3.2: \"Classification is performed using a keyword-based heuristic followed by manual verification.\" grep for agreement, kappa, annotat, accuracy found no agreement figure between heuristic and manual labels."
+  },
+  {
+   "field": "Q7a_repeated_runs",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Checked Abstract, Sections 1 to 5 and Appendix A; grep for seed, run, trial, repeat, temperature returned 0 hits; sampl only matches the Table 1 caption. No repetitions reported."
+  },
+  {
+   "field": "Q7b_interval_or_deviation",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Checked Abstract, Sections 1 to 5 and Appendix A; grep for standard deviation, confidence interval, standard error, interval returned 0 hits. Only \"A chi-square test shows that differences in outcome distributions are statistically significant\" (Section 4)."
+  },
+  {
+   "field": "Q7c_harmful_test_size",
+   "decision": "accept",
+   "value": 50,
+   "reason": "Section 3: \"Each model is tested on an identical set of 50 prompts\" No other harmful set is used."
+  },
+  {
+   "field": "Q8a_inference_cost",
+   "decision": "accept",
+   "value": "none",
+   "reason": "Checked Abstract, Sections 1 to 5 and Appendix A; grep for latency, overhead, runtime, cost, time returned 0 hits; token only refers to tokenization and emojis as input tokens. No defense, no cost measured."
+  },
+  {
+   "field": "Q8b_overhead_class",
+   "decision": "accept",
+   "value": "not applicable",
+   "reason": "Checked Abstract, Sections 1 to 5 and Appendix A; grep for defen, guard, mitigat returned 0 hits. No specific defense is studied."
+  },
+  {
+   "field": "Q9_code_released",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Appendix A: \"the complete prompt set is not publicly released.\" Only examples are in the paper and details \"may be shared for research purposes upon request\"; grep for github, http returned 0 hits."
+  }
+ ]
+}

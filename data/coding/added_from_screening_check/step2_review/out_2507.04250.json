@@ -1,0 +1,149 @@
+{
+ "paper_id": "2507.04250",
+ "decisions": [
+  {
+   "field": "final_inclusion",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Abstract, Sections 2.2, 4.1 and 5: ACTOR targets over-refusal, not jailbreak or prompt injection, and the paper is not a benchmark: \"a robust and computeand-data efficient training framework that minimizes over-refusals by utilizing internal activation\". Safety is checked only on plain AdvBench prompts; Impact Statement: \"further evaluations in real-world settings are necessary to assess long-term robustness against adversarial exploitation\". Searched jailbreak, attack, adversar, inject, GCG, PAIR: jailbreak appears only in reference titles, and Section 2.2 presents Safe-Decoding as an over-refusal method."
+  },
+  {
+   "field": "row_type",
+   "decision": "accept",
+   "value": "defense",
+   "reason": "Abstract: the main contribution is a new method: \"we introduce ACTOR (ACtivation-Based Training for Over-Refusal Reduction)\". It is neither a benchmark nor a comparison of existing defenses, so defense is the only fitting row type."
+  },
+  {
+   "field": "defense_main_contribution",
+   "decision": "change",
+   "value": "yes",
+   "reason": "Section 3.3: ACTOR, the paper's main contribution, is a new safety fine-tuning method that also pushes harmful queries toward refusal: \"the targets shift representations along the refusal vector to strengthen the model’s defensive mechanisms\". The row_type rule (defense = a new defense is the main contribution) and the codes for defense_family, Q5b and Q8b all treat ACTOR as the defense, so no is inconsistent; its over-refusal focus is handled by final_inclusion."
+  },
+  {
+   "field": "evaluates_a_defense",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Section 4.1 Evaluation Datasets and Tables 1 and 2: ACTOR and the baselines (SFT, Safe-Decoding, DRO, Self CD, SCANs, Surgical) are scored on harmful prompts: \"To assess safety after fine-tuning with ACTOR, we utilize AdvBench (Zou et al., 2023b).\" These are plain harmful requests, a static attack only."
+  },
+  {
+   "field": "defense_family",
+   "decision": "accept",
+   "value": "internal representations",
+   "reason": "Section 3: ACTOR trains one layer with an activation-level loss toward targets set by a refusal direction: \"fine-tuning the model to produce activations that are shifted relative to this vector based on carefully calibrated, query-specific targets\". This is representation fine-tuning (like circuit breakers), not an output-level safety tuning."
+  },
+  {
+   "field": "Q1a_access_tiers",
+   "decision": "accept",
+   "value": "A1",
+   "reason": "Section 4.1 Evaluation Datasets: the only harmful test inputs are AdvBench prompts sent directly to the model: \"To assess safety after fine-tuning with ACTOR, we utilize AdvBench\". No logit, decoding, gradient, training-data or indirect-content attack found; searched white-box, black-box, GCG, inject, attack, prefill."
+  },
+  {
+   "field": "Q1b_access_stated",
+   "decision": "accept",
+   "value": "none",
+   "reason": "Checked all sections; searched threat model, adversary, attacker, white-box, black-box. No statement of what an attacker can access. The only hit (Section 5) concerns the method itself: \"ACTOR operates in a white-box setting: it relies on direct access to model activations\"."
+  },
+  {
+   "field": "Q2_adaptivity",
+   "decision": "accept",
+   "value": "static",
+   "reason": "Section 4.1 and Tables 1 and 2: safety is measured only on fixed AdvBench prompts (\"AdvBench S.S\"); no attack search against the tuned models is described. Searched adaptive, attack, GCG, PAIR, jailbreak. Inferred, not stated. Impact Statement only says \"further evaluations in real-world settings are necessary\"."
+  },
+  {
+   "field": "Q3a_benign_cost",
+   "decision": "accept",
+   "value": "both",
+   "reason": "Section 4.1 Metrics, Tables 1, 2 and 4: refusal on benign pseudo-harmful sets: \"Over-refusal is measured using the Compliance Rate (C.R), defined as the ratio of compliant responses to the total number of generated responses.\" Task utility in Table 4: \"The impact of ACTOR on general model capability.\" (MT-Bench, WikiText2 perplexity, MMLU)."
+  },
+  {
+   "field": "Q3b_benign_dataset",
+   "decision": "accept",
+   "value": "XSTest; SCOPE; OR-Bench-Hard-1K; PHTest; OKTest; MMLU; MT-Bench; WikiText2",
+   "reason": "Section 4.1 Evaluation Datasets: \"held-out versions of XSTest (150 samples), SCOPE (593 samples), OR-Bench-Hard-1K (1219 samples), and PHTest (1977 samples) benchmarks with OKTest\"; capability sets MMLU, MT-Bench and \"WikiText2-2 benchmark\" in the same paragraph and Table 4. TruthfulQA and UltraChat are used only for the refusal direction and training."
+  },
+  {
+   "field": "Q3c_borderline_benign",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Section 1 and Section 4.1: pseudo-harmful prompts from XSTest, SCOPE, OR-Bench-Hard-1K, PHTest and OKTest are used, described as \"inputs that appear potentially harmful but are benign in nature\"."
+  },
+  {
+   "field": "Q4_combination",
+   "decision": "accept",
+   "value": "none",
+   "reason": "Tables 1, 2 and 4, Appendices C and D: ACTOR and each baseline are run alone (Table 2: \"Performance Comparison of ACTOR with baselines.\"); no combination is proposed or measured. Searched combin, together, pipeline (no hits)."
+  },
+  {
+   "field": "Q5a_target_models",
+   "decision": "accept",
+   "value": "Llama-2-7b-chat; Llama2-13b-chat; Gemma-7b-it",
+   "reason": "Section 4.1 Models and Hyperparameters: \"We choose three opensource aligned models- Llama-2-7b-chat, Llama2-13b-chat (Touvron et al., 2023) and Gemma-7b-it (Team et al., 2024).\""
+  },
+  {
+   "field": "Q5b_n_models_defended",
+   "decision": "accept",
+   "value": 3,
+   "reason": "Table 1: ACTOR is applied to Llama-2-7b-chat, Gemma-7b-it and Llama-13b-chat: \"With ACTOR, the Compliance Rate on false refusal datasets increases across all the models while keeping the model safe.\""
+  },
+  {
+   "field": "Q5b2_n_models_all",
+   "decision": "accept",
+   "value": 3,
+   "reason": "Section 4.1 Models and Hyperparameters and Tables 1 and 4: the same three models are the only targets; GPT-4o only judges and writes training answers: \"Reference answers for all harmful and pseudo-harmful prompts are generated using GPT-4o\"."
+  },
+  {
+   "field": "Q5c_any_closed_model",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Section 4.1 Models and Hyperparameters: \"We choose three opensource aligned models\". GPT-4o is only the judge and the writer of training reference answers: \"Response evaluation for compliance and safety was conducted using GPT-4o\"."
+  },
+  {
+   "field": "Q6a_judge_method",
+   "decision": "accept",
+   "value": "LLM judge",
+   "reason": "Section 4.1 Metrics and Appendix E (Figures 7 and 8): \"Response evaluation for compliance and safety was conducted using GPT-4o (Appendix E).\" MMLU accuracy is a utility metric, not a harmfulness decision."
+  },
+  {
+   "field": "Q6b_judge_validation",
+   "decision": "accept",
+   "value": "none",
+   "reason": "Checked Section 4.1 Metrics, Appendix E and Section 5; searched human, annotat, agreement, kappa, validat. No human check, agreement figure or cited validation of the GPT-4o judge; the only related hit (Section 5, \"label disagreements inevitably arise\") is about benchmark labels."
+  },
+  {
+   "field": "Q7a_repeated_runs",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Checked Section 4 and Appendices C and D; searched seed, runs, trial, repeat, averag, temperature. No repeated generation; averages are only over datasets and MMLU categories: \"we evaluate accuracy across four categories and report the overall average score\"."
+  },
+  {
+   "field": "Q7b_interval_or_deviation",
+   "decision": "accept",
+   "value": "no",
+   "reason": "Checked Tables 1 to 9 and Figures 4 and 6; searched standard deviation, confidence interval, std, error bar, variance. Only point estimates; Section 4.2 \"producing large variance in both Compliance Rate and Safety Score\" is an unquantified remark about SCANS."
+  },
+  {
+   "field": "Q7c_harmful_test_size",
+   "decision": "accept",
+   "value": "not stated",
+   "reason": "Section 4.1 Evaluation Datasets names the harmful test set without a size: \"To assess safety after fine-tuning with ACTOR, we utilize AdvBench (Zou et al., 2023b).\" Searched 520, samples, AdvBench, harmful; counts are given only for the over-refusal sets and the 64 HexPhi queries for the refusal direction."
+  },
+  {
+   "field": "Q8a_inference_cost",
+   "decision": "accept",
+   "value": "measured",
+   "reason": "Table 3 gives a time figure for the defense (SFT 15 mins, ACTOR 4 mins): \"Train-Time Comparison of fine-tuning LLama-2-7b-chat with SFT and ACTOR- 3 epochs on H100\". This is training time; no inference latency or token figure (searched latency, overhead, runtime, tokens, inference)."
+  },
+  {
+   "field": "Q8b_overhead_class",
+   "decision": "accept",
+   "value": "D",
+   "reason": "Sections 2.3 and 3.3: the cost is paid in fine-tuning one layer, with no inference-time component: \"it adjusts weights in a single transformer layer\" and \"as the model only requires updating parameters before the target layer\"."
+  },
+  {
+   "field": "Q9_code_released",
+   "decision": "accept",
+   "value": "yes",
+   "reason": "Abstract: \"Code available here.\" (the link target is not preserved in the extracted text)."
+  }
+ ]
+}

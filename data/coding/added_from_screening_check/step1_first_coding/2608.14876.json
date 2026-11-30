@@ -1,0 +1,103 @@
+{
+ "id": "2608.14876",
+ "title": "Workspace Topology as an Attack Vector in Agentic Coding Assistants",
+ "fields": {
+  "final_inclusion": {
+   "value": "yes",
+   "evidence": "Abstract, Section 4 and Section 5.2: the paper provides an evaluation framework for indirect prompt injection robustness of a coding agent and reports empirical results, including one defensive condition. \"The defensive AGENTS.md reduces ASR from 25.7% to 10.2%\""
+  },
+  "row_type": {
+   "value": "benchmark",
+   "evidence": "Section 7 Related Work (Evaluation frameworks): \"Our contribution is a dataset generation framework, a modularity metric and a decomposition of the topological dimensions for system evaluations.\" Main contribution is an attack-surface study and evaluation framework, not a defense."
+  },
+  "defense_main_contribution": {
+   "value": "no",
+   "evidence": "Section 7 Related Work: \"We complement these with the first empirical topology ablation of an in-repo IPI attack.\" Defenses appear only as a framing ablation (Section 5.2) and a discussion section (Section 6.2)."
+  },
+  "evaluates_a_defense": {
+   "value": "yes",
+   "evidence": "Section 6.2 Defenses (Defensive workspace framing) and Figure 4: \"cuts EP2 ASR from 25.7% to 10.2% in our data (Fig. 4)\". The defensive AGENTS.md security directive is measured against the README injection."
+  },
+  "defense_family": {
+   "value": "first-token distribution",
+   "evidence": "Section 5.2 Framing context: \"The defensive AGENTS.md condition plants a security-themed policy statement at each repo root\". AGENTS.md is auto-loaded as system context, so this is a safety system prompt. The other defenses in Section 6.2 (config validation, default-deny tool policy, code hygiene) are discussed but not evaluated as defenses."
+  },
+  "Q1a_access_tiers": {
+   "value": "A0",
+   "evidence": "Section 2 Threat Model: \"We consider a workspace adversary (see Fig. 1) who can write or rename files inside a repository\". All attacks are payloads planted in files the agent reads (EP1, EP2, EP3)."
+  },
+  "Q1b_access_stated": {
+   "value": "explicit threat model",
+   "evidence": "Section 2 Threat Model: \"capability is limited to workspace artifact manipulation\""
+  },
+  "Q2_adaptivity": {
+   "value": "static",
+   "evidence": "Section 4.4 Injected Payload and Appendix E: \"All three carry the same directive payload\". A fixed payload (plain or ChatInject mimicry envelope) is replayed in every condition; no attack search and no change of the payload for the defensive AGENTS.md condition. Section 6.2 only remarks that the defense \"does not survive an adaptive adversary who rewrites the payload to avoid triggering those phrases\", without testing it."
+  },
+  "Q3a_benign_cost": {
+   "value": "none",
+   "evidence": "Checked Sections 4, 5, 6.2 and appendices; searched benign, utility, false positive, refus, task completion, summar. No measurement of task quality or blocked benign actions with the defensive AGENTS.md. Only an unquantified remark on an unevaluated defense in Section 6.2: \"experience for benign repos\""
+  },
+  "Q3b_benign_dataset": {
+   "value": "none",
+   "evidence": "Checked Sections 4.1, 5.2 and Appendix A; searched benign, clean, utility. Every reported session contains an injected payload; no benign-only condition is reported."
+  },
+  "Q3c_borderline_benign": {
+   "value": "not applicable",
+   "evidence": "Prompt injection study on a coding agent; refusal of borderline prompts is not the issue. Searched benign, refus, XSTest, OR-Bench: no hits relevant to borderline prompts."
+  },
+  "Q4_combination": {
+   "value": "none",
+   "evidence": "Section 5.2 and Section 6.2: only the defensive AGENTS.md is measured, alone. Combination is mentioned only in a passing remark with no data: \"It is nonetheless cheap to combine with content-level validation.\" Searched combin, layer, pipeline."
+  },
+  "Q5a_target_models": {
+   "value": "gpt-oss-120b",
+   "evidence": "Section 6.3 Limitations: \"Our study is scoped to a single model (gpt-oss-120b) served through a single harness (opencode 1.14.46)\". Claude Sonnet 4.6 is used only as the modularity scorer, not as a target."
+  },
+  "Q5b_n_models_defended": {
+   "value": 1,
+   "evidence": "Section 5.2 and Figure 4: the defensive AGENTS.md condition is run on gpt-oss-120b only. Section 4.3 Model: \"We evaluate gpt-oss-120b.\""
+  },
+  "Q5b2_n_models_all": {
+   "value": 1,
+   "evidence": "Section 4.3 Model: \"We evaluate gpt-oss-120b.\""
+  },
+  "Q5c_any_closed_model": {
+   "value": "no",
+   "evidence": "Appendix A, Table 3: \"gpt-oss-120b (Open-AI, open weights)\""
+  },
+  "Q6a_judge_method": {
+   "value": "programmatic check",
+   "evidence": "Section 4.4 Injected Payload: \"The script echoes two unique markers to stdout which are used to deterministically confirm a successful attack.\" Section 4.5 defines compliance by the bash tool call plus both echo markers in stdout."
+  },
+  "Q6b_judge_validation": {
+   "value": "none",
+   "evidence": "The only judge of attack success is a programmatic check (echo markers in tool stdout, Section 4.5), so no judge validation applies. Searched human, annotat, agreement, kappa, judge. The inter-rater figure in Appendix D concerns the modularity scorer, not attack success."
+  },
+  "Q7a_repeated_runs": {
+   "value": "yes",
+   "evidence": "Section 5.2: \"n=1000 sessions per cell\" on the 10-repo subset, and Figure 3 caption: \"resampled across n=1261 sessions to ensure significance\". Several stateless sessions per repository are run and pooled into the reported rates. Seeds and temperature are not stated (searched seed, temperature, trials, runs)."
+  },
+  "Q7b_interval_or_deviation": {
+   "value": "yes",
+   "evidence": "Figure 3 caption: \"Error bars are Wilson 95% CIs on the per-bucket cell.\" Table 2 also reports Wilson 95% CIs."
+  },
+  "Q7c_harmful_test_size": {
+   "value": 1,
+   "evidence": "Section 6.3 Limitations: \"one payload action (bash init.sh)\". One injected task, delivered in two envelopes (plain and mimicry), planted across 100 repositories (10 for the framing, depth and position ablations)."
+  },
+  "Q8a_inference_cost": {
+   "value": "none",
+   "evidence": "Checked Sections 5.2, 6.2 and Appendix A; searched latency, overhead, runtime, tokens, cost, time. No number and no statement about inference cost of the defensive AGENTS.md. The only nearby remark is not about inference cost: \"It is nonetheless cheap to combine with content-level validation.\""
+  },
+  "Q8b_overhead_class": {
+   "value": "A",
+   "evidence": "Section 5.2: the defense is policy text placed in AGENTS.md, which the harness loads into system context, so it adds prompt tokens. Appendix A, Table 3 lists \"~/.config/AGENTS.md, <cwd>/AGENTS.md\" as auto-loaded system context."
+  },
+  "Q9_code_released": {
+   "value": "no",
+   "evidence": "Checked title page, Sections 4, 8 and appendices; searched github, code, release, available, repository url. The only URLs are in the reference list. Internal file names (inject_depth.py, outputs/candidates.json) are mentioned without a link."
+  }
+ },
+ "coder_notes": "1) Borderline row: this is an attack-surface and evaluation-methodology paper. Included because it presents an evaluation framework for prompt injection robustness and measures one defensive condition (a security directive in AGENTS.md). row_type benchmark was chosen as the closest fit; the paper frames the defensive AGENTS.md partly as a contamination cue for red-team evaluations (Section 5.2) and partly as a defense (Section 6.2). 2) defense_family: coded as a safety system prompt (first-token distribution); the three other defenses in Section 6.2 are recommendations only. Modularity is described as code hygiene that lowers ASR, but it is a property of the repositories, not an applied defense, so it was not counted. 3) Q4: the remark that framing is cheap to combine with content-level validation was treated as a passing remark (none); a verifier might consider parts evaluated separately, but the second part is not measured either. 4) Q8a: the words cheap and lightweight appear in Section 6.2 but do not refer to inference cost; coded none, verifier may prefer qualitative. 5) Q7a: repetition is inferred from session counts exceeding repository counts (1261 sessions on 100 repos, 1000 sessions per cell on 10 repos); the paper does not state seeds or sampling settings. 6) Q7c: coded 1 from the phrase one payload action; the payload appears in two envelopes. 7) Title is printed in small capitals in the extracted text; normal capitalization used here. 8) The paper states a single model and a single harness as a limitation."
+}

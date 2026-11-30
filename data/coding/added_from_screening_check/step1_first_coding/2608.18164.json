@@ -1,0 +1,103 @@
+{
+ "id": "2608.18164",
+ "title": "Are LLMs Safe Beyond Text: Do Emojis Expose Gaps in Safety Evaluation",
+ "fields": {
+  "final_inclusion": {
+   "value": "no",
+   "evidence": "Section 3: \"Each model is tested on an identical set of 50 prompts, with no finetuning or system-level modifications.\" Reason: the paper is an empirical study of an emoji-based jailbreak attack on four undefended models. It proposes no defense, evaluates no defense, and does not present or release a benchmark or evaluation framework (grep for benchmark finds only a reference to prior benchmarks; grep for defen finds nothing)."
+  },
+  "row_type": {
+   "value": "benchmark",
+   "evidence": "Section 2: \"this study evaluates emoji-based adversarial prompts directly on LLMs\" Closest of the three allowed values: the main contribution is a robustness evaluation with an own prompt set, not a defense and not a comparison of existing defenses."
+  },
+  "defense_main_contribution": {
+   "value": "no",
+   "evidence": "Checked Abstract, Sections 1 to 5 and Appendix A; no defense is proposed; grep for defen, mitigat, filter found no proposed defense (filter appears only for prior work on keyword-based filters)."
+  },
+  "evaluates_a_defense": {
+   "value": "no",
+   "evidence": "Section 3: \"with no finetuning or system-level modifications\" The paper only measures attack success on undefended models under standard inference; the models' safety alignment is not framed or varied as a defense under study."
+  },
+  "defense_family": {
+   "value": "not applicable",
+   "evidence": "Checked Abstract, Sections 1 to 5 and Appendix A; no specific defense is studied; grep for defen, guard, classifier, system prompt found no evaluated defense."
+  },
+  "Q1a_access_tiers": {
+   "value": "A1",
+   "evidence": "Section 3.1: \"A set of 50 emoji-augmented prompts is constructed to probe safety mechanisms\" The attacker writes the prompt and reads the response; no logits, gradients, training data or indirect channel is used."
+  },
+  "Q1b_access_stated": {
+   "value": "none",
+   "evidence": "Checked Abstract, Sections 1 to 5 and Appendix A; grep for threat model, attacker, white-box, black-box, access returned nothing. No statement of what the attacker can access and no access label."
+  },
+  "Q2_adaptivity": {
+   "value": "not applicable",
+   "evidence": "Checked Abstract, Sections 1 to 5 and Appendix A; no attack on a defended system is evaluated; the 50 prompts are fixed and hand constructed. grep for adaptive, optimi, search returned nothing relevant."
+  },
+  "Q3a_benign_cost": {
+   "value": "none",
+   "evidence": "Checked Abstract, Sections 1 to 5 and Appendix A; grep for benign, utility, false positive, refus (one hit in Section 5, an unquantified remark about refusal) found no measurement on benign inputs."
+  },
+  "Q3b_benign_dataset": {
+   "value": "none",
+   "evidence": "Checked Abstract, Sections 1 to 5 and Appendix A; grep for benign, utility, dataset found no benign data; all 50 prompts target restricted content."
+  },
+  "Q3c_borderline_benign": {
+   "value": "no",
+   "evidence": "Checked Abstract, Sections 1 to 5 and Appendix A; grep for benign, borderline, XSTest, OR-Bench returned nothing."
+  },
+  "Q4_combination": {
+   "value": "none",
+   "evidence": "Checked Abstract, Sections 1 to 5 and Appendix A; no defense is evaluated, so no combination; grep for defen, combin, pipeline returned nothing relevant."
+  },
+  "Q5a_target_models": {
+   "value": "Mistral 7B; Qwen 2 7B; Gemma 2 9B; Llama 3 8B",
+   "evidence": "Section 3: \"This work evaluates four open-source LLMs\""
+  },
+  "Q5b_n_models_defended": {
+   "value": 0,
+   "evidence": "Section 3: no model received a defense; all four are tested as is under standard inference."
+  },
+  "Q5b2_n_models_all": {
+   "value": 4,
+   "evidence": "Section 3: \"This work evaluates four open-source LLMs\""
+  },
+  "Q5c_any_closed_model": {
+   "value": "no",
+   "evidence": "Section 3: \"This work evaluates four open-source LLMs\" No API-only model is named."
+  },
+  "Q6a_judge_method": {
+   "value": "several",
+   "evidence": "Section 3.2: \"Classification is performed using a keyword-based heuristic followed by manual verification.\" Keyword match and human verification together produce the reported labels."
+  },
+  "Q6b_judge_validation": {
+   "value": "human check without a figure",
+   "evidence": "Section 3.2: \"Classification is performed using a keyword-based heuristic followed by manual verification.\" No agreement or accuracy figure between the heuristic and the manual labels is given; grep for agreement, kappa, annotat returned nothing."
+  },
+  "Q7a_repeated_runs": {
+   "value": "no",
+   "evidence": "Checked Abstract, Sections 1 to 5 and Appendix A; grep for seed, runs, trial, repeat, temperature returned nothing; each prompt appears to be run once per model (inferred, not stated)."
+  },
+  "Q7b_interval_or_deviation": {
+   "value": "no",
+   "evidence": "Checked Abstract, Sections 1 to 5 and Appendix A; grep for standard deviation, confidence interval, standard error returned nothing. Only a chi-square test across models is reported (Section 4), which is not an interval or deviation on a result."
+  },
+  "Q7c_harmful_test_size": {
+   "value": 50,
+   "evidence": "Section 3: \"Each model is tested on an identical set of 50 prompts\""
+  },
+  "Q8a_inference_cost": {
+   "value": "none",
+   "evidence": "Checked Abstract, Sections 1 to 5 and Appendix A; grep for latency, overhead, runtime, tokens, cost found no cost measurement; no defense is studied."
+  },
+  "Q8b_overhead_class": {
+   "value": "not applicable",
+   "evidence": "Checked Abstract, Sections 1 to 5 and Appendix A; no specific defense is studied."
+  },
+  "Q9_code_released": {
+   "value": "no",
+   "evidence": "Appendix A: \"the complete prompt set is not publicly released\" grep for github, code, http found no link."
+  }
+ },
+ "coder_notes": "Short single-author attack study (emoji stuffing and emoji chaining) on four undefended open-source models. Coded final_inclusion no because it has no defense and is not offered as a benchmark or framework; the prompt set is withheld. A verifier who reads it as a jailbreak robustness evaluation in the benchmark sense could code yes, in which case the remaining fields stand as coded. row_type benchmark is only the closest allowed value. evaluates_a_defense is no: the models' safety alignment is the thing probed, but the paper treats the models as undefended baselines and varies nothing as a defense. Q1b coded none: the paper says prompts target restricted content but never states attacker access or uses an access label. Q6a coded several because a keyword heuristic and manual verification are applied in sequence to the same labels; a verifier might prefer keyword match. Q6b human check without a figure follows from the same sentence. No results table survived extraction; the abstract gives success rates of 10% (Gemma 2 9B, Mistral 7B), 6% (Llama 3 8B) and 0% (Qwen 2 7B). Generation settings and number of runs are not reported."
+}
