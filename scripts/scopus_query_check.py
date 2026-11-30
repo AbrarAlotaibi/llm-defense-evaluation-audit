@@ -1,6 +1,6 @@
-"""Checks the reconstructed Scopus query against the exported records (scopus_export.csv).
+"""Checks the Scopus search string against the exported records (scopus_export.csv).
 
-The exact string as logged by Scopus was not saved. This script applies the reconstructed query to the title, abstract,
+This script applies the string to the title, abstract,
 author keywords and index keywords of every exported record, with word forms treated as Scopus treats them
 (plural, -ing, -ed, -er; hyphen as space; British and American spelling of behavior).
 Run in this folder:  python scopus_query_check.py

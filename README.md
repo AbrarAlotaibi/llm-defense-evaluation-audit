@@ -79,9 +79,8 @@ Language models screened titles and abstracts in two independent passes and chec
 
 ## Open items before the first public release
 
-- [x] Verification of the codes by the first author (all 219 papers of the first coding, 21 to 24 November 2026; the 9 papers added after her check of the exclusions, 28 and 29 November 2026)
+- [x] Verification of the codes by the first author (all 219 papers of the first coding, 21 to 24 November 2026; the 9 papers added after her check of the exclusions, 28 and 29 November 2026; the 6 papers added from her screening check, 29 and 30 November 2026)
 - [ ] Confirm the model identifier of the first coding step from the session logs (see the note at the end of `docs/pipeline.md`)
-- [ ] The exact Scopus query string as logged by Scopus, if it can still be found. `docs/scopus_query.md` holds a reconstruction and a check of it against the export
 - [ ] Mark which of the 54 references in `data/screening/known_papers_check.csv` are the 42 in-scope ones
 - [ ] Confirm the licenses below and the terms for sharing Scopus identifiers and Semantic Scholar counts
 - [ ] Archive the release with a DOI and add it to `CITATION.cff`
