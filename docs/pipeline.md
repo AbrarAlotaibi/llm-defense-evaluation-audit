@@ -14,6 +14,4 @@ Each step lists what was done, with what, and where the result is stored.
 
 Language models used: `claude-fable-5-2` and `claude-sonnet-5-5` for the two screening passes, `claude-sonnet-5-5` for the full-text eligibility checks, `claude-fable-5-2` for the first coding step and `claude-opus-5-5` for the review step. The two coding steps use different models by design.
 
-Open item before the public release: the identifier of the first coding step. Earlier versions of this file, written from the session logs, named `claude-opus-5-5` for the first coding step. The first author states that it was `claude-fable-5-2`. The session logs decide.
-
 See the status note in the README.
